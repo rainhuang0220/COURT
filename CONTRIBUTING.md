@@ -28,5 +28,6 @@ Append a unique lowercase ID to `docket` in [law.js](docs/law.js) and append an 
 
 - The appeal uses `record`, `question` and three `pleas`. Each plea pairs an excuse with the judge’s reply. The last choice sets one rule for both parties.
 - Add a case link to both READMEs. After [setup](README.md#run-locally), run `npm run cards -- yourcaseid` to generate static invitations. Use a system with Chinese fonts, then check both previews. Run `npm run check`. Scan the verdict image on a phone and verify it leads to the blank case.
+- The trial at the top of each README comes from [the same case data](docs/cases.js). If you edit that case, run `npm run readme` to update all nine outcomes in both languages.
 
 The matrix is a dramatic convention for this fictional court. It offers no legal or psychological assessment.

@@ -11,6 +11,7 @@
     "test:ui": "playwright test",
     "build": "node scripts/build.js",
     "cards": "node scripts/invitations.js && node scripts/cards.js",
+    "readme": "node scripts/readme.js",
     "check": "npm test && npm run build && npm run test:ui"
   },
   "devDependencies": {

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { cases } from '../docs/cases.js'
 import { caption, decide, getCase, link, number, route, positions, docket } from '../docs/law.js'
 import { invitationPage } from '../scripts/invitations.js'
+import { books, trial } from '../scripts/readme.js'
 
 test('published case IDs, numbers and the first shared verdict stay stable', () => {
   assert.deepEqual(cases.map(c => c.id), docket)
@@ -39,6 +40,21 @@ test('the court cuts both parties off at exactly five words or characters', () =
 })
 
 const expected = [[0,3,3],[4,1,3],[4,4,2]]
+test('both README hearings offer exactly nine real rulings in two clicks', ()=>{
+  for (const [lang, file] of books) {
+    const actual = readFileSync(new URL('../' + file, import.meta.url),'utf8').replaceAll('\r\n','\n')
+    const game = trial(lang)
+    assert.ok(actual.includes(game),'Run npm run readme to update the trial')
+    assert.equal(game.match(/<summary>/g).length,12)
+    const hrefs = new Set([...game.matchAll(/href="([^"]+)"/g)].map(m=>m[1]))
+    assert.equal(hrefs.size,9)
+    for (let x=0; x<3; x++) for (let y=0; y<3; y++) {
+      const d = decide('please',lang,x,y)
+      assert.ok(hrefs.has(link('please',lang,d)))
+      assert.ok(game.includes(d.order))
+    }
+  }
+})
 test('each social preview shows its own case without a decision', () => {
   for (const lang of ['en', 'zh']) for (const id of docket) {
     const file = new URL('../docs/' + lang + '/' + id, import.meta.url)

@@ -107,7 +107,8 @@ function verdict(c) {
     '<div class="finding">' + icon('scales') + decision.finding + ' &nbsp; / &nbsp; ' + c.charge + '</div>' +
     '<blockquote>“' + decision.order + '”</blockquote>' +
     '<dl><dt>' + t('For the AI', '你给 AI') + '</dt><dd>' + decision.machine + '</dd><dt>' + t('For you', '你给自己') + '</dt><dd>' + decision.human + '</dd></dl>' +
-    '<div class="actions">' + (openFile ? btn('start', t('Stand trial', '我也来受审') + icon('next'), 'primary') :
+    '<div class="actions">' + (openFile ? btn('start', t('Stand trial', '我也来受审') + icon('next'), 'primary') +
+      btn('share', icon('share') + t('Share verdict', '分享判决书'), 'secondary') :
       btn('share', icon('share') + t('Share verdict', '分享判决书'), 'primary') +
       (appeal ? btn('start', icon('retry') + t('Retry', '重来'), 'secondary') : btn('appeal', t('Appeal', '上诉') + icon('up'), 'secondary'))) + '</div>' +
     '<div class="postscript">' + external(repo + '/blob/main/PROMPT.md' + t('', '#中文'), icon('github') +
