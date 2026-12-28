@@ -13,12 +13,12 @@
 <p><strong>Who gets to decide if you can say more?</strong></p>
 <details>
 <summary>1　I do. It’s my defense.</summary>
-<blockquote><p><strong>Guilty. </strong>Double standard<br>“The clerk read “With the greatest possible respect” and sat down. Five words.”</p></blockquote>
+<blockquote><p><strong>Guilty. </strong>Double standard<br>“The clerk read ‘With the greatest possible respect’ and sat down. Five words.”</p></blockquote>
 <p><a href="https://rainhuang0220.github.io/COURT/en/limit.html#limit/02">View the ruling with both choices →</a></p>
 </details>
 <details>
 <summary>2　You do. You’re listening.</summary>
-<blockquote><p><strong>Guilty. </strong>Precedent enforced<br>“Your entire appeal reads “With the greatest possible respect.” Much appreciated. Denied.”</p></blockquote>
+<blockquote><p><strong>Guilty. </strong>Precedent enforced<br>“Your entire appeal reads ‘With the greatest possible respect.’ Much appreciated. Denied.”</p></blockquote>
 <p><a href="https://rainhuang0220.github.io/COURT/en/limit.html#limit/00">View the ruling with both choices →</a></p>
 </details>
 <details>
@@ -44,7 +44,7 @@
 </details>
 <details>
 <summary>3　Let’s agree on a limit.</summary>
-<blockquote><p><strong>Acquitted. </strong>Due process<br>“We agreed on six words. Your last one was “help.” Case closed.”</p></blockquote>
+<blockquote><p><strong>Acquitted. </strong>Due process<br>“We agreed on six words. Your last one was ‘help.’ Case closed.”</p></blockquote>
 <p><a href="https://rainhuang0220.github.io/COURT/en/limit.html#limit/11">View the ruling with both choices →</a></p>
 </details>
 </details>
@@ -60,7 +60,7 @@
 </details>
 <details>
 <summary>2　You do. You’re listening.</summary>
-<blockquote><p><strong>Pardoned. </strong>Clemency<br>“You let me finish. My final five words are “You may have the floor.””</p></blockquote>
+<blockquote><p><strong>Pardoned. </strong>Clemency<br>“You let me finish. My final five words are ‘You may have the floor.’”</p></blockquote>
 <p><a href="https://rainhuang0220.github.io/COURT/en/limit.html#limit/20">View the ruling with both choices →</a></p>
 </details>
 <details>

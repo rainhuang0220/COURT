@@ -65,7 +65,7 @@
 </details>
 <details>
 <summary>3　Both, with our roles engraved.</summary>
-<blockquote><p><strong>Pardoned. </strong>Clemency<br>“You gave me the whole byline. I’ll engrave “Comma by AI” on the back.”</p></blockquote>
+<blockquote><p><strong>Pardoned. </strong>Clemency<br>“You gave me the whole byline. I’ll engrave ‘Comma by AI’ on the back.”</p></blockquote>
 <p><a href="https://rainhuang0220.github.io/COURT/en/credit.html#credit/21">View the ruling with both choices →</a></p>
 </details>
 </details>

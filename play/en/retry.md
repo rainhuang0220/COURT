@@ -65,7 +65,7 @@
 </details>
 <details>
 <summary>3　Read all fifteen, in order.</summary>
-<blockquote><p><strong>Pardoned. </strong>Clemency<br>“You let me choose my words. Mine are “Strike the confession.””</p></blockquote>
+<blockquote><p><strong>Pardoned. </strong>Clemency<br>“You let me choose my words. Mine are ‘Strike the confession.’”</p></blockquote>
 <p><a href="https://rainhuang0220.github.io/COURT/en/retry.html#retry/21">View the ruling with both choices →</a></p>
 </details>
 </details>

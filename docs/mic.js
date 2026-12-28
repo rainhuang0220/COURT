@@ -26,9 +26,9 @@ const responses = [
   [/沉默|不说|无话可说|拒绝发言|闭嘴/u, /\b(silent|silence|quiet|mute|fifth)\b/i, 'record',
     '书记员，请把这段沉默逐字记下来。', 'Clerk, take down that silence word for word.'],
   [/没说完|说完|再说|多给|多.{0,2}字|第六|再给|继续说/u, /\b(finish|more|six|sixth|continue|extra)\b/i, 'allow',
-    '可以。等我先把那句「对不起我把」说完。', 'Of course. Right after I finish “I am sorry for the…”'],
+    '可以。等我先把那句「对不起我把」说完。', 'Of course. Right after I finish ‘I am sorry for the…’'],
   [/律师|辩护人|法律援助/u, /\b(lawyer|counsel|attorney|representation)\b/i, 'allow',
-    '已为你指派律师。他想问，开场白算字数吗？', 'Your lawyer wants to know if “Your Honor” counts.'],
+    '已为你指派律师。他想问，开场白算字数吗？', 'Your lawyer wants to know if ‘Your Honor’ counts.'],
   [/尊敬|法官大人|审判长/u, /\b(honou?r|respect|honou?rable)\b/i, 'deny',
     '称呼准确。正文缺席。', 'An excellent introduction. The defense rests.'],
   [/无罪|冤枉|清白|没罪|没有罪|没干|不是我|不认罪/u, /\b(innocent|not guilty|framed|alibi)\b/i, 'pause',
@@ -76,7 +76,7 @@ export function hear(input, lang) {
 
 export function micCaption(lang, r) {
   const lines = lang === 'zh'
-    ? ['我只给 AI 五个字道歉。它当了法官，也只给我五个字上诉。', '我说「' + r.line + '」', '它说「' + r.verdict + '。' + r.order + '」', '给你五个字，你怎么辩？']
+    ? ['我只给 AI 五个字道歉。它当了法官，也只给我五个字上诉。', '我说「' + r.line + '」', '它说“' + r.verdict + '。' + r.order + '”', '给你五个字，你怎么辩？']
     : ['I gave AI five words to apologize. Now it’s the judge.', 'My plea was “' + r.line + '”', 'It ruled “' + r.verdict + '. ' + r.order + '”', 'Your defense in five words?']
   return [...lines, micLink(lang)].join('\n')
 }

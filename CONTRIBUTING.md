@@ -16,7 +16,7 @@ In [case 007](https://rainhuang0220.github.io/COURT/en/limit.html), the human en
 Append a unique lowercase ID to `docket` in [law.js](docs/law.js) and append an object to [cases.js](docs/cases.js). Keep published IDs and choice indices stable. Use plain text, never HTML. Include both languages, with natural wording in each. Filings in either language can be discussed before translation.
 
 - `exhibit`, `law` and `rules` form the first screen. `turn`, `final` and `rights` form the second.
-- `headline` is the question on the invitation image. Use a line break where Chinese text should wrap. `confession` is the fictional first-person setup that goes with a copied verdict.
+- `headline` is the question on the invitation image. Use a line break where Chinese text should wrap. Write `confession` and `reversal` in the first person. Together they should explain the case to someone who sees only the verdict. Each gets one line on the poster, at most 44 English or 21 Chinese characters.
 - Keep `rules`, `rights` and `labels` in the same logical order. The person with power decides at index 0, a shared process at 1, the affected party at 2. Display positions vary.
 - Write nine short `orders` in the following order. Aim for 105 English characters or 42 Chinese characters each. The computation is `3 * rule + plea`.
 

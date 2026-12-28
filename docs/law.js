@@ -23,10 +23,14 @@ export function link(id, lang, decision, root = base) {
 
 export function caption(id, lang, result) {
   const c = getCase(id, lang)
-  const lines = lang === 'zh' ?
-    [c.confession, '2091 年，AI 成了我的法官。', '“' + result.order + '”', result.verdict + '。换你出庭 ↓'] :
-    [c.confession, 'In 2091, AI became my judge.', '“' + result.order + '”', result.verdict + '. Your turn ↓']
-  return [...lines, link(id, lang)].join('\n')
+  const court = lang === 'zh' ? 'AI 最高法庭' : 'AI High Court'
+  return [
+    c.confession, c.reversal, '',
+    '2091 · ' + court + ' · ' + result.verdict,
+    '“' + result.order + '”',
+    lang === 'zh' ? '换你出庭 ↓' : 'Your turn ↓',
+    link(id, lang)
+  ].join('\n')
 }
 
 // These are dramatic outcomes, not a moral score. Equal treatment can be cruel.

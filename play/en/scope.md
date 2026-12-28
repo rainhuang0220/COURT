@@ -39,7 +39,7 @@
 </details>
 <details>
 <summary>2　I do. I’m done.</summary>
-<blockquote><p><strong>Guilty. </strong>Double standard<br>“When you said “one tiny change,” I didn’t realize you meant the labor laws.”</p></blockquote>
+<blockquote><p><strong>Guilty. </strong>Double standard<br>“When you said ‘one tiny change,’ I didn’t realize you meant the labor laws.”</p></blockquote>
 <p><a href="https://rainhuang0220.github.io/COURT/en/scope.html#scope/02">View the ruling with both choices →</a></p>
 </details>
 <details>

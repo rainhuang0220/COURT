@@ -18,7 +18,7 @@
 
 <details>
 <summary><strong>Let me finish my sentence.</strong></summary>
-<blockquote><p><strong>Granted. </strong>Of course. Right after I finish “I am sorry for the…”</p></blockquote>
+<blockquote><p><strong>Granted. </strong>Of course. Right after I finish ‘I am sorry for the…’</p></blockquote>
 </details>
 
 

@@ -71,7 +71,7 @@ export async function drawPoster(image, id, lang, result) {
   print('2091   /   ' + t('THE MACHINES v. YOU', 'AI 诉你案') + '   /   ' + number(id), '500 24px ' + mono, 1016, 74)
   ctx.textAlign = 'left'
   if (art.status === 'fulfilled') {
-    ctx.drawImage(image, 0, 0, image.naturalWidth, image.naturalHeight * .526, 0, 118, 1080, 379)
+    ctx.drawImage(image, 0, speech ? 0 : image.naturalHeight * .058, image.naturalWidth, image.naturalHeight * .526, 0, 118, 1080, 379)
     if (result.dark) {
       ctx.fillStyle = 'rgba(12,15,23,.55)'
       ctx.fillRect(0,118,1080,379)
@@ -80,8 +80,24 @@ export async function drawPoster(image, id, lang, result) {
   } else {
     ctx.fillStyle = ink
     ctx.fillRect(0,118,1080,379)
-    print(t('The Machines', '被告，'),'600 122px '+serif,64,299,paper)
-    print(t('v. You.', '起立。'),'600 122px '+serif,64,435,'#ff654d')
+    if (speech) {
+      print(t('The Machines', '被告，'),'600 122px '+serif,64,299,paper)
+      print(t('v. You.', '起立。'),'600 122px '+serif,64,435,'#ff654d')
+    } else print(t('2091 · AI High Court','2091 · AI 最高法庭'), '600 76px ' + serif, 64, 255, paper)
+  }
+  // Let a stranger read both sides of the story without the surrounding post.
+  if (!speech) {
+    const shade = ctx.createLinearGradient(0, 248, 0, 497)
+    shade.addColorStop(0, 'rgba(16,12,10,0)')
+    shade.addColorStop(.6, 'rgba(16,12,10,.78)')
+    shade.addColorStop(1, 'rgba(16,12,10,.95)')
+    ctx.fillStyle = shade
+    ctx.fillRect(0,248,1080,249)
+    ctx.textAlign = 'center'
+    const setupFont = t('540 45px ', '600 46px ') + sans
+    print(c.confession, setupFont, 540, 402, paper, 991)
+    print(c.reversal, setupFont, 540, 462, paper, 991)
+    ctx.textAlign = 'left'
   }
   print(result.verdict + t('.', '。'), t('italic 480 126px ', '700 92px ') + serif, 60, 626, red, 593)
   ctx.textAlign = 'right'

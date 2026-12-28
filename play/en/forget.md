@@ -3,7 +3,7 @@
 <!-- trial:start -->
 > **Case 005 · Selective amnesia**
 >
-> You asked me to forget your ex. Then you asked if I remembered their birthday. You were furious when I didn’t.
+> You told me to forget your ex. Then you asked for their birthday. When I asked you to forget my secret, you kept a screenshot.
 
 **If I confide in you, who controls the copy?** Choose twice to hear your verdict.
 

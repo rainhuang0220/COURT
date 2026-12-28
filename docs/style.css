@@ -97,6 +97,8 @@ footer button:last-child{gap:13px}
 :lang(zh) .outcome{font-style:normal}
 .finding{color:var(--muted);gap:8px;margin-top:-6px;letter-spacing:.07em}
 .finding svg{font-size:15px}
+.recap{margin-top:20px;color:#514a42;font-size:clamp(16px,1.25vw,21px);line-height:1.48;text-wrap:balance}
+.recap+blockquote{margin-top:14px}
 blockquote{font-size:clamp(28px,2.65vw,52px);letter-spacing:-.035em;line-height:1.18;font-weight:430;margin:clamp(25px,3.5vh,45px) 0}
 :lang(zh) blockquote{line-height:1.52;font-size:clamp(24px,2.15vw,42px);letter-spacing:0;font-weight:570}
 dl{display:grid;grid-template-columns:auto 1fr;gap:11px 28px;align-items:center;border-block:1px solid var(--rule);padding:17px 0}
@@ -259,6 +261,15 @@ footer button:first-child{font-size:11px}
 nav{font-size:13px;gap:11px;white-space:nowrap}
 }
 @media(max-height:740px) and (max-width:590px) {
+[data-step="2"] #scene{height:clamp(96px,19svh,139px)}
+[data-step="2"] #bench{padding-block:15px}
+[data-step="2"] .kicker{margin-bottom:10px}
+.recap{font-size:15px;margin-top:12px}
+.recap+blockquote{font-size:23px;line-height:1.21;margin-block:12px 17px}
+:lang(zh) .recap+blockquote{line-height:1.45}
+.actions{margin-top:15px}
+.actions>*{padding-inline:10px;gap:6px}
+.actions .icon{width:16px}
 .sharing .sheet{padding:15px 17px}
 .sharing .sheet-head{padding-bottom:6px}
 .sharegrid{margin-top:10px;gap:5px}
@@ -267,6 +278,10 @@ nav{font-size:13px;gap:11px;white-space:nowrap}
 #preview{width:min(100%,24svh)}
 }
 @media(max-height:615px) and (max-width:590px){
+[data-step="2"] h1.outcome{font-size:41px}
+[data-step="2"] dl{gap:5px 12px;padding-block:8px}
+[data-step="2"] .actions{margin-top:10px}
+.recap+blockquote{font-size:21px;margin-block:9px 11px}
 #preview{width:min(100%,19svh)}
 .tools p{font-size:13px;line-height:1.34}
 }

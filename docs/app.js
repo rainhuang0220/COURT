@@ -115,10 +115,12 @@ function hearing(c, step) {
 }
 
 function verdict(c) {
+  const recap = openFile ? '<p class="recap">' + c.confession + t(' ', '') + c.reversal + '</p>' : ''
   return '<h1 class="outcome" tabindex="-1" id="heading">' + decision.verdict + t('.', '。') + '</h1>' +
     '<div class="finding">' + icon('scales') + decision.finding + ' &nbsp; / &nbsp; ' + c.charge + '</div>' +
-    '<blockquote>“' + decision.order + '”</blockquote>' +
-    '<dl><dt>' + t('For the AI', '你给 AI') + '</dt><dd>' + decision.machine + '</dd><dt>' + t('For you', '你给自己') + '</dt><dd>' + decision.human + '</dd></dl>' +
+    recap + '<blockquote>“' + decision.order + '”</blockquote>' +
+    '<dl><dt>' + t('For the AI', openFile ? '给 AI' : '你给 AI') + '</dt><dd>' + decision.machine + '</dd>' +
+    '<dt>' + (openFile ? t('For the human', '给自己') : t('For you', '你给自己')) + '</dt><dd>' + decision.human + '</dd></dl>' +
     '<div class="actions">' + (openFile ? btn('start', t('Stand trial', '我也来受审') + icon('next'), 'primary') +
       btn('share', icon('share') + t('Share verdict', '分享判决书'), 'secondary') :
       btn('share', icon('share') + t('Share verdict', '分享判决书'), 'primary') +
@@ -276,7 +278,8 @@ async function shareSheet() {
     if (!modal.open || !preview.isConnected) return
     posterUrl = URL.createObjectURL(blob)
     const img = new Image()
-    img.alt = (mic ? decision.line + ' · ' : '') + decision.order
+    const evidence = mic ? decision.line : data().confession + t(' ', '') + data().reversal
+    img.alt = [evidence, decision.verdict, decision.order].join(' · ')
     img.src = posterUrl
     preview.append(img)
     $('#download').href = posterUrl

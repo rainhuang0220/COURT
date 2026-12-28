@@ -48,6 +48,30 @@ test('a playable README option leads directly to the cross-examination',async({p
   await expect(page.locator('blockquote')).toContainText(getCase('retry','zh').orders[2])
 })
 
+test('the shared ruling explains both sides before the punchline, even after switching language', async ({page})=>{
+  await page.goto('./zh/voice.html#voice/11')
+  const recap = page.locator('.recap')
+  for (const lang of ['zh','en']) {
+    const item = getCase('voice',lang)
+    await expect(recap).toContainText(item.confession)
+    await expect(recap).toContainText(item.reversal)
+    await expect(page.locator('.recap + blockquote')).toContainText(item.orders[4])
+    await action(page,'share').click()
+    const image = page.locator('#preview img')
+    await expect(image).toBeVisible()
+    const alt = await image.getAttribute('alt')
+    for (const s of [item.confession,item.reversal,item.orders[4]]) expect(alt).toContain(s)
+    await action(page,'close').click()
+    if (lang === 'zh') await action(page,'lang').click()
+  }
+  await action(page,'start').click()
+  blankCase(page, 'en','voice')
+  await pick(page,1)
+  await pick(page,1)
+  await expect(page.locator('#bench blockquote')).toContainText(getCase('voice','en').orders[4])
+  await expect(recap).toHaveCount(0)
+})
+
 test('no requests or persisted choices during judgment or export', async ({page})=>{
   await page.goto(path('zh','scope'))
   await page.evaluate(()=>document.fonts.ready)
