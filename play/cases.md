@@ -99,4 +99,4 @@ Choose twice in [Case 008](https://rainhuang0220.github.io/COURT/en/year.html). 
 
 **Keep it private or share the joke.** One tap copies the verdict and fresh case link, or opens your device’s share menu. For just the question, open **Verdict card → Links and Markdown**. On supported devices, **Image + link** sends the PNG and the same fresh case to the share menu. Some apps keep only the image, so it has a QR too. The image and optional result link reveal both choices.
 
-The two-choice game and [offline edition](https://github.com/rainhuang0220/COURT/releases/latest/download/court.html) use a scripted judge and 72 written endings per language. No account, API key, chat access or analytics. Ordinary hosting logs may record file requests. [See the rules](../docs/law.js).
+The two-choice game and [offline edition](https://github.com/rainhuang0220/COURT/releases/download/v1.4.0/court.html) use a scripted judge and 72 written endings per language. No account, API key, chat access or analytics. Ordinary hosting logs may record file requests. [See the rules](../docs/law.js).

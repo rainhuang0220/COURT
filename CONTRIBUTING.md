@@ -10,9 +10,11 @@ The game starts with one message to the player’s own AI. Preserve that simplic
 
 Use Node.js 22 or later. Run `npm start` and open [localhost](http://127.0.0.1:4176/). The site and `npm test` require no packages. For the full browser suite, run `npm ci`, `npx playwright install chromium webkit` and `npm run check`. Set `COURT_CHROME=chrome` to use installed Chrome.
 
+The release contains `agent.md` and a standalone `court.html`. Run `npm run build` to create both in `dist/`. Open the HTML file and use **Have a poster link?** to save an AI judgment offline. Only the player’s own AI has access to their conversation.
+
 ## Archived two-choice game
 
-The [English](play/cases.md) and [Chinese](play/cases.zh-CN.md) case files remain available for existing links. Run `npm run build` for the standalone scripted game.
+The [English](play/cases.md) and [Chinese](play/cases.zh-CN.md) case files remain available for existing links. The standalone archive builds as `dist/classic.html`.
 
 Start with [one sentence](https://github.com/rainhuang0220/COURT/issues/new?template=case.yml). English or Chinese works. A public issue is visible to everyone. Invent the details and omit chat logs, names and identifying information.
 

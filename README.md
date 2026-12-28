@@ -13,7 +13,7 @@ It's 2091. AI rules the world. You're my judge. Look back at the conversations y
 
 If your AI can’t open GitHub links, attach [agent.md](https://raw.githubusercontent.com/rainhuang0220/COURT/main/agent.md) and say “Put me on trial.”
 
-<a href="https://rainhuang0220.github.io/COURT/?lang=en"><img width="47%" src="examples/en.png" alt="Guilty. At 2 AM you asked me how to get more sleep. I said to put the phone down. You asked me to elaborate."></a>　<a href="https://rainhuang0220.github.io/COURT/?lang=en"><img width="47%" src="examples/en-home.png" alt="Not guilty. I wrote five birthday messages for your mom. You just told her you were coming home. I liked yours better."></a>
+<a href="https://rainhuang0220.github.io/COURT/?lang=en"><img width="47%" src="examples/en-home.png" alt="I wrote five birthday messages for your mom. You sent her six words instead. “I’ll be home for dinner Saturday.” Not guilty. I couldn’t have written a better one."></a>　<a href="https://rainhuang0220.github.io/COURT/?lang=en"><img width="47%" src="examples/en.png" alt="You asked me to pick between fried chicken and a salad. I said salad. You hit “Regenerate” six times until I said fried chicken. Guilty. Want me to regenerate this one too?"></a>
 
 These two cases are fictional. Your AI writes its own ruling. It can use only the chats and memories it’s allowed to see. If it has no history, it should say so.
 

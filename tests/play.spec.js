@@ -75,6 +75,7 @@ test('the shared ruling explains both sides before the punchline, even after swi
 
 test('no requests or persisted choices during judgment or export', async ({page})=>{
   await page.goto(path('zh','scope'))
+  await page.waitForURL('**/zh/scope.html')
   await page.evaluate(()=>document.fonts.ready)
   const calls = []
   page.on('request',r=>{ if(r.url().startsWith('http'))calls.push(r.url()) })
@@ -223,6 +224,7 @@ test('keyboard, privacy notice, case reset, sound opt-in', async ({page})=>{
 
 test('no clipping or horizontal scroll on phone, tablet or laptop',async({page})=>{
   await page.goto(path('en','retry'))
+  await page.waitForURL('**/en/retry.html')
   await page.evaluate(()=>document.fonts.ready)
   for(const [width,height] of [[320,568],[360,740],[375,667],[390,844],[414,896],[768,1024],[820,1180],[1024,768],[1366,768],[1520,930]]){
     await page.setViewportSize({width,height})
@@ -245,7 +247,7 @@ test('downloaded HTML plays offline, switches cases and generates images',async(
   const network = []
   page.on('request',r=>{ if(r.url().startsWith('http'))network.push(r.url()) })
   await context.setOffline(true)
-  await page.goto(new URL('../dist/court.html',import.meta.url).href)
+  await page.goto(new URL('../dist/classic.html',import.meta.url).href)
   await action(page,'next').click({timeout:5000})
   await pick(page,2)
   await pick(page,1)
@@ -325,7 +327,7 @@ test('IME confirmation does not submit a plea and typing a/b/c never picks an ex
 
 test('the five-word appeal and its share image also work completely offline',async({page,context})=>{
   await context.setOffline(true)
-  await page.goto(new URL('../dist/court.html?lang=zh',import.meta.url).href)
+  await page.goto(new URL('../dist/classic.html?lang=zh',import.meta.url).href)
   await action(page,'files').click()
   await page.locator('#modal [data-do="mic"]').click()
   await page.reload()

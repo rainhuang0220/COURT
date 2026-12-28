@@ -77,3 +77,46 @@ test('broken AI links explain how to recover without rendering the example as th
   await expect(page.locator('#url')).toHaveValue('')
   await expect(page.locator('#save')).toBeVisible()
 })
+
+test('a delayed font and a stalled PNG encoder do not prevent saving a verdict',async({page})=>{
+  const assets=[]
+  page.on('request',r=>assets.push(new URL(r.url()).pathname.split('/').at(-1)))
+  await page.addInitScript(()=>{
+    Object.defineProperty(document.fonts,'load',{value:()=>new Promise(()=>{})})
+    HTMLCanvasElement.prototype.toBlob=()=>{}
+  })
+  await page.goto('./'+posterURL(example.en).slice(home.length),{waitUntil:'domcontentloaded'})
+  await expect(page.locator('#save')).toBeVisible()
+  await expect(page.locator('#judgment')).toHaveAttribute('alt',verdictText(example.en))
+  const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#save').click()])
+  const png=await readFile(await download.path())
+  expect([png.readUInt32BE(16),png.readUInt32BE(20)]).toEqual([1080,1350])
+  expect(assets).not.toContain('cases.js')
+  expect(assets).not.toContain('mic.js')
+  expect(assets).not.toContain('law.js')
+})
+test('the standalone file saves the agent and renders a judgment offline',async({page,context})=>{
+  const out=[],errors=[]
+  page.on('request',r=>{if(/^https?:/.test(r.url())) out.push(r.url())})
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('console',e=>{if(e.type()==='error')errors.push(e.text())})
+  await context.setOffline(true)
+  await page.goto(new URL('../dist/court.html?lang=zh',import.meta.url).href)
+  await expect(page.locator('#prompt')).toBeVisible()
+  await expect(page.locator('#judgment')).toHaveAttribute('alt',verdictText(example.zh))
+  const [file]=await Promise.all([page.waitForEvent('download'),page.locator('#agent').click()])
+  expect(await readFile(await file.path(),'utf8')).toBe(agentFile)
+  await page.locator('#recover').click()
+  const card={...example.en,result:'G',line:'Try again.'}
+  await page.locator('#url').fill(posterURL(card))
+  await page.locator('#make').click()
+  await expect(page.locator('#judgment')).toHaveAttribute('alt',verdictText(card))
+  const [image]=await Promise.all([page.waitForEvent('download'),page.locator('#save').click()])
+  const png=await readFile(await image.path())
+  expect([png.readUInt32BE(16),png.readUInt32BE(20)]).toEqual([1080,1350])
+  await page.goto(new URL('../dist/court.html?lang=zh'+posterURL(card).slice(home.length),import.meta.url).href)
+  await expect(page.locator('#save')).toBeVisible()
+  expect(new URL(page.url()).hash).toBe('')
+  expect(out).toEqual([])
+  expect(errors).toEqual([])
+})

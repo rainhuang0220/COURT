@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { wrap } from '../docs/poster.js'
+import { wrap } from '../docs/paper.js'
 import { cases } from '../docs/cases.js'
 
 const mock = {measureText: text => ({width:[...text].length})}

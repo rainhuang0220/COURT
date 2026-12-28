@@ -170,7 +170,7 @@ test('the annual trial and personalized image work with no connection at all',as
   const urls=[]
   page.on('request',r=>{if(r.url().startsWith('http'))urls.push(r.url())})
   await context.setOffline(true)
-  await page.goto(new URL('../dist/court.html?lang=en#year',import.meta.url).href)
+  await page.goto(new URL('../dist/classic.html?lang=en#year',import.meta.url).href)
   await pick(page,0)
   await pick(page,2)
   await action(page,'attach').click()

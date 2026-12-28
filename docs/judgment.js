@@ -1,5 +1,5 @@
 import { home, verdictName } from './judge.js'
-import { drawCode, wrap } from './poster.js'
+import { drawCode, wrap } from './paper.js'
 
 const serif='News, "Songti SC", "Noto Serif CJK SC", SimSun, serif'
 const sans='DM, "PingFang SC", "Microsoft YaHei", sans-serif'
@@ -20,8 +20,12 @@ export async function paintJudgment(canvas,art,card) {
   canvas.width=1080
   canvas.height=1350
   const ctx=canvas.getContext('2d')
-  const [photo]=await Promise.allSettled([art.decode(),document.fonts.load('540 48px DM'),
+  // Even on a weak connection, a stalled web font must not block saving.
+  const assets=Promise.allSettled([art.decode(),document.fonts.load('540 48px DM'),
     document.fonts.load('500 28px Plex'),document.fonts.load('650 56px News'),document.fonts.load('italic 480 100px News')])
+  let timeout
+  await Promise.race([assets,new Promise(resolve=>{timeout=setTimeout(resolve,2400)})])
+  clearTimeout(timeout)
   function print(s,font,x,y,color=ink,width=948,align='left') {
     ctx.fillStyle=color
     ctx.font=font
@@ -34,7 +38,7 @@ export async function paintJudgment(canvas,art,card) {
   ctx.fillRect(0,0,1080,1350)
   print('COURT','650 52px '+serif,62,78)
   print(t('2091   /   HIGH COURT OF AI','公元 2091 年　 /　AI 最高法院'),meta,1016,75,ink,700,'right')
-  if(photo.status==='fulfilled'&&art.naturalWidth){
+  if(art.complete&&art.naturalWidth){
     ctx.drawImage(art,0,art.naturalHeight*.045,art.naturalWidth,art.naturalHeight*.47,0,110,1080,338)
   }else{
     ctx.fillStyle=ink

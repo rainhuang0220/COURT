@@ -1,7 +1,6 @@
 import { agentFile, example, home, prompt, readVerdict, verdictText } from './judge.js'
 import { paintJudgment } from './judgment.js'
 import { icon } from './icons.js'
-import { route } from './law.js'
 
 const $ = id => document.getElementById(id)
 const download=URL.createObjectURL(new Blob([agentFile],{type:'text/markdown;charset=utf-8'}))
@@ -78,6 +77,28 @@ function recover(invalid=false) {
   $('error').textContent=invalid?t('This link is incomplete. Ask your AI to rewrite the short link.','链接格式不完整。可以请 AI 按开庭词末尾的格式重写链接。'):''
   if(!$('manual').open) $('manual').showModal()
 }
+// Chrome sometimes defers the async PNG encoder for several seconds after
+// closing a dialog. Use a synchronous snapshot only when that happens.
+function encodePNG(canvas) {
+  return new Promise((resolve,reject)=>{
+    function snapshot() {
+      try {
+        const data=canvas.toDataURL('image/png').split(',')[1]
+        const raw=atob(data)
+        const bytes=new Uint8Array(raw.length)
+        for(let i=0;i<raw.length;i++) bytes[i]=raw.charCodeAt(i)
+        resolve(new Blob([bytes],{type:'image/png'}))
+      } catch(e){ reject(e) }
+    }
+    if(!canvas.toBlob) return snapshot()
+    const timer=setTimeout(snapshot,650)
+    canvas.toBlob(blob=>{
+      clearTimeout(timer)
+      if(blob) resolve(blob)
+      else snapshot()
+    },'image/png')
+  })
+}
 async function show(card) {
   const version=++generation
   const received=!!card
@@ -96,7 +117,8 @@ async function show(card) {
   img.alt=verdictText(info)
   try {
     const canvas=await paintJudgment(document.createElement('canvas'),$('art'),info)
-    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+    if(version!==generation) return
+    const blob=await encodePNG(canvas)
     if(version!==generation) return
     if(!blob) throw Error('Could not render image')
     picture=URL.createObjectURL(blob)
@@ -116,18 +138,20 @@ async function show(card) {
   }
 }
 
-function start() {
+async function start() {
   const hash=location.hash
   // Older invitations used a fragment for a fixed case. Resolve only known
   // case names and digits, never treat an arbitrary fragment as a path.
-  if(/^#[a-z]+(?:\/(?:[0-2]{2}|r[0-2]))?$/.test(hash)) {
+  if(location.protocol!=='file:' && /^#[a-z]+(?:\/(?:[0-2]{2}|r[0-2]))?$/.test(hash)) {
+    const {route}=await import('./law.js')
+    if(location.hash!==hash) return
     const filing=route(hash)
     const id=hash==='#mic'?'five':filing.id
     location.replace(locale+'/'+id+'.html'+(filing.law==null?'':hash))
     return
   }
   const card=readVerdict(hash)
-  if(hash) history.replaceState(null,'',location.pathname+'?lang='+(card?.lang||locale))
+  if(hash) history.replaceState(null,'',location.protocol==='file:' ? location.href.split('#')[0] : location.pathname+'?lang='+(card?.lang||locale))
   show(card)
   if(hash&&!card) recover(true)
 }

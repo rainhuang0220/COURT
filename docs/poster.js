@@ -1,50 +1,11 @@
 import { link, number, getCase } from './law.js'
 import { micLink } from './mic.js'
-import { qrcode } from './vendor/qrcode.js'
+import { drawCode, wrap } from './paper.js'
 
 const paper = '#f7f4ed', ink = '#231f1b', red = '#bb2a19'
 const serif = 'News, "Songti SC", "Noto Serif CJK SC", SimSun, serif'
 const sans = 'DM, "PingFang SC", "Microsoft YaHei", sans-serif'
 const mono = 'Plex, "PingFang SC", sans-serif'
-
-// Balance the shortest layout, preferring a break after a complete thought.
-// Attach punctuation to its word. Do not split "4,812" or a pair of quotes.
-export function wrap(ctx, text, width, zh) {
-  const parts = zh ? text.match(/[“「（]*(?:\d[\d,]*|[A-Za-z]+|.)[。！、，？：」”）]*/gu) : text.split(' ')
-  const space = zh ? '' : ' '
-  const best = [{lines:[], cost:0}]
-  for (let end = 1; end <= parts.length; end++) {
-    for (let start = end - 1; start >= 0; start--) {
-      const line = parts.slice(start,end).join(space)
-      const length = ctx.measureText(line).width
-      if (length > width && end - start > 1) break
-      const prev = best[start]
-      const midClause = end !== parts.length && !/[.?!,，。？！][”」]?$/.test(line)
-      const cost = prev.cost + (1 - length / width) ** 2 + (midClause ? 0.045 : 0)
-      const prior = best[end]
-      if (!prior || prev.lines.length + 1 < prior.lines.length ||
-          (prev.lines.length + 1 === prior.lines.length && cost < prior.cost)) {
-        best[end] = {lines:[...prev.lines,line], cost}
-      }
-    }
-  }
-  return best.at(-1).lines
-}
-
-// The QR is always the unplayed case, even on the signed result.
-export function drawCode(ctx, url) {
-  const qr = qrcode(0, 'M')
-  qr.addData(url)
-  qr.make()
-  const n = qr.getModuleCount()
-  const unit = Math.floor(162 / n)
-  ctx.fillStyle = ink
-  for (let y = 0; y < n; y++) {
-    for (let x = 0; x < n; x++) {
-      if (qr.isDark(y, x)) ctx.fillRect(1007 - (n - x) * unit, 1228 + (y - Math.floor(n/2)) * unit, unit, unit)
-    }
-  }
-}
 
 export async function drawPoster(image, id, lang, result, evidence) {
   const zh = lang === 'zh'
