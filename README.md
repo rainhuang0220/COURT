@@ -113,7 +113,9 @@ Try “Play COURT with me. Use the last tiny change I asked for.” The skill as
 
 ## Put a trial in your README
 
-Copy the raw text of [one case](play/en/scope.md) into your own README. Both questions and all nine rulings travel together. No scripts, server or GitHub Actions required.
+After a web trial, choose **Share verdict → Links and Markdown → Copy Markdown for README**. Paste [four lines](play/README.md) into a README and readers can try the same case on GitHub. The link starts fresh.
+
+For the entire game in your README, copy the raw text of [one case](play/en/scope.md). Both questions and all nine rulings travel together. No scripts, server or GitHub Actions required.
 
 ## Put something on trial
 

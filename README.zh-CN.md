@@ -113,7 +113,9 @@ npx skills add rainhuang0220/COURT --skill court --project
 
 ## 把一案放进自己的 README
 
-挑一份喜欢的 [Markdown 案卷](play/zh/scope.md)，复制文件原文放进你的 README。两轮选择和九条判词都在这一个文件里，无需脚本、服务器或 GitHub Actions。
+在网页版选「分享判决书 → 链接和 Markdown → 复制 Markdown 判词」。把[四行判词](play/README.md#中文)贴进 README，读者就能在 GitHub 里重新审这桩案子。
+
+也可以直接复制一份 [Markdown 案卷](play/zh/scope.md)的原文。两轮选择和九条判词都在这一个文件里，无需脚本、服务器或 GitHub Actions。
 
 ## 出一道题
 

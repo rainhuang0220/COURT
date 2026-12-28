@@ -1,4 +1,4 @@
-import { repo, number, docket, getCase, positions, route, link, caption, decide } from './law.js'
+import { repo, number, docket, getCase, positions, route, link, caption, readmeQuote, decide } from './law.js'
 import { icon } from './icons.js'
 import { drawPoster } from './poster.js'
 import { examples, transcribe, hear, micLink, micCaption } from './mic.js'
@@ -321,14 +321,14 @@ function argue(n) {
     c.labels.map((line, i) => btn('amend', line + icon('next'), '', 'data-value="' + i + '"')).join('') + '</div>')
 }
 
-async function copyText(value, quote = false) {
+async function copyText(value, success = t('Link copied', '链接已复制')) {
   const input = $('#manual')
   const status = $('#sheet-notice')
   try {
     await navigator.clipboard.writeText(value)
     if (!status?.isConnected) return
     input.hidden = true
-    notice(quote ? t('Quote and case link copied', '已复制判词和案号链接') : t('Link copied', '链接已复制'))
+    notice(success)
   } catch {
     if (!input?.isConnected) return
     input.hidden = false
@@ -357,20 +357,23 @@ async function sendQuote() {
 }
 async function shareSheet() {
   const native = typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(shareData()))
-  const intro = mic ? t('The quote and image include your plea. Check them before sharing.', '判词和图片带有你入卷的发言。分享前请先确认。') :
-    t('The quote comes with a fresh trial. You can also send just the question.', '判词会附上原题，对方打开后自己选。也可以只出题。')
+  const intro = mic ? t('Your quote and image include your plea. The link and QR open a blank mic.', '判词和图片带有你入卷的发言，请先确认。链接和二维码只会打开空白话筒。') :
+    evidence ? t('The quote and image show your count, with no handle or repo names. Links start fresh.', '判词和图片含仓库数，不含用户名或仓库名。对方打开链接后自己选。') :
+    t('The quote invites a fresh trial. The image and result link show both choices.', '判词会附上原题，对方打开后自己选。图片和结果链接会展示你的两次选择。')
+  const links = mic ? btn('case-link', icon('link') + t('Copy blank mic link', '复制空白话筒链接'), 'secondary') :
+    '<details class="extras"><summary>' + t('Links and Markdown','链接和 Markdown') + '</summary>' +
+      btn('case-link', icon('link') + t('Copy case link only','只复制案号链接')) +
+      (evidence ? '' : btn('result-link', icon('link') + t('Copy result link', '复制结果链接'))) +
+      btn('readme', icon('github') + t('Copy Markdown for README','复制 Markdown 判词')) +
+    '</details>'
   sheet(t('Share verdict', '分享判决书'), '<div class="sharegrid"><div id="preview"></div><div class="tools">' +
     '<p>' + intro + '</p>' +
     '<div class="tool-pair">' + (native ?
       btn('send-quote', icon('share') + t('Send quote', '发送判词'), 'primary') +
       btn('quote', icon('clip') + t('Copy quote', '复制判词'), 'secondary') :
       btn('quote', icon('clip') + t('Copy quote + case link', '复制判词和案号链接'), 'primary')) + '</div>' +
-    btn('case-link', icon('link') + t('Copy case link only', '只复制案号链接'), 'secondary') +
-    '<p>' + (evidence ? t('The quote and image show your count. No handle or repo names. Links start fresh.', '判词和图片含仓库数，不含用户名或仓库名。链接始终是空白题。') :
-      mic ? t('The link and QR open an empty microphone.', '链接和二维码只会打开空白话筒。') :
-      t('The image and result link include your two choices.', '图片和结果链接含你的两次选择。')) + '</p>' +
     '<div class="tool-pair"><a class="secondary" id="download" aria-disabled="true" download="COURT-' + id + '.png">' + icon('down') + t('Preparing image…', '正在生成图片…') + '</a></div>' +
-    (mic || evidence ? '' : btn('result-link', icon('link') + t('Copy result link', '复制结果链接'), 'secondary')) +
+    links +
     '<textarea id="manual" rows="3" readonly hidden aria-label="' + t('Text to copy','待复制内容') + '"></textarea></div></div>', 'sharing')
   const preview = $('#preview')
   try {
@@ -451,7 +454,10 @@ document.addEventListener('click', async event => {
     case 'close': closeSheet(); break
     case 'share': await shareSheet(); break
     case 'send-quote': await sendQuote(); break
-    case 'quote': await copyText(quoteText(), true); break
+    case 'quote': await copyText(quoteText(), t('Quote and case link copied', '已复制判词和案号链接')); break
+    case 'readme':
+      await copyText(readmeQuote(id,lang,decision,evidence), t('Markdown copied for your README', '已复制判词，可粘贴到 README'))
+      break
     case 'case-link': await copyText(mic ? micLink(lang) : link(id, lang)); break
     case 'result-link': await copyText(link(id, lang, decision)); break
     case 'appeal': appealSheet(); break

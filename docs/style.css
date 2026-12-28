@@ -138,6 +138,11 @@ dialog[open]{animation:appear .18s ease}
 .tools p{font-size:15px;margin:10px 0}
 .tools .primary,.tools .secondary{font-size:15px;padding:10px;min-height:45px}
 .tool-pair :is(button,a){padding-inline:4px;gap:6px}
+.extras{font-size:15px}
+.extras summary{padding-block:12px;cursor:pointer;font-weight:550;min-height:44px}
+.extras summary:hover{color:var(--red)}
+.extras summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.extras button{width:100%;justify-content:flex-start;min-height:44px;border-top:1px solid var(--rule)}
 .tools textarea{width:100%;padding:9px;background:#fffdf7;border:1px solid var(--rule);font:15px/1.4 var(--sans);color:var(--ink);resize:vertical}
 #sheet-notice:not(:empty){margin-top:14px;text-align:center;font-size:15px;color:var(--red)}
 #notice:not(:empty){position:fixed;inset:auto 50% 28px auto;transform:translateX(50%);white-space:nowrap;color:white;background:var(--ink);font-size:14px;padding:12px 20px;pointer-events:none;z-index:5}

@@ -49,6 +49,21 @@ export function caption(id, lang, result, evidence) {
   ].join('\n')
 }
 
+// A self-contained quote that also works in a profile README. No third-party
+// badge, remote image or visitor counter. Only static case text and a count.
+export function readmeQuote(id, lang, {law,plea}, evidence) {
+  const c = getCase(id,lang,evidence)
+  const d = decide(id,lang,law,plea)
+  const zh = lang === 'zh'
+  const entry = repo + '/blob/main/play/' + lang + '/' + id + '.md'
+  return [
+    '> [**COURT · 2091**](' + repo + ') · ' + c.charge + ' · `' + d.verdict + '`',
+    '> ' + c.confession + (zh ? '' : ' ') + c.reversal,
+    '> **“' + d.order + '”**',
+    '> [' + (zh ? '换你出庭，在 GitHub 选两次 →' : 'Your turn. Two clicks inside GitHub →') + '](' + entry + ')'
+  ].join('\\\n')
+}
+
 // These are dramatic outcomes, not a moral score. Equal treatment can be cruel.
 export const outcomes = {
   en: ['Guilty', 'Acquitted', 'Dismissed', 'Guilty', 'Pardoned'],

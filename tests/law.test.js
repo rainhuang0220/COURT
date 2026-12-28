@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { cases } from '../docs/cases.js'
-import { caption, decide, getCase, link, number, route, positions, docket } from '../docs/law.js'
+import { caption, decide, getCase, link, number, route, positions, docket, readmeQuote, repo } from '../docs/law.js'
 import { invitationPage } from '../scripts/invitations.js'
 import { books, trial, playable } from '../scripts/readme.js'
 
@@ -121,6 +121,12 @@ for (const lang of ['en', 'zh']) {
       const quote = caption(item.id,lang,d)
       assert.ok(quote.includes(c.reversal))
       assert.doesNotMatch(quote,/””/)
+      const md = readmeQuote(item.id,lang,d)
+      assert.equal(md.split('\\\n').length,4)
+      assert.ok(md.includes(c.confession) && md.includes(c.reversal) && md.includes(d.order))
+      const destinations = [...md.matchAll(/\]\(([^)]+)\)/g)].map(hit=>hit[1])
+      assert.deepEqual(destinations,[repo,repo+'/blob/main/play/'+lang+'/'+item.id+'.md'])
+      assert.doesNotMatch(md,/!\[|<|https?:\/\/(?!github\.com\/rainhuang0220\/COURT)/)
       assert.ok(quote.includes(c.confession) && quote.includes(d.order) && quote.includes(d.verdict))
       const target = quote.split('\n').at(-1)
       assert.equal(target,link(item.id,lang))
@@ -132,3 +138,9 @@ for (const lang of ['en', 'zh']) {
     assert.doesNotMatch(JSON.stringify(c),/[<>]/)
   })
 }
+
+test('the profile guide contains two exact, copyable examples',()=>{
+  const guide=readFileSync('play/README.md','utf8')
+  assert.ok(guide.includes(readmeQuote('voice','zh',{law:1,plea:1})))
+  assert.ok(guide.includes(readmeQuote('year','en',{law:0,plea:2})))
+})
