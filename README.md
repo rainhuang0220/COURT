@@ -93,11 +93,11 @@ Eight tiny courtroom dramas. Two choices per trial. The judge remembers your fir
 
 **[Put your 2026 GitHub record on trial](https://rainhuang0220.github.io/COURT/en/year.html)** · “Sentenced to ship one project. You may not build a dashboard to track your sentence.”
 
-In Case 008, play as written, enter a number locally or select **Get my 2026**. Only that lookup sends your username directly to GitHub. The [counter](docs/github.js) checks your latest 100 public repos for non-forks created in 2026 UTC. The game keeps only the count and whether the sample may be partial. A personalized image or quote shows the count, with no handle or repo names. All links start a fresh trial in this mode. A repo count says nothing about how many projects you finished.
+Choose twice in [Case 008](https://rainhuang0220.github.io/COURT/en/year.html). Once you know your verdict, **Add my 2026 repo count** lets you put a number on the card. Enter a number locally or use **Get my 2026** on the annual page. Only the lookup sends your username directly to GitHub. The [counter](docs/github.js) checks your latest 100 public repos for non-forks created in 2026 UTC. The game keeps only the count and whether the sample may be partial. A personalized image or quote shows the count, with no handle or repo names. All links start a fresh trial in this mode. A repo count says nothing about how many projects you finished.
 
 **[Your defense in five words?](https://rainhuang0220.github.io/COURT/en/five.html)** Try “I request a different judge.” Or write your own appeal. The mic cuts out after word five. This bonus scene uses [scripted replies](docs/mic.js) on your device. No recording or upload. The image and quote show your plea. The link always opens a blank mic. Offline, open **Case files → Bonus**. [Try three pleas on GitHub](play/en/five.md).
 
-**Keep it private or share the joke.** Copy the punchline with a fresh case, or send just the question. On supported devices, **Image + link** sends the PNG and the same fresh case to the share menu. Some apps keep only the image, so it has a QR too. The image and optional result link reveal both choices.
+**Keep it private or share the joke.** One tap copies the verdict and fresh case link, or opens your device’s share menu. For just the question, open **Verdict card → Links and Markdown**. On supported devices, **Image + link** sends the PNG and the same fresh case to the share menu. Some apps keep only the image, so it has a QR too. The image and optional result link reveal both choices.
 
 The browser game uses a scripted judge and 72 written endings per language. No account, API key, chat access or analytics. Ordinary hosting logs may record file requests. [See the rules](docs/law.js).
 
@@ -115,7 +115,7 @@ Try “Play COURT with me. Use the last tiny change I asked for.” The skill as
 
 ## Put a trial in your README
 
-After a web trial, choose **Share verdict → Links and Markdown → Copy Markdown for README**. Paste [four lines](play/README.md) into a README and readers can try the same case on GitHub. The link starts fresh.
+After a web trial, choose **Verdict card → Links and Markdown → Copy Markdown for README**. Paste [four lines](play/README.md) into a README and readers can try the same case on GitHub. The link starts fresh.
 
 For the entire game in your README, copy the raw text of [one case](play/en/scope.md). Both questions and all nine rulings travel together. No scripts, server or GitHub Actions required.
 

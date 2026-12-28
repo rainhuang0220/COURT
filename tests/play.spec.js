@@ -33,6 +33,7 @@ for(const lang of ['en','zh']) {
         await pick(page,y)
         const d = decide(id,lang,x,y)
         await expect(page.locator('blockquote')).toContainText(d.order)
+        await expect(page.locator('.recap')).toContainText(getCase(id,lang).reversal)
         await expect(page.locator('h1')).toContainText(d.verdict)
         blankCase(page, lang, id)
       }
@@ -69,7 +70,7 @@ test('the shared ruling explains both sides before the punchline, even after swi
   await pick(page,1)
   await pick(page,1)
   await expect(page.locator('#bench blockquote')).toContainText(getCase('voice','en').orders[4])
-  await expect(recap).toHaveCount(0)
+  await expect(recap).toContainText(getCase('voice','en').confession)
 })
 
 test('no requests or persisted choices during judgment or export', async ({page})=>{
@@ -172,10 +173,13 @@ test('browser share tracks language and case without exposing a private plea', a
   await expect(page.locator('.testimony')).toHaveText(getCase('limit','en').exhibit)
   await action(page,'next').click()
   blankCase(page, 'en', 'year')
-  await expect(page.locator('.attach')).toBeVisible()
   await expect(page.locator('#record')).toHaveCount(0)
-  await page.locator('.attach').click()
-  await expect(page.locator('#record')).toBeVisible()
+  await pick(page,0)
+  await pick(page,2)
+  await action(page,'attach').click()
+  await expect(page.locator('#record')).toHaveAttribute('inputmode','numeric')
+  await expect(action(page,'manual-count')).toHaveCount(0)
+  await action(page,'close').click()
   await action(page,'next').click()
   blankCase(page, 'en', 'retry')
   await page.goto('./en/limit.html#limit/02')
@@ -376,11 +380,12 @@ test('an image can travel with a tappable fresh trial, never the sender’s URL'
       await page.locator('#plea').fill('我选择沉默绝密')
       await action(page,'speak').click()
     } else if (id==='year') {
+      await pick(page,0)
+      await pick(page,2)
+      await action(page,'attach').click()
       await action(page,'manual-count').click()
       await page.locator('#record').fill('214')
       await action(page,'count-repos').click()
-      await pick(page,0)
-      await pick(page,2)
     }
     await action(page,'share').click()
     await expect(page.locator('#preview img')).toBeVisible()
@@ -494,4 +499,89 @@ test('without JavaScript the invitation still points to this same playable GitHu
       await expect(link).toHaveAttribute('href','https://github.com/rainhuang0220/COURT/blob/main/play/'+lang+'/'+id+'.md')
     }
   } finally {await context.close()}
+})
+
+test('no setup, two choices, one optional click for a standalone verdict', async ({page})=>{
+  await page.addInitScript(()=>{
+    window.writes=[]
+    Object.defineProperty(navigator,'share',{value:undefined})
+    Object.defineProperty(navigator,'clipboard',{value:{writeText:async message=>window.writes.push(message)}})
+  })
+  await page.goto('./zh/please.html')
+  await expect(page.locator('.kicker')).toContainText('共两问')
+  await pick(page,0)
+  await expect(page.locator('.kicker')).toContainText('最后一问')
+  await pick(page,2)
+  await expect(page.locator('.recap')).toContainText('4,812')
+  expect(await page.evaluate(()=>window.writes)).toEqual([])
+  await page.getByRole('button',{name:'复制判词',exact:true}).click()
+  await expect(page.locator('#modal')).not.toBeVisible()
+  await expect(page.locator('#notice')).toContainText('原题')
+  expect(await page.evaluate(()=>window.writes)).toEqual([caption('please','zh',decide('please','zh',0,2))])
+})
+
+test('the first share tap opens the native sheet directly and cancel is final', async ({page})=>{
+  await page.addInitScript(()=>{
+    window.sends=[]
+    Object.defineProperty(navigator,'canShare',{value:data=>!!data.text})
+    Object.defineProperty(navigator,'share',{value:async data=>{
+      window.sends.push(data)
+      if (window.sends.length===1) throw new DOMException('Dismissed','AbortError')
+      if (window.sends.length===2) throw new DOMException('Unavailable','NotAllowedError')
+    }})
+  })
+  await page.goto('./en/retry.html')
+  await pick(page,0)
+  await pick(page,2)
+  expect(await page.evaluate(()=>window.sends)).toEqual([])
+  const send=page.getByRole('button',{name:'Send verdict',exact:true})
+  await send.click()
+  await expect(page.locator('#modal')).not.toBeVisible()
+  const payload=await page.evaluate(()=>window.sends)
+  expect(payload).toHaveLength(1)
+  expect(payload[0].text+'\n'+payload[0].url).toBe(caption('retry','en',decide('retry','en',0,2)))
+  await send.click()
+  await expect(page.locator('#sheet-notice')).toContainText('Copy quote')
+  expect(await page.evaluate(()=>window.sends.length)).toBe(2)
+  await expect(action(page,'quote')).toBeVisible()
+})
+
+test('a blocked quick copy leaves the full story selected and ready for manual copying', async ({page})=>{
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,'share',{value:undefined})
+    Object.defineProperty(navigator,'clipboard',{value:undefined})
+  })
+  await page.goto('./en/voice.html')
+  await pick(page,1)
+  await pick(page,1)
+  await action(page,'quick').click()
+  const field=page.locator('#manual')
+  const copy=caption('voice','en',decide('voice','en',1,1))
+  await expect(field).toHaveValue(copy)
+  await expect(field).toBeFocused()
+  expect(await field.evaluate(t=>t.value.slice(t.selectionStart,t.selectionEnd))).toBe(copy)
+})
+
+test('a compact phone keeps the whole choice and verdict actions within reach when native sharing is blocked', async ({page})=>{
+  await page.setViewportSize({width:320,height:568})
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,'share',{value:async()=>{throw Error('blocked')}})
+    Object.defineProperty(navigator,'canShare',{value:()=>{throw new DOMException('blocked','NotAllowedError')}})
+  })
+  await page.goto('./en/voice.html')
+  const fits=async locator=>{
+    const box=await locator.boundingBox()
+    expect(box.y+box.height).toBeLessThanOrEqual(568)
+    expect(box.x+box.width).toBeLessThanOrEqual(320)
+  }
+  await expect(action(page,'choose')).toHaveCount(3)
+  await fits(action(page,'choose').last())
+  await pick(page,1)
+  await fits(action(page,'choose').last())
+  await pick(page,1)
+  await expect(action(page,'quick')).toHaveText('Copy verdict')
+  await fits(action(page,'quick'))
+  await fits(action(page,'share'))
+  await action(page,'share').click()
+  await expect(page.locator('#download')).toHaveAttribute('href',/^blob:/)
 })

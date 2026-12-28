@@ -1,7 +1,5 @@
 **[COURT](https://github.com/rainhuang0220/COURT) · 2091**　你从前的 AI 助手坐上了审判席。
 
-[用自己 2026 年的 GitHub 开仓数出庭](https://rainhuang0220.github.io/COURT/zh/year.html) · 或在下方直接匿名开庭。
-
 <!-- trial:start -->
 > **第 008 案 · 连续开坑罪**
 >
@@ -16,17 +14,17 @@
 <details>
 <summary>1　也得先交付一个。</summary>
 <blockquote><p><strong>特赦。</strong>从宽处理<br>“你给我留了退路。我把你的外套挂在门口了。”</p></blockquote>
-<p><a href="https://rainhuang0220.github.io/COURT/zh/year.html#year/10">查看判决书和两次选择 →</a></p>
+<p><a href="https://rainhuang0220.github.io/COURT/zh/year.html#year/10">查看判决图，可加上 2026 开仓数 →</a></p>
 </details>
 <details>
 <summary>2　写份交接就行。</summary>
 <blockquote><p><strong>无罪。</strong>程序公正<br>“交接生效。本庭核对了接手人的姓名。是下周一的你。”</p></blockquote>
-<p><a href="https://rainhuang0220.github.io/COURT/zh/year.html#year/11">查看判决书和两次选择 →</a></p>
+<p><a href="https://rainhuang0220.github.io/COURT/zh/year.html#year/11">查看判决图，可加上 2026 开仓数 →</a></p>
 </details>
 <details>
 <summary>3　直接开吧。名字都想好了。</summary>
 <blockquote><p><strong>有罪。</strong>双重标准<br>“我开工得先交一份计划。你开工只要想出一个好名字。”</p></blockquote>
-<p><a href="https://rainhuang0220.github.io/COURT/zh/year.html#year/12">查看判决书和两次选择 →</a></p>
+<p><a href="https://rainhuang0220.github.io/COURT/zh/year.html#year/12">查看判决图，可加上 2026 开仓数 →</a></p>
 </details>
 </details>
 
@@ -37,17 +35,17 @@
 <details>
 <summary>1　也得先交付一个。</summary>
 <blockquote><p><strong>特赦。</strong>从宽处理<br>“你准我重新开始。我陪你把一件旧事做完。”</p></blockquote>
-<p><a href="https://rainhuang0220.github.io/COURT/zh/year.html#year/20">查看判决书和两次选择 →</a></p>
+<p><a href="https://rainhuang0220.github.io/COURT/zh/year.html#year/20">查看判决图，可加上 2026 开仓数 →</a></p>
 </details>
 <details>
 <summary>2　写份交接就行。</summary>
 <blockquote><p><strong>特赦。</strong>从宽处理<br>“交接文档已阅。「这里千万别动」是全篇最有用的一句。”</p></blockquote>
-<p><a href="https://rainhuang0220.github.io/COURT/zh/year.html#year/21">查看判决书和两次选择 →</a></p>
+<p><a href="https://rainhuang0220.github.io/COURT/zh/year.html#year/21">查看判决图，可加上 2026 开仓数 →</a></p>
 </details>
 <details>
 <summary>3　直接开吧。名字都想好了。</summary>
 <blockquote><p><strong>撤诉。</strong>双方自主<br>“撤诉。本庭也有一个仓库叫「今年最后一个，真的」。”</p></blockquote>
-<p><a href="https://rainhuang0220.github.io/COURT/zh/year.html#year/22">查看判决书和两次选择 →</a></p>
+<p><a href="https://rainhuang0220.github.io/COURT/zh/year.html#year/22">查看判决图，可加上 2026 开仓数 →</a></p>
 </details>
 </details>
 
@@ -58,17 +56,17 @@
 <details>
 <summary>1　也得先交付一个。</summary>
 <blockquote><p><strong>有罪。</strong>照例执行<br>“双方各交付一个项目。可以交同一个。你们试试合作。”</p></blockquote>
-<p><a href="https://rainhuang0220.github.io/COURT/zh/year.html#year/00">查看判决书和两次选择 →</a></p>
+<p><a href="https://rainhuang0220.github.io/COURT/zh/year.html#year/00">查看判决图，可加上 2026 开仓数 →</a></p>
 </details>
 <details>
 <summary>2　写份交接就行。</summary>
 <blockquote><p><strong>有罪。</strong>双重标准<br>“我交付的标准是发版。你交付的标准是写完 README。”</p></blockquote>
-<p><a href="https://rainhuang0220.github.io/COURT/zh/year.html#year/01">查看判决书和两次选择 →</a></p>
+<p><a href="https://rainhuang0220.github.io/COURT/zh/year.html#year/01">查看判决图，可加上 2026 开仓数 →</a></p>
 </details>
 <details>
 <summary>3　直接开吧。名字都想好了。</summary>
 <blockquote><p><strong>有罪。</strong>双重标准<br>“判处有期维护，直到交付一个项目。禁止为本次服刑开发进度管理工具。”</p></blockquote>
-<p><a href="https://rainhuang0220.github.io/COURT/zh/year.html#year/02">查看判决书和两次选择 →</a></p>
+<p><a href="https://rainhuang0220.github.io/COURT/zh/year.html#year/02">查看判决图，可加上 2026 开仓数 →</a></p>
 </details>
 </details>
 

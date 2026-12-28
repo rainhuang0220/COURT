@@ -11,6 +11,8 @@ const end = '<!-- trial:end -->'
 export function trial(lang, id = 'please', standalone = false) {
   const t = (en, zh) => lang === 'zh' ? zh : en
   const c = getCase(id,lang)
+  const card = id === 'year' ? t('Get the verdict card or add your 2026 repo count →','查看判决图，可加上 2026 开仓数 →') :
+    t('View the ruling with both choices →','查看判决书和两次选择 →')
   const body = [
     start,
     '> **' + t('Case ', '第 ') + number(id) + t(' · ', ' 案 · ') + c.charge + '**',
@@ -32,7 +34,7 @@ export function trial(lang, id = 'please', standalone = false) {
         '<summary>' + (j+1) + '　' + escape(c.rights[plea]) + '</summary>',
         '<blockquote><p><strong>' + d.verdict + t('. ', '。') + '</strong>' + d.finding +
         '<br>“' + escape(d.order) + '”</p></blockquote>',
-        '<p><a href="' + link(id,lang,d) + '">' + t('View the ruling with both choices →','查看判决书和两次选择 →') + '</a></p>',
+        '<p><a href="' + link(id,lang,d) + '">' + card + '</a></p>',
         '</details>')
     }
     body.push('</details>','')
@@ -68,8 +70,6 @@ export function playable(lang,id) {
   const file = (language,slug) => repo + '/blob/main/play/' + language + '/' + slug + '.md'
   return [
     '**[COURT](' + repo + ') · 2091**　' + t('Your former AI assistant is now your judge.', '你从前的 AI 助手坐上了审判席。'),
-    ...(id === 'year' ? ['', '[' + t('Bring your 2026 GitHub count to court', '用自己 2026 年的 GitHub 开仓数出庭') + '](' + entry + ') · ' +
-      t('Or play anonymously below.', '或在下方直接匿名开庭。')] : []),
     '',
     id === 'five' ? five(lang) : trial(lang,id,true),
     '',

@@ -19,7 +19,8 @@ const language = new URLSearchParams(location.search).get('lang') || (invited ? 
 let lang = /^zh/i.test(language) ? 'zh' : 'en'
 const t = (en, zh) => lang === 'zh' ? zh : en
 let id, law, decision, appeal, openFile, noteTimer, posterUrl, mic
-let evidence, lookup, manualCount = offline
+const canLookup = !offline && invited === 'year'
+let evidence, lookup, manualCount = !canLookup
 const tried = new Set()
 const data = () => getCase(id, lang, evidence)
 const labels = () => mic ? t(['Five words', 'Ruling'], ['五字上诉', '裁定']) :
@@ -27,7 +28,7 @@ const labels = () => mic ? t(['Five words', 'Ruling'], ['五字上诉', '裁定'
 const external = (url, label, cls = '') => '<a class="' + cls + '" target="_blank" rel="noopener noreferrer" href="' + url + '">' + label + '</a>'
 const btn = (action, label, cls = '', attr = '') => '<button data-do="' + action + '" class="' + cls + '" ' + attr + '>' + label + '</button>'
 const audioLabel = () => sound.paused ? t('Sound on', '开启音效') : t('Mute', '关闭音效')
-const caseName = () => t('Case No. ', '案号 ')+ number(id)
+const caseName = () => t('Case ', '案号 ')+ number(id)
 const nextId = () => docket[(docket.indexOf(id) + 1) % docket.length]
 
 function notice(message) {
@@ -85,10 +86,11 @@ function render(focus = true) {
     btn('lang', t('中文', 'EN'), 'lang', 'aria-label="' + t('切换到中文', 'Switch to English') + '"') +
     external(repo, icon('github') + '<span>GitHub</span>', 'github')
   $('#judge').alt = t('A human stands before an immense android judge.', '一名人类站在巨大的机器法官面前。')
-  $('#caption').innerHTML = '<b></b> ' + t('2091 · <span>Your AI is now the judge</span><em>AI High Court</em>', '2091 · <span>你的 AI 成了法官</span><em>AI 最高法庭</em>')
+  $('#caption').innerHTML = '<b></b> ' + t('2091 · Your AI is the judge', '2091 · 你的 AI 成了法官')
   $('#bench').innerHTML = '<div class="page">' +
     '<div class="kicker"><span>' + caseName() + '</span><i></i>' +
-      (mic ? t('Five-word appeal', '五字上诉') : openFile ? t('Shared verdict', '公开判决书') : appeal ? t('Final appeal', '终审') : step === 0 ? current.charge : labels()[step]) + '</div>' +
+      (mic ? t('Five-word appeal', '五字上诉') : openFile ? t('Shared verdict', '公开判决书') : appeal ? t('Final appeal', '终审') : step === 0 ? current.charge : labels()[step]) +
+      (mic || decision ? '' : '<small>' + t((step + 1) + ' of 2', step ? '最后一问' : '第一问 · 共两问') + '</small>') + '</div>' +
     (mic ? microphoneView() : decision ? verdict(current) : hearing(current, step)) + '</div>'
   if (mic && decision) {
     // Player text is never part of an HTML string.
@@ -111,9 +113,7 @@ function hearing(c, step) {
   const prompt = step ? c.final : c.law
   return '<h1 id="heading" tabindex="-1">' + (step ? turn : intro) + '</h1>' +
     (step ? '<div class="precedent">' + icon('scales') + t('You ruled', '你刚才裁定') + ' <strong>“' + c.rules[law] + '”</strong></div>' : '') +
-    (step && evidence ? '<p class="tally">' + docketCount() + '</p>' : '') +
     '<p class="testimony">' + (step ? c.turn : c.exhibit) + '</p>' +
-    (id === 'year' && !step ? yearPanel() : '') +
     '<p class="ask">' + prompt + '</p>' +
     '<div class="choices">' + positions(id, step).map((n, i) =>
       btn('choose', '<kbd>' + 'ABC'[i] + '</kbd><span>' + choices[n] + '</span>' + icon('next'), 'choice', 'data-value="' + n + '" aria-keyshortcuts="' + 'ABC'[i] + '"')
@@ -121,7 +121,9 @@ function hearing(c, step) {
 }
 
 function verdict(c) {
-  const recap = openFile || evidence ? '<p class="recap">' + c.confession + t(' ', '') + c.reversal + '</p>' : ''
+  const recap = '<p class="recap">' + c.confession + t(' ', '') + c.reversal + '</p>'
+  const direct = !openFile && nativeQuote()
+  const second = appeal ? btn('start', icon('retry') + t('Retry', '重来')) : btn('appeal', t('Appeal', '上诉') + icon('up'))
   return '<h1 class="outcome" tabindex="-1" id="heading">' + decision.verdict + t('.', '。') + '</h1>' +
     '<div class="finding">' + icon('scales') + decision.finding + ' &nbsp; / &nbsp; ' + c.charge + '</div>' +
     recap + '<blockquote>“' + decision.order + '”</blockquote>' +
@@ -129,28 +131,26 @@ function verdict(c) {
     '<dt>' + (openFile ? t('For the human', '给自己') : t('For you', '你给自己')) + '</dt><dd>' + decision.human + '</dd></dl>' +
     '<div class="actions">' + (openFile ? btn('start', t('Stand trial', '我也来受审') + icon('next'), 'primary') +
       btn('share', icon('share') + t('Share verdict', '分享判决书'), 'secondary') :
-      btn('share', icon('share') + t('Share verdict', '分享判决书'), 'primary') +
-      (appeal ? btn('start', icon('retry') + t('Retry', '重来'), 'secondary') : btn('appeal', t('Appeal', '上诉') + icon('up'), 'secondary'))) + '</div>' +
-    '<div class="postscript">' + (id === 'year' ?
-      external(repo + '/blob/main/play/' + lang + '/year.md', icon('github') +
-        t('Play this case in GitHub Markdown', '在 GitHub 的 Markdown 里玩这一案') + icon('up')) : id === 'limit' ?
+      btn('quick', direct ? icon('share') + t('Send verdict','发送判词') : icon('clip') + t('Copy verdict','复制判词'),
+        'primary', 'data-value="' + (direct ? 'send' : 'copy') + '"') +
+      btn('share', icon('image') + t('Verdict card', '判决图'), 'secondary')) + '</div>' +
+    '<div class="postscript">' + (openFile ? '' : second) + (id === 'year' ?
+      (evidence ? btn('clear-record',icon('close') + t('Remove count','移除仓库数')) :
+        btn('attach',icon('github') + t('Add my 2026 repo count','加上我的 2026 开仓数'))) : id === 'limit' ?
       btn('mic',icon('mic') + t('Try your own five words', '换我自己写五个字') + icon('next')) :
       external(repo + '/blob/main/PROMPT.md' + t('', '#中文'), icon('github') +
       t('Try this with your own AI', '让自己的 AI 来审一案') + icon('up'))) + '</div>'
 }
 
-// The only pages that can reach the GitHub API are the two annual
-// invitations. Reaching this case from another trial keeps it local.
-function docketCount() {
-  const {count,limited} = evidence
-  return '2026 · ' + count + t(' new public repo' + (count === 1 ? '' : 's'), ' 个新建公开仓库') +
-    (limited ? t(' in the last 100','（仅看最近 100 个）') : '')
+// The verdict comes first. Adding a number changes only its caption.
+function recordSheet() {
+  if (id !== 'year' || !decision || evidence) return
+  sheet(t('My 2026 repos','我的 2026 开仓数'),
+    '<p>' + t('Your count appears on the verdict and image. Your handle stays off both. The ruling won’t change.',
+      '判词和图片会显示仓库数，不含用户名。数字不会改变判决。') + '</p>' + yearPanel())
+  $('#record').focus()
 }
 function yearPanel() {
-  if (evidence) return '<div class="tally" role="status">' + docketCount() +
-    btn('clear-record',t('Remove','移除'),'record-link') + '</div>'
-  if (!offline && invited !== 'year') return '<a class="record-link attach" href="' + link('year',lang,null,root) + '">' +
-    t('Optional · Add your 2026 GitHub count →','可选 · 用自己的 GitHub 开仓数出庭 →') + '</a>'
   const name = manualCount ? t('2026 repo count','2026 新建仓库数') : t('GitHub handle','GitHub 用户名')
   const help = manualCount ?
     t('Optional. New public repos, no forks. Processed locally.', '选填，公开仓库，不计 Fork。数字仅在本地处理。') :
@@ -161,7 +161,7 @@ function yearPanel() {
     (manualCount ? 'inputmode="numeric"' : 'maxlength="64"') +
     ' aria-describedby="record-help" aria-label="' + name + '" placeholder="' + name + '">' +
     btn('count-repos', manualCount ? t('Add','入卷') : t('Get my 2026','查我的 2026'), 'secondary') +
-    '</div><div id="record-help">' + help + (offline ? '' : ' ' + btn('manual-count',change,'record-link')) +
+    '</div><div id="record-help">' + help + (canLookup ? ' ' + btn('manual-count',change,'record-link') : '') +
     '</div><p id="record-error" role="status"></p></div>'
 }
 
@@ -172,11 +172,18 @@ function stopLookup() {
 function clearEvidence() {
   stopLookup()
   evidence = null
-  manualCount = offline
+  manualCount = !canLookup
+}
+function setCount(stats) {
+  evidence = stats
+  closeSheet()
+  openFile = false
+  address()
+  render()
 }
 async function addEvidence() {
   const field = $('#record')
-  if (!field || lookup || id !== 'year' || law != null || decision) return
+  if (!field || lookup || id !== 'year' || !decision) return
   const value = field.value.trim()
   const error = $('#record-error')
   if (manualCount) {
@@ -184,12 +191,10 @@ async function addEvidence() {
       error.textContent = t('Enter a whole number, 0 to 99999.', '请填写 0 到 99999 之间的整数。')
       return
     }
-    evidence = {count:Number(value), limited:false}
-    field.value = ''
-    render()
+    setCount({count:Number(value),limited:false})
     return
   }
-  if (offline || invited !== 'year') return
+  if (!canLookup) return
   const control = $('[data-do="count-repos"]')
   const label = control.textContent
   const request = new AbortController()
@@ -203,18 +208,17 @@ async function addEvidence() {
     if (request !== lookup || request.signal.aborted) throw new Error('cancelled')
     const stats = await lookupYear(value, request.signal)
     if (request !== lookup || !field.isConnected) return
-    field.value = ''
-    evidence = stats
-    render()
+    setCount(stats)
   } catch (e) {
     if (request !== lookup || !field.isConnected) return
     if (e.message !== 'handle' && e.message !== '404') {
       field.value = ''
       manualCount = true
-      render(false)
+      $('.year-entry').outerHTML = yearPanel()
       $('#record-error').textContent = e.message === 'quota' ?
         t('GitHub’s guest limit was reached. Enter a number or skip.', '此网络的 GitHub 匿名额度已用完。可手填或跳过。') :
         t('GitHub unavailable. Enter a number or skip.', '暂时查不到。可手填或跳过。')
+      $('#record').focus()
       return
     }
     error.textContent = t('Check your username, or enter a count instead.', '请核对用户名，或改用手填数字。')
@@ -285,6 +289,7 @@ function sheet(title, html, cls = '') {
   modal.scrollTop = 0
 }
 function closeSheet() {
+  stopLookup()
   if (modal.open) modal.close()
   modal.replaceChildren()
   if (posterUrl) URL.revokeObjectURL(posterUrl)
@@ -321,6 +326,14 @@ function argue(n) {
     c.labels.map((line, i) => btn('amend', line + icon('next'), '', 'data-value="' + i + '"')).join('') + '</div>')
 }
 
+function manualCopy(value) {
+  const input = $('#manual')
+  input.hidden = false
+  input.value = value
+  input.focus()
+  input.select()
+  notice(t('Select and copy the text', '请手动复制选中的内容'))
+}
 async function copyText(value, success = t('Link copied', '链接已复制')) {
   const input = $('#manual')
   const status = $('#sheet-notice')
@@ -331,11 +344,7 @@ async function copyText(value, success = t('Link copied', '链接已复制')) {
     notice(success)
   } catch {
     if (!input?.isConnected) return
-    input.hidden = false
-    input.value = value
-    input.focus()
-    input.select()
-    notice(t('Select and copy the text', '请手动复制选中的内容'))
+    manualCopy(value)
   }
 }
 
@@ -346,12 +355,33 @@ function shareData() {
   const url = lines.pop()
   return {text:lines.join('\n'),url}
 }
-async function sendQuote() {
-  const button = $('[data-do="send-quote"]')
+function nativeQuote() {
+  try {
+    return typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(shareData()))
+  } catch {
+    // A browser policy must never prevent a verdict from appearing.
+    return false
+  }
+}
+async function quickCopy(button) {
+  const text = quoteText()
+  try {
+    await navigator.clipboard.writeText(text)
+    if (button.isConnected && !modal.open) notice(t('Verdict and fresh case copied','已复制判词和原题链接'))
+  } catch {
+    if (!button.isConnected || modal.open) return
+    shareSheet()
+    manualCopy(text)
+  }
+}
+async function sendQuote(button) {
+  const direct = !modal.open
   try {
     await navigator.share(shareData())
   } catch (e) {
     if (e.name !== 'AbortError' && button.isConnected) {
+      if (direct && modal.open) return
+      if (direct) shareSheet()
       notice(t('Use Copy quote to share it manually.', '系统分享不可用，可复制判词再发送。'))
     }
   }
@@ -379,7 +409,7 @@ function addImageShare(blob) {
   $('#download').before(button)
 }
 async function shareSheet() {
-  const native = typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(shareData()))
+  const native = nativeQuote()
   const intro = mic ? t('Your quote and image include your plea. The link and QR open a blank mic.', '判词和图片带有你入卷的发言，请先确认。链接和二维码只会打开空白话筒。') :
     evidence ? t('The quote and image show your count, with no handle or repo names. Links start fresh.', '判词和图片含仓库数，不含用户名或仓库名。对方打开链接后自己选。') :
     t('The quote invites a fresh trial. The image and result link show both choices.', '判词会附上原题，对方打开后自己选。图片和结果链接会展示你的两次选择。')
@@ -448,14 +478,15 @@ document.addEventListener('click', async event => {
       } catch { notice(t('Sound unavailable', '声音暂不可用')) }
       break
     case 'choose': choose(Number(v)); break
+    case 'attach': recordSheet(); break
     case 'count-repos': await addEvidence(); break
     case 'manual-count':
       stopLookup()
       manualCount = !manualCount
-      render(false)
+      $('.year-entry').outerHTML = yearPanel()
       $('#record')?.focus()
       break
-    case 'clear-record': clearEvidence(); render(false); $('#record')?.focus(); break
+    case 'clear-record': clearEvidence(); render(false); $('[data-do=attach]')?.focus(); break
     case 'mic': begin('limit',true); break
     case 'speak': speak($('#plea').value); break
     case 'example': speak(examples[lang][Number(v)]); break
@@ -466,7 +497,8 @@ document.addEventListener('click', async event => {
     case 'start': begin(id); break
     case 'close': closeSheet(); break
     case 'share': await shareSheet(); break
-    case 'send-quote': await sendQuote(); break
+    case 'quick': await (v === 'send' ? sendQuote(el) : quickCopy(el)); break
+    case 'send-quote': await sendQuote(el); break
     case 'quote': await copyText(quoteText(), t('Quote and case link copied', '已复制判词和案号链接')); break
     case 'readme':
       await copyText(readmeQuote(id,lang,decision,evidence), t('Markdown copied for your README', '已复制判词，可粘贴到 README'))
@@ -487,11 +519,12 @@ document.addEventListener('input', e => {
   if (e.target.id === 'plea') updateCount()
 })
 document.addEventListener('keydown', e => {
-  if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.isComposing || e.keyCode === 229 || modal.open || decision) return
+  if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.isComposing || e.keyCode === 229) return
   if (e.target.id === 'record') {
     if (e.key === 'Enter') addEvidence()
     return
   }
+  if (modal.open || decision) return
   if (mic) {
     if (e.target.id === 'plea' && e.key === 'Enter') speak(e.target.value)
     return

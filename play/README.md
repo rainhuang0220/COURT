@@ -8,7 +8,7 @@
 > [Your turn. Two clicks inside GitHub →](https://github.com/rainhuang0220/COURT/blob/main/play/en/year.md)
 
 1. [Stand trial on the web](https://rainhuang0220.github.io/COURT/en/year.html). Choose twice.
-2. Select **Share verdict → Links and Markdown → Copy Markdown for README**. Read the four lines and paste them into a README, or keep them in a note.
+2. Select **Verdict card → Links and Markdown → Copy Markdown for README**. Read the four lines and paste them into a README, or keep them in a note.
 3. A reader can follow the last link to the same case on GitHub and make both choices from scratch.
 
 The quote includes the story and ruling. If you added a repo count, that number appears too. There’s no remote image or tracking badge. You decide whether to publish. For the five-word bonus, check your own words before sharing them as plain text.
@@ -23,7 +23,7 @@ Want the entire trial to work on your page? Copy the raw text of [One last repo]
 > [换你出庭，在 GitHub 选两次 →](https://github.com/rainhuang0220/COURT/blob/main/play/zh/voice.md)
 
 1. 打开[网页版](https://rainhuang0220.github.io/COURT/zh/voice.html)，选两次。
-2. 点「分享判决书 → 链接和 Markdown → 复制 Markdown 判词」。读一遍这四行，可以贴进 README，也可以留在自己的笔记里。
+2. 点「判决图 → 链接和 Markdown → 复制 Markdown 判词」。读一遍这四行，可以贴进 README，也可以留在自己的笔记里。
 3. 读者点最后一行就能在 GitHub 里打开同一案，重新做两次选择。
 
 四行里有案情和判词。如果你添加了仓库数，里面也会有这个数字。没有外链图片或统计徽章。是否发布由你决定。五字上诉番外保留纯文本分享，请先检查自己的发言。
