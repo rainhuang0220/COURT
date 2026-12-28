@@ -99,6 +99,8 @@ for (const lang of ['en', 'zh']) {
   for (const item of cases) test(lang + ' · ' + item.id + ' · every branch, invitation and appeal', () => {
     const c = item[lang]
     for (const field of ['title','charge','exhibit','question','record','law','turn','final','confession','reversal']) assert.ok(c[field]?.length)
+    assert.match(c.invitation,lang==='zh'?/？$/:/\?$/)
+    assert.ok(c.invitation.length <= (lang==='zh'?15:34))
     for(const sentence of [c.confession,c.reversal]) assert.ok(sentence.length <= (lang==='zh' ? 21 : 44))
     for (const field of ['labels','rules','rights','pleas']) assert.equal(c[field].length,3)
     assert.equal(c.pleas.flat().length, 6)
@@ -123,6 +125,8 @@ for (const lang of ['en', 'zh']) {
       assert.doesNotMatch(quote,/””/)
       const md = readmeQuote(item.id,lang,d)
       assert.equal(md.split('\\\n').length,4)
+      assert.ok(md.includes(c.invitation))
+      assert.equal(quote.split('\n').at(-2),c.invitation+' ↓')
       assert.ok(md.includes(c.confession) && md.includes(c.reversal) && md.includes(d.order))
       const destinations = [...md.matchAll(/\]\(([^)]+)\)/g)].map(hit=>hit[1])
       assert.deepEqual(destinations,[repo,repo+'/blob/main/play/'+lang+'/'+item.id+'.md'])

@@ -61,7 +61,7 @@ test('the shared ruling explains both sides before the punchline, even after swi
     const image = page.locator('#preview img')
     await expect(image).toBeVisible()
     const alt = await image.getAttribute('alt')
-    for (const s of [item.confession,item.reversal,item.orders[4]]) expect(alt).toContain(s)
+    for (const s of [item.confession,item.reversal,item.orders[4],item.invitation]) expect(alt).toContain(s)
     await action(page,'close').click()
     if (lang === 'zh') await action(page,'lang').click()
   }

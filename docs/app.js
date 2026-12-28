@@ -435,7 +435,7 @@ async function shareSheet() {
     posterUrl = URL.createObjectURL(blob)
     const img = new Image()
     const setup = mic ? decision.line : data().confession + t(' ', '') + data().reversal
-    img.alt = [setup, decision.verdict, decision.order].join(' · ')
+    img.alt = [setup, decision.verdict, decision.order, mic ? t('Your defense in five words?', '给你五个字，你怎么辩？') : data().invitation].join(' · ')
     img.src = posterUrl
     preview.append(img)
     $('#download').href = posterUrl

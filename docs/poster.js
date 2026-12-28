@@ -153,7 +153,7 @@ export async function drawPoster(image, id, lang, result, evidence) {
     print(result.human, '570 32px ' + sans, 285, 1078, ink, 718)
   }
   line(1118)
-  print(speech ? t('Your defense in five words?','给你五个字，你怎么辩？') : t('Your turn to stand trial.', '轮到你出庭了。'), '570 48px ' + serif, 64, 1212, ink, 739)
+  print(speech ? t('Your defense in five words?','给你五个字，你怎么辩？') : c.invitation, '570 48px ' + serif, 64, 1212, ink, 739)
   print(url.replace('https://', ''), '500 26px ' + mono, 64, 1276, red, 724)
   drawCode(ctx, url)
   // On Chromium a modal can starve the idle PNG encoder for several seconds.

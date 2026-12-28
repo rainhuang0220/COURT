@@ -5,7 +5,7 @@
 > [**COURT · 2091**](https://github.com/rainhuang0220/COURT) · Serial beginnings · `Guilty`\
 > I asked AI to finish my side projects. Now I want a new repo to track them.\
 > **“Sentenced to ship one project. You may not build a dashboard to track your sentence.”**\
-> [Your turn. Two clicks inside GitHub →](https://github.com/rainhuang0220/COURT/blob/main/play/en/year.md)
+> [Ship one or start another? Two clicks inside GitHub →](https://github.com/rainhuang0220/COURT/blob/main/play/en/year.md)
 
 1. [Stand trial on the web](https://rainhuang0220.github.io/COURT/en/year.html). Choose twice.
 2. Select **Verdict card → Links and Markdown → Copy Markdown for README**. Read the four lines and paste them into a README, or keep them in a note.
@@ -20,7 +20,7 @@ Want the entire trial to work on your page? Copy the raw text of [One last repo]
 > [**COURT · 2091**](https://github.com/rainhuang0220/COURT) · 借用声音罪 · `无罪`\
 > 我用六条旧语音复刻了父亲的声音。女儿也用六条语音复刻了我的。\
 > **“原录音结尾有三秒钟的杂音。她说那三秒也想留着。”**\
-> [换你出庭，在 GitHub 选两次 →](https://github.com/rainhuang0220/COURT/blob/main/play/zh/voice.md)
+> [你会让她留下你的声音吗？ 在 GitHub 选两次 →](https://github.com/rainhuang0220/COURT/blob/main/play/zh/voice.md)
 
 1. 打开[网页版](https://rainhuang0220.github.io/COURT/zh/voice.html)，选两次。
 2. 点「判决图 → 链接和 Markdown → 复制 Markdown 判词」。读一遍这四行，可以贴进 README，也可以留在自己的笔记里。

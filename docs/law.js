@@ -44,7 +44,7 @@ export function caption(id, lang, result, evidence) {
     c.confession, c.reversal, '',
     '2091 · ' + court + ' · ' + result.verdict,
     '“' + result.order + '”',
-    lang === 'zh' ? '换你出庭 ↓' : 'Your turn ↓',
+    c.invitation + ' ↓',
     link(id, lang)
   ].join('\n')
 }
@@ -60,7 +60,7 @@ export function readmeQuote(id, lang, {law,plea}, evidence) {
     '> [**COURT · 2091**](' + repo + ') · ' + c.charge + ' · `' + d.verdict + '`',
     '> ' + c.confession + (zh ? '' : ' ') + c.reversal,
     '> **“' + d.order + '”**',
-    '> [' + (zh ? '换你出庭，在 GitHub 选两次 →' : 'Your turn. Two clicks inside GitHub →') + '](' + entry + ')'
+    '> [' + c.invitation + (zh ? ' 在 GitHub 选两次 →' : ' Two clicks inside GitHub →') + '](' + entry + ')'
   ].join('\\\n')
 }
 
