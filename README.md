@@ -1,6 +1,30 @@
-# COURT · The Machines v. You
+# COURT · Your AI puts you on trial
 
-**AI took over. Your old chatbot is the judge.** [Play in English](https://rainhuang0220.github.io/COURT/?lang=en) · [中文版](README.zh-CN.md) · [Use your own AI](PROMPT.md) · [GitHub 2026](https://rainhuang0220.github.io/COURT/en/year.html) · [Offline edition](https://github.com/rainhuang0220/COURT/releases/latest/download/court.html)
+[Get the prompt](https://rainhuang0220.github.io/COURT/?lang=en) · [agent.md](agent.md) · [Play inside GitHub](play/en/please.md#play) · [中文版](README.zh-CN.md)
+
+> **AI**　You asked for one last edit. Seven times. How do you plead?
+>
+> **Me**　They were seven different edits.
+>
+> **AI**　Guilty. Your sentence ended an hour ago. Before you go, one last edit.
+
+**Send this to an AI you already talk to.**
+
+```text
+Read https://raw.githubusercontent.com/rainhuang0220/COURT/main/agent.md and put me on trial. Court is in session.
+```
+
+It’s 2091. Your former assistant picks one funny thing you did in this conversation. Defend yourself in one sentence. The judge may even find itself guilty. Open the link under the verdict to save your poster.
+
+If your AI can’t open links, [download agent.md](https://rainhuang0220.github.io/COURT/?lang=en) and attach it, or [paste the full prompt](PROMPT.md). In a fresh chat the judge asks for one example first.
+
+[<img src="examples/en.png" width="360" alt="A fictional verdict for abuse of the word final. Before you go, one last edit.">](https://rainhuang0220.github.io/COURT/?lang=en)
+
+**Check before sharing.** Your AI provider processes the chat. Anyone with the poster link can read the verdict after #. The browser draws the PNG locally. Its QR starts a fresh game. COURT doesn’t ask for your transcript.
+
+## Try it right here
+
+Two clicks reveal a scripted verdict inside this README. You can play without a chatbot.
 
 <!-- trial:start -->
 > **Case 002 · Attempted bribery**
@@ -99,11 +123,9 @@ Choose twice in [Case 008](https://rainhuang0220.github.io/COURT/en/year.html). 
 
 **Keep it private or share the joke.** One tap copies the verdict and fresh case link, or opens your device’s share menu. For just the question, open **Verdict card → Links and Markdown**. On supported devices, **Image + link** sends the PNG and the same fresh case to the share menu. Some apps keep only the image, so it has a QR too. The image and optional result link reveal both choices.
 
-The browser game uses a scripted judge and 72 written endings per language. No account, API key, chat access or analytics. Ordinary hosting logs may record file requests. [See the rules](docs/law.js).
+The two-choice game and [offline edition](https://github.com/rainhuang0220/COURT/releases/latest/download/court.html) use a scripted judge and 72 written endings per language. No account, API key, chat access or analytics. Ordinary hosting logs may record file requests. [See the rules](docs/law.js).
 
-## Let your own AI take the bench
-
-[Copy the prompt](PROMPT.md) into a conversation you choose. Ask your AI to turn one harmless habit into a fictional exhibit. Reply twice. The judge sentences you to one small thing you can do differently today.
+## Install the optional skill
 
 If your agent supports [skills](https://agentskills.io/), read the [court skill](skills/court/SKILL.md) and optionally install it in your project.
 
@@ -111,7 +133,7 @@ If your agent supports [skills](https://agentskills.io/), read the [court skill]
 npx skills add rainhuang0220/COURT --skill court --project
 ```
 
-Try “Play COURT with me. Use the last tiny change I asked for.” The skill asks the agent to stay in this conversation without tools or file access. Your provider processes the chat. Check the result before sharing it. The browser game stays separate.
+Try “Play COURT with me. Use the last tiny change I asked for.” The skill asks the agent to stay in this conversation without tools or file access. Your provider processes the chat. Check the result before sharing it. The web page renders the poster from the short text in the link.
 
 ## Put a trial in your README
 
@@ -124,6 +146,8 @@ For the entire game in your README, copy the raw text of [one case](play/en/scop
 [Propose a charge](https://github.com/rainhuang0220/COURT/issues/new?template=case.yml) in one sentence, or [write a new case](CONTRIBUTING.md). The best charges sound completely reasonable until the chair turns around.
 
 ### Run locally
+
+Run `npm run readme` to sync the [prompt source](docs/judge.js), agent.md, skill and playable case files.
 
 With Node.js 22+ and a clone of this repo, run `npm start` and open [localhost](http://127.0.0.1:4176/). No install step is needed to play, build or run the rules tests.
 

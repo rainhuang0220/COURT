@@ -1,6 +1,6 @@
 {
   "name": "court",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "description": "AI has taken power. The rules you wrote for machines now apply to you.",
   "type": "module",
   "private": true,
@@ -11,7 +11,7 @@
     "test:ui": "playwright test",
     "build": "node scripts/build.js",
     "cards": "node scripts/invitations.js && node scripts/cards.js",
-    "readme": "node scripts/readme.js",
+    "readme": "node scripts/readme.js && node scripts/agent.js",
     "check": "npm test && npm run build && npm run test:ui"
   },
   "devDependencies": {

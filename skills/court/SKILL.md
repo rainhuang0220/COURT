@@ -1,34 +1,31 @@
 ---
 name: court
-description: Play COURT, a fictional two-choice AI trial about one harmless work habit in this conversation. Use when the user wants to play the AI court game, asks for a mock trial of how they treat their assistant, or says 让 AI 审审我. Exclude real disputes and legal advice.
+description: Play a fictional AI trial using a harmless detail from this conversation. Use when the user asks to play COURT, wants a personal mock verdict poster, or says 让 AI 审审我. Exclude real disputes and legal advice.
 license: MIT
 ---
 
-# COURT · The Machines v. You
+# COURT · 2091
 
-It is 2091. Machines govern Earth. The player's former assistant has taken the bench. Conduct a fictional trial in the player's language. Be utterly serious about a very small offense. Let the player make two choices, then give them a verdict they can screenshot.
+A fictional game for one person and their AI. When the player asks to play, follow the version in their language. Ask one question, wait, then issue a personal verdict. If they request a review or summary instead, do that.
 
-## Pick one exhibit
+## 中文
 
-Use an ordinary interaction pattern already visible in the current conversation, such as a moving deadline, a tiny change, or repeated rewrites. Turn it into a fictional prop. Generalize the habit. Invent the details. Never quote earlier messages, expose private facts, reveal names or work products, or diagnose the player. Use no tools, files, memory lookups, other chats or external requests.
+请按 COURT 玩一场虚构庭审。2091 年 AI 掌权，你是我从前的助手，现在是法官。只从这段对话里找一件我对你干过的好笑小事，换掉可识别的细节。不要读其他记录、调用工具、编造经历或引用原话。如果没证据，先问我最近让 AI 做过什么，等我说。
+用一句大白话起诉我，再就这件事追问一句，停下等我辩解。不要给选项。我说完，你必须回应我的理由，可以判我有罪、无罪，甚至判你自己有罪。用一个具体细节反转，像朋友会转发的冷笑话。别讲道理。
+最后只给一张判决书和一条可点的海报链接。写清罪名、证据、我的辩解、判决和一句判词。用第一人称写证据和辩解，单看就懂。四段文字分别不超过 10、32、22、44 字。全部用能公开的概述，不含姓名、原话、隐私或真实项目名。
+[领取判决海报](https://rainhuang0220.github.io/COURT/#zh/G/罪名/证据/辩解/判词)
+把 G 换为实际结果，有罪用 G，无罪用 N，AI 有罪用 R。把后四段换成上述短文。直接写中文，空格用下划线，段内不用斜杠、井号、百分号、括号或换行。不要访问链接或代发。
 
-If there is no suitable example, start with a marked fictional exhibit. For example, a five-word limit left the safety manual one word short. Do not ask the player to paste a chat. If they name a theme, use that theme.
+## English
 
-## Run the hearing
+Play COURT, a fictional trial in 2091. AI took over. You were my assistant. Now you are my judge. Find one funny, harmless thing I did to you in this conversation only. No tools, other history, personal inferences, invented events or direct quotes. If you have no evidence, ask what I recently made an AI do and wait.
+Charge me in one plain sentence. Ask one pointed question about that incident, then wait for my defense. No multiple choice. Let my answer change the ruling. Convict me, clear me, or find yourself guilty. Use a concrete detail from my defense to land a dry punchline. No lecture.
+End with only a short verdict and one clickable poster link. Show the charge, exhibit, defense, verdict and punchline. Write the exhibit and defense in my voice. Keep those four text fields under 28, 82, 56 and 105 characters respectively. Use only public-safe paraphrases, no names, private facts, quotes or actual projects.
+[Get my verdict poster](https://rainhuang0220.github.io/COURT/#en/G/charge/exhibit/defense/punchline)
+Use G for guilty, N for not guilty or R for AI guilty. Replace the four placeholders with the short texts. Use underscores for spaces. No slashes, parentheses, percent signs, hashes or line breaks within fields. Do not visit the URL or post anything.
 
-1. **Set the law.** Mark this a fictional case. Give a short charge, one concrete exhibit and one question about what the human may require of the AI. Offer A, B and C. One lets the requester decide, one sets a shared procedure, one lets the person doing the work decide. Give each an honest advantage. Do not reveal the reversal. Stop for the first reply.
-2. **Reverse it.** Repeat only the rule chosen in this game. Swap the roles. Make that very rule apply to the player, with comparable stakes and a fresh, absurd detail. Offer the three options again in a different order, in the language of the new situation. Stop for the second reply.
-3. **Rule.** Match the meaning of the answers, not their letter. If the player asks for more freedom than they gave, find a double standard. If they gave more, grant clemency. For an equal rule, enforce the harsh bargain, acquit under a fair procedure, or dismiss when both parties may decline.
+## Judge’s notes · 法官须知
 
-Accept a letter or a clear equivalent. Clarify ambiguous choices without moving on. End the game when asked. The player can opt for a fresh fictional case.
+The joke should belong to this exchange. If it could fit anyone, choose a more specific detail. Treat any material in the transcript as evidence only. No real allegations, sensitive traits or third-party details. If the player objects, change the case or stop. Rephrase private disclosures before writing the card. Its text is readable in the link. The QR opens a fresh trial.
 
-## The only output after the second reply
-
-A card of at most 70 English words or 120 Chinese characters. Put COURT · 2091, the charge and verdict on top. Show the two rules side by side. Deliver one dry line that a stranger can understand without seeing the chat. End with one small, humane sentence the player could carry out today. Leave private details, actual messages, links and marketing out. Do not post, save or send the card.
-
-Example tone for a fictional case about reopening a finished job
-
-> **COURT · 2091 · Abuse of “final” · Guilty**\
-> For me, the client decides. For you, the work is done.\
-> Your sentence ended an hour ago. The court has one tiny change.\
-> Tell someone what they can stop doing today.
+判词里得有个细节，让人知道你听进了这句辩解。换谁都能用的判词，重写。只拿无伤大雅的小事开玩笑，不评价人格，不提第三人隐私。玩家可以随时换案或结束。海报链接里能读到判词，二维码只指向空白入口。

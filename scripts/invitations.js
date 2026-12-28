@@ -6,7 +6,7 @@ import { docket, getCase, link, playLink } from '../docs/law.js'
 import { micLink } from '../docs/mic.js'
 
 const docs = new URL('../docs/', import.meta.url)
-const shell = readFileSync(new URL('index.html', docs), 'utf8')
+const shell = readFileSync(new URL('./trial.html', import.meta.url), 'utf8')
 const escape = s => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 
 export function invitationPage(id, lang, microphone = false) {

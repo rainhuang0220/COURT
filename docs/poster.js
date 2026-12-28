@@ -32,7 +32,7 @@ export function wrap(ctx, text, width, zh) {
 }
 
 // The QR is always the unplayed case, even on the signed result.
-function drawCode(ctx, url) {
+export function drawCode(ctx, url) {
   const qr = qrcode(0, 'M')
   qr.addData(url)
   qr.make()

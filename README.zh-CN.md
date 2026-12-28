@@ -1,6 +1,30 @@
-# COURT · 被告，起立。
+# COURT · 你的 AI 想告你什么？
 
-**AI 统治世界那天，你以前的聊天助手当了法官。** [直接开庭](https://rainhuang0220.github.io/COURT/?lang=zh) · [让自己的 AI 来审](PROMPT.md#中文) · [GitHub 年度审判](https://rainhuang0220.github.io/COURT/zh/year.html) · [下载离线版](https://github.com/rainhuang0220/COURT/releases/latest/download/court.html) · [English](README.md)
+[复制开庭词](https://rainhuang0220.github.io/COURT/?lang=zh) · [查看 agent.md](agent.md) · [两问试玩](play/zh/please.md#play) · [English](README.md)
+
+> **AI**　你说了七次「最后改一处」。还有什么要辩解的？
+>
+> **我**　七次改的又不是同一处。
+>
+> **AI**　有罪。你一小时前就刑满了。走之前，最后改一处。
+
+**把这句话发到一段你常用的 AI 对话里。**
+
+```text
+读 https://raw.githubusercontent.com/rainhuang0220/COURT/main/agent.md ，按里面的玩法审我。现在开庭。
+```
+
+2091 年，AI 掌权了。你以前的助手从你俩的对话里找一件好笑的小事告你。你辩解一句，它就宣判。它也可能判自己有罪。点判决下的链接，保存海报。
+
+如果 AI 打不开链接，就把 [agent.md](https://rainhuang0220.github.io/COURT/?lang=zh) 下载后发给它，或者直接粘贴[完整开庭词](PROMPT.md#中文)。新对话里，它会先问你最近让 AI 做过什么。
+
+[<img src="examples/zh.png" width="360" alt="虚构的滥用最后罪判决海报。你一小时前就刑满了。走之前，最后改一处。">](https://rainhuang0220.github.io/COURT/?lang=zh)
+
+**分享前读一遍。** 你选的 AI 服务处理聊天。海报链接的 # 后面有判词，拿到链接的人能读到。图片由浏览器排版，二维码只打开新一局。无需向 COURT 上传聊天记录。
+
+## 想直接在这里玩？
+
+选两次就能看判决。这个版本用写好的剧本，不需要打开 AI。
 
 <!-- trial:start -->
 > **第 002 案 · 行贿未遂罪**
@@ -99,11 +123,9 @@
 
 **一个人也能玩。** 宣判后点一次就能复制判词和原题，或打开设备的分享菜单。只想发题，选「判决图 → 链接和 Markdown」。支持的设备上，点「发图和链接」会把判决图和空白庭审链接一起交给系统分享面板。有些应用只保留图片，图里的二维码也能打开原题。判决图和单独的结果链接会展示你的两次选择。
 
-网页版使用虚构剧本和[公开的判决逻辑](docs/law.js)，每种语言各有 72 条判词。无需登录，不调模型，不读聊天记录，没有统计脚本。托管方可能记录常规文件请求。
+两问试玩和[离线版](https://github.com/rainhuang0220/COURT/releases/latest/download/court.html)使用虚构剧本和[公开的判决逻辑](docs/law.js)，每种语言各有 72 条判词。无需登录，不调模型，不读聊天记录，没有统计脚本。托管方可能记录常规文件请求。
 
-## 让自己的 AI 来审
-
-把[中文提示词](PROMPT.md#中文)复制到你选的对话里。请它从眼前的对话中挑一个小习惯，改编成一件虚构的证物。你回答两次，法官会判一件今天就能做的小事。
+## 把 COURT 装进自己的 AI 助手
 
 用支持 [Agent Skills](https://agentskills.io/) 的助手，也可以先[读一下技能文件](skills/court/SKILL.md)，再按需安装到当前项目。
 
@@ -111,7 +133,7 @@
 npx skills add rainhuang0220/COURT --skill court --project
 ```
 
-试着说「来玩 COURT，就审我那句最后改一处」。技能要求模型只用当前对话，不调用工具、翻文件。对话由你使用的模型服务处理，分享前请看一遍判词。网页不会连接该服务。
+试着说「来玩 COURT，就审我那句最后改一处」。技能要求模型只用当前对话，不调用工具、翻文件。对话由你使用的模型服务处理，分享前请看一遍判词。网页根据链接中的短文排版。
 
 ## 把一案放进自己的 README
 
@@ -124,6 +146,8 @@ npx skills add rainhuang0220/COURT --skill court --project
 [只写一句话就能提交新案](https://github.com/rainhuang0220/COURT/issues/new?template=case.yml)，也可以[写一份完整剧本](CONTRIBUTING.md)。找一个你平时觉得理所当然，一换位置就很难回答的问题。
 
 ## 本地运行
+
+用 `npm run readme` 同步 [开庭词源文件](docs/judge.js)、agent.md、技能和试玩案卷。
 
 克隆后用 Node.js 22 或更高版本执行 `npm start`，打开[本地页面](http://127.0.0.1:4176/)。运行、打包和规则测试均无需安装依赖。
 
