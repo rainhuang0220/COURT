@@ -1,10 +1,16 @@
-import { repo, number, docket, getCase, positions, route, link, decide } from './law.js'
+import { repo, number, docket, getCase, positions, route, link, invitation, caption, decide } from './law.js'
 import { icon } from './icons.js'
 import { drawPoster } from './poster.js'
 
 const $ = selector => document.querySelector(selector)
 const modal = $('#modal')
 const sound = $('#ambience')
+const invited = document.documentElement.dataset.invitation
+if (docket.includes(invited) && location.protocol !== 'file:') {
+  // Keep one canonical play URL without a second page load or a tracking redirect.
+  const locale = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en'
+  history.replaceState(null, '', '../?lang=' + locale + '#' + invited)
+}
 const language = new URLSearchParams(location.search).get('lang') || navigator.language
 let lang = /^zh/i.test(language) ? 'zh' : 'en'
 const t = (en, zh) => lang === 'zh' ? zh : en
@@ -146,29 +152,33 @@ function argue(n) {
     c.labels.map((line, i) => btn('amend', line + icon('next'), '', 'data-value="' + i + '"')).join('') + '</div>')
 }
 
-async function copyText(value) {
+async function copyText(value, quote = false) {
+  const input = $('#manual')
+  const status = $('#sheet-notice')
   try {
     await navigator.clipboard.writeText(value)
-    notice(t('Link copied', '链接已复制'))
+    if (!status?.isConnected) return
+    input.hidden = true
+    notice(quote ? t('Quote and case link copied', '已复制判词和案号链接') : t('Link copied', '链接已复制'))
   } catch {
-    const input = $('#manual')
-    if (!input) return
+    if (!input?.isConnected) return
     input.hidden = false
     input.value = value
     input.focus()
     input.select()
-    notice(t('Select and copy the link', '请手动复制链接'))
+    notice(t('Select and copy the text', '请手动复制选中的内容'))
   }
 }
 
 async function shareSheet() {
   sheet(t('Share verdict', '分享判决书'), '<div class="sharegrid"><div id="preview"></div><div class="tools">' +
-    '<p>' + t('Send just the case. They’ll make their own choices.', '只发案号，让对方自己选。') + '</p>' +
-    btn('case-link', icon('link') + t('Copy case link', '复制案号链接'), 'primary') +
-    '<p>' + t('The image and result link show both of your choices.', '以下图片和结果链接包含你的两次选择。') + '</p>' +
+    '<p>' + t('Share the punchline or just the case. Both links open a fresh trial.', '可以带上判词，也可以只出题。对方打开后自己选。') + '</p>' +
+    btn('quote', icon('clip') + t('Copy quote + case link', '复制判词和案号链接'), 'primary') +
+    btn('case-link', icon('link') + t('Copy case link only', '只复制案号链接'), 'secondary') +
+    '<p>' + t('The image and result link include your two choices.', '图片和结果链接含你的两次选择。') + '</p>' +
     '<a class="secondary" id="download" download="COURT-' + id + '.png">' + icon('down') + t('Save image', '保存图片') + '</a>' +
-    btn('result-link', icon('clip') + t('Copy result link', '复制结果链接'), 'secondary') +
-    '<input id="manual" readonly hidden aria-label="URL"></div></div>', 'sharing')
+    btn('result-link', icon('link') + t('Copy result link', '复制结果链接'), 'secondary') +
+    '<textarea id="manual" rows="3" readonly hidden aria-label="' + t('Text to copy','待复制内容') + '"></textarea></div></div>', 'sharing')
   const preview = $('#preview')
   try {
     const blob = await drawPoster($('#judge'), id, lang, decision)
@@ -179,6 +189,7 @@ async function shareSheet() {
     img.src = posterUrl
     preview.append(img)
     $('#download').href = posterUrl
+    if (typeof File !== 'function' || !navigator.share) return
     const file = new File([blob], 'COURT-' + id + '.png', {type:'image/png'})
     if (navigator.canShare?.({files:[file]})) {
       const share = document.createElement('button')
@@ -190,7 +201,7 @@ async function shareSheet() {
       $('#download').after(share)
     }
   } catch {
-    if (preview.isConnected) {
+    if (preview.isConnected && !posterUrl) {
       preview.textContent = t('Image unavailable. Use the link instead.', '图片生成失败，可复制链接。')
       $('#download').remove()
     }
@@ -224,7 +235,8 @@ document.addEventListener('click', async event => {
     case 'start': begin(id); break
     case 'close': closeSheet(); break
     case 'share': await shareSheet(); break
-    case 'case-link': await copyText(link(id, lang)); break
+    case 'quote': await copyText(caption(id, lang, decision), true); break
+    case 'case-link': await copyText(invitation(id, lang)); break
     case 'result-link': await copyText(link(id, lang, decision)); break
     case 'appeal': appealSheet(); break
     case 'argue': argue(Number(v)); break

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { decide, docket, getCase } from '../docs/law.js'
+import { caption, decide, docket, getCase } from '../docs/law.js'
 import { readFile } from 'node:fs/promises'
 
 const action = (page, n) => page.locator('[data-do="' + n + '"]')
@@ -83,8 +83,10 @@ test('separate case and result links with clipboard fallback', async ({page})=>{
   await pick(page,1)
   await pick(page,2)
   await action(page,'share').click()
+  await action(page,'quote').click()
+  await expect(page.locator('#manual')).toHaveValue(caption('please','en',decide('please','en',1,2)))
   await action(page,'case-link').click()
-  await expect(page.locator('#manual')).toHaveValue('https://rainhuang0220.github.io/COURT/?lang=en#please')
+  await expect(page.locator('#manual')).toHaveValue('https://rainhuang0220.github.io/COURT/en/please.html')
   await action(page,'result-link').click()
   await expect(page.locator('#manual')).toHaveValue('https://rainhuang0220.github.io/COURT/?lang=en#please/12')
   await page.goto(path('en','please/12'))
@@ -93,6 +95,39 @@ test('separate case and result links with clipboard fallback', async ({page})=>{
   expect(new URL(page.url()).hash).toBe('#please')
   await action(page,'next').click()
   await expect(page.locator('.testimony')).toContainText(getCase('scope','en').exhibit)
+})
+
+test('all twelve localized invitations lead to an unplayed case with one document request', async ({page})=>{
+  test.setTimeout(120000)
+  let documents = 0
+  page.on('request',r=>{if (r.resourceType()==='document') documents++})
+  let count = 0
+  for(const lang of ['zh','en']) for(const id of docket) {
+    await page.goto('./' + lang + '/' + id + '.html')
+    await expect(page.locator('.testimony')).toHaveText(getCase(id,lang).exhibit)
+    await expect(action(page,'choose')).toHaveCount(3)
+    expect(new URL(page.url()).hash).toBe('#'+id)
+    expect(documents).toBe(++count)
+    await expect(page.locator('#judge')).toHaveJSProperty('naturalWidth',1536)
+  }
+  await action(page,'sound').click()
+  await expect(page.locator('audio')).toHaveJSProperty('paused',false)
+  await pick(page,1)
+  await pick(page,0)
+  await action(page,'share').click()
+  await expect(page.locator('#preview img')).toBeVisible()
+})
+
+test('copying a verdict by itself includes the quote and a fresh case without any choice code', async ({page})=>{
+  await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText: async text=>window.copied=text}}))
+  await page.goto(path('zh','please'))
+  await pick(page,0)
+  await pick(page,2)
+  await action(page,'share').click()
+  await action(page,'quote').click()
+  await expect(page.locator('#sheet-notice')).toContainText('已复制')
+  expect(await page.evaluate(()=>window.copied)).toEqual(caption('please','zh',decide('please','zh',0,2)))
+  await expect(page.locator('#manual')).toBeHidden()
 })
 
 test('keyboard, privacy notice, case reset, sound opt-in', async ({page})=>{

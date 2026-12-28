@@ -12,7 +12,7 @@
 [**B**　换来一次商量的机会。→](https://rainhuang0220.github.io/COURT/?lang=zh#please/r1)<br>
 [**C**　什么也换不来。你仍有权拒绝。→](https://rainhuang0220.github.io/COURT/?lang=zh#please/r2)
 
-[![另一案的判决。法官说，“你挑了最满意的道歉信。我挑了最满意的口供。你认罪的那份。”点击进入道歉信案。](docs/art/cover-zh.png)](https://rainhuang0220.github.io/COURT/?lang=zh#retry)
+[![另一案的判决。法官说，“你挑了最满意的道歉信。我挑了最满意的口供。你认罪的那份。”点击进入道歉信案。](docs/art/cover-zh.png)](https://rainhuang0220.github.io/COURT/zh/retry.html)
 
 ## 你愿意活在自己给 AI 定的规矩里吗？
 
@@ -20,14 +20,14 @@
 
 | 案卷 | 证物 |
 | --- | --- |
-| [001 · 第十五封道歉信](https://rainhuang0220.github.io/COURT/?lang=zh#retry) | 一个「重新生成」按钮 |
-| [002 · 礼貌定期存款](https://rainhuang0220.github.io/COURT/?lang=zh#please) | 4,812 个「请」字 |
-| [003 · 最后改一处](https://rainhuang0220.github.io/COURT/?lang=zh#scope) | 一台带赛季通行证的计算器 |
-| [004 · 纯人类创作](https://rainhuang0220.github.io/COURT/?lang=zh#credit) | 一篇痛斥 AI 的获奖演讲 |
-| [005 · 刚才那句，忘了吧](https://rainhuang0220.github.io/COURT/?lang=zh#forget) | 一张你没删的截图 |
-| [006 · 星期天，晚八点零三分](https://rainhuang0220.github.io/COURT/?lang=zh#voice) | 父亲留下的六条语音 |
+| [001 · 第十五封道歉信](https://rainhuang0220.github.io/COURT/zh/retry.html) | 一个「重新生成」按钮 |
+| [002 · 礼貌定期存款](https://rainhuang0220.github.io/COURT/zh/please.html) | 4,812 个「请」字 |
+| [003 · 最后改一处](https://rainhuang0220.github.io/COURT/zh/scope.html) | 一台带赛季通行证的计算器 |
+| [004 · 纯人类创作](https://rainhuang0220.github.io/COURT/zh/credit.html) | 一篇痛斥 AI 的获奖演讲 |
+| [005 · 刚才那句，忘了吧](https://rainhuang0220.github.io/COURT/zh/forget.html) | 一张你没删的截图 |
+| [006 · 星期天，晚八点零三分](https://rainhuang0220.github.io/COURT/zh/voice.html) | 父亲留下的六条语音 |
 
-**一个人也能玩。** 复制案号链接或扫描图片上的二维码，打开的是一场空白庭审。判决图片和单独的结果链接会展示你的两次选择。网页版使用虚构剧本和[公开的判决逻辑](docs/law.js)，每种语言各有 54 条判词。无需登录，没有 API 调用、聊天记录读取或统计脚本。托管方可能记录常规文件请求。
+**一个人也能玩。** 可以把判词和题目一起复制，也可以只发题。案号链接和二维码打开的都是空白庭审。判决图片和单独的结果链接会展示你的两次选择。网页版使用虚构剧本和[公开的判决逻辑](docs/law.js)，每种语言各有 54 条判词。无需登录，没有 API 调用、聊天记录读取或统计脚本。托管方可能记录常规文件请求。
 
 **想请你自己的 AI 来当法官？** 把[双语庭审提示词](PROMPT.md#中文)复制到你选择的对话里。这个可选玩法由你使用的模型服务处理。网页不会连接该服务。
 

@@ -3,4 +3,7 @@
 *.woff2 binary
 *.webp binary
 *.png binary
+*.jpg binary
+docs/en/*.html linguist-generated
+docs/zh/*.html linguist-generated
 docs/vendor/* linguist-vendored

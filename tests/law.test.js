@@ -1,7 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { cases } from '../docs/cases.js'
-import { decide, link, number, route, positions, docket } from '../docs/law.js'
+import { caption, decide, getCase, invitation, link, number, route, positions, docket } from '../docs/law.js'
+import { invitationPage } from '../scripts/invitations.js'
 
 test('published case IDs, numbers and the first shared verdict stay stable', () => {
   assert.deepEqual(cases.map(c => c.id), docket)
@@ -27,6 +29,21 @@ test('the two choices can agree without producing identical judgments', () => {
 })
 
 const expected = [[0,3,3],[4,1,3],[4,4,2]]
+test('each social preview shows its own case without a decision', () => {
+  for (const lang of ['en', 'zh']) for (const id of docket) {
+    const file = new URL('../docs/' + lang + '/' + id, import.meta.url)
+    const html = readFileSync(new URL(file.href+'.html'), 'utf8').replaceAll('\r\n','\n')
+    assert.equal(html, invitationPage(id,lang), 'Regenerate invitation pages with npm run cards')
+    const entry = invitation(id,lang)
+    assert.ok(html.includes('property="og:url" content="' + entry + '"'))
+    assert.ok(html.includes('property="og:image" content="' + entry.replace('.html','.jpg') + '"'))
+    assert.ok(html.includes(getCase(id,lang).headline.replaceAll('\n','')))
+    const jpg = readFileSync(new URL(file.href+'.jpg'))
+    assert.equal(jpg.readUInt16BE(0),0xffd8)
+    assert.ok(jpg.length > 10000 && jpg.length < 800000)
+    assert.ok(!getCase(id,lang).orders.some(order => html.includes(order)))
+  }
+})
 for (const lang of ['en', 'zh']) {
   for (const item of cases) test(lang + ' · ' + item.id + ' · every branch, invitation and appeal', () => {
     const c = item[lang]
@@ -48,6 +65,13 @@ for (const lang of ['en', 'zh']) {
       assert.deepEqual(route(url.hash), {id:item.id,law:x,plea:y})
       assert.equal(d.machine,c.labels[x])
       assert.equal(d.human,c.labels[y])
+      const quote = caption(item.id,lang,d)
+      assert.ok(quote.includes(c.confession) && quote.includes(d.order) && quote.includes(d.verdict))
+      const target = quote.split('\n').at(-1)
+      assert.equal(target,invitation(item.id,lang))
+      assert.equal(new URL(target).hash,'')
+      assert.equal(new URL(target).search,'')
+      assert.ok(quote.replace(target,'').length * (lang === 'zh' ? 2 : 1) + 23 <= 280)
     }
     // All story text is local and embedded as plain text.
     assert.doesNotMatch(JSON.stringify(c),/[<>]/)

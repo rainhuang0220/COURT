@@ -129,7 +129,7 @@ dialog[open]{animation:appear .18s ease}
 .tools{display:flex;flex-direction:column;gap:9px;justify-content:center;min-width:0}
 .tools p{font-size:15px;margin:10px 0}
 .tools .primary,.tools .secondary{font-size:15px;padding:10px;min-height:45px}
-.tools input{width:100%;padding:9px}
+.tools textarea{width:100%;padding:9px;background:#fffdf7;border:1px solid var(--rule);font:15px/1.4 var(--sans);color:var(--ink);resize:vertical}
 #sheet-notice:not(:empty){margin-top:14px;text-align:center;font-size:15px;color:var(--red)}
 #notice:not(:empty){position:fixed;inset:auto 50% 28px auto;transform:translateX(50%);white-space:nowrap;color:white;background:var(--ink);font-size:14px;padding:12px 20px;pointer-events:none;z-index:5}
 @media(min-width:801px) and (max-height:800px){
@@ -192,7 +192,9 @@ dl{padding-block:13px;gap:8px 18px}
 }
 @media(max-width:590px){
 .sharegrid{grid-template-columns:1fr;gap:6px;margin-top:14px}
-#preview{width:min(100%,31svh);justify-self:center}
+#preview{width:min(100%,30svh);justify-self:center}
+.tools{gap:7px}
+.tools .primary,.tools .secondary{font-size:15px;padding:9px;min-height:44px}
 .tools p{margin:5px 0;font-size:14px}
 .sheet h2{font-size:30px}
 }

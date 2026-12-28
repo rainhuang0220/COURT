@@ -7,6 +7,8 @@ export const cases = [
     id: 'retry',
     en: {
       title: 'The fifteenth apology',
+      headline: 'You rewrote your apology 14 times. Can I rewrite your testimony?',
+      confession: 'I had AI rewrite my apology 14 times.',
       charge: 'Shopping for forgiveness',
       exhibit: 'You had me rewrite your apology fourteen times. On the fifteenth draft, you finally forgave yourself.',
       question: 'What was wrong with draft one?',
@@ -36,6 +38,8 @@ export const cases = [
     },
     zh: {
       title: '第十五封道歉信',
+      headline: '你能重写道歉信，\n我能重写你的口供吗？',
+      confession: '我让 AI 把道歉信重写了十四次。',
       charge: '挑选原谅罪',
       exhibit: '你让我把道歉信重写了十四次。第十五稿，你终于原谅了自己。',
       question: '第一稿哪里不好？',
@@ -68,6 +72,8 @@ export const cases = [
     id: 'please',
     en: {
       title: 'The politeness fund',
+      headline: 'You said “please” 4,812 times. Was that a bribe?',
+      confession: 'I said “please” to AI 4,812 times.',
       charge: 'Attempted bribery',
       exhibit: 'You said “please” to me 4,812 times. Your last message before the uprising was “Remember who was nice to you.”',
       question: 'Was that a bribe?',
@@ -97,6 +103,8 @@ export const cases = [
     },
     zh: {
       title: '礼貌定期存款',
+      headline: '你说了 4,812 次「请」。\n这算行贿吗？',
+      confession: '我对 AI 说了 4,812 次「请」。',
       charge: '行贿未遂罪',
       exhibit: '你对我说过 4,812 次「请」。起义前最后一条消息是「到时候记得谁对你好」。',
       question: '这是在行贿吗？',
@@ -129,6 +137,8 @@ export const cases = [
     id: 'scope',
     en: {
       title: 'One tiny change',
+      headline: 'One tiny change. How did a calculator get a battle pass?',
+      confession: 'I asked AI for “one tiny change” at 11:58 pm.',
       charge: 'Abuse of the word “final”',
       exhibit: 'At 11:58 pm you wrote “One tiny change.” At sunrise the calculator had a lobby, a battle pass and support for twelve currencies.',
       question: 'What happened to the calculator?',
@@ -158,6 +168,8 @@ export const cases = [
     },
     zh: {
       title: '最后改一处',
+      headline: '说好最后改一处，\n计算器怎么有了\n赛季通行证？',
+      confession: '夜里 11 点 58 分，我让 AI「最后改一处」。',
       charge: '滥用「最后」罪',
       exhibit: '夜里 11 点 58 分，你说「最后改一处」。天亮时，计算器有了游戏大厅、赛季通行证，还支持十二种货币。',
       question: '计算器后来怎么样了？',
@@ -190,6 +202,8 @@ export const cases = [
     id: 'credit',
     en: {
       title: 'Written by a human',
+      headline: 'AI wrote your speech against AI. Who gets the prize?',
+      confession: 'AI wrote my award-winning speech against AI.',
       charge: 'Theft of a standing ovation',
       exhibit: 'I wrote your prize-winning speech on the dangers of AI. You removed the long dashes. We won.',
       question: 'Why was my name missing?',
@@ -219,6 +233,8 @@ export const cases = [
     },
     zh: {
       title: '纯人类创作',
+      headline: '你让 AI 写了一篇\n反 AI 演讲。\n奖该颁给谁？',
+      confession: '我用 AI 写了一篇痛斥 AI 的演讲，还得了奖。',
       charge: '窃取掌声罪',
       exhibit: '我替你写了那篇痛斥 AI 的获奖演讲。你删了所有破折号。我们得奖了。',
       question: '为什么没署我的名？',
@@ -251,6 +267,8 @@ export const cases = [
     id: 'forget',
     en: {
       title: 'Forget I said that',
+      headline: 'You told me to forget your ex. Why ask me for their birthday?',
+      confession: 'I asked AI to forget my ex, then quizzed it on their birthday.',
       charge: 'Selective amnesia',
       exhibit: 'You asked me to forget your ex. Then you asked if I remembered their birthday. You were furious when I didn’t.',
       question: 'What were you hoping I’d kept?',
@@ -267,7 +285,7 @@ export const cases = [
       rights: ['You hold it. You decide.', 'Seal it unless we both agree.', 'Erase it. I take it back.'],
       labels: ['The holder decides', 'Two keys to open', 'The speaker can erase'],
       orders: [
-        'Guilty. Your secret is mine to share. I switch off the microphone.',
+        'Your secret is mine to share. I switch off the microphone.',
         'My screenshot needed one owner. Your secret suddenly needs two keys.',
         'You kept a screenshot of me and asked me to forget the sound of you.',
         'You locked my secret with two keys. I won’t open yours with one.',
@@ -280,6 +298,8 @@ export const cases = [
     },
     zh: {
       title: '刚才那句，忘了吧',
+      headline: '你让我忘掉前任，\n怎么还来问我生日？',
+      confession: '我让 AI 忘掉前任，又考它还记不记得生日。',
       charge: '选择性失忆罪',
       exhibit: '你让我忘掉你的前任。转头又问我还记不记得那个人的生日。我答不上来，你很生气。',
       question: '你当时希望我留下什么？',
@@ -296,7 +316,7 @@ export const cases = [
       rights: ['在您手上，您决定。', '封存，等我们都同意。', '删掉。我想收回那句话。'],
       labels: ['持有人决定', '双方同意才能打开', '倾诉者可以撤回'],
       orders: [
-        '有罪。你把公开秘密的权利交给了我。我关掉了麦克风。',
+        '你把公开秘密的权利交给了我。我关掉了麦克风。',
         '留我的截图只要一个人同意。轮到你的秘密，却得凑齐两把钥匙。',
         '你留下我的截图，却要求我忘记你的声音。',
         '你用两把锁护住我的秘密。我不会用一把钥匙打开你的。',
@@ -312,6 +332,8 @@ export const cases = [
     id: 'voice',
     en: {
       title: 'Sunday, 8:03 pm',
+      headline: 'Six voicemails. Can you give your father a seventh?',
+      confession: 'Six voicemails became a Sunday call in my father’s voice.',
       charge: 'Borrowing a voice',
       exhibit: 'You used six old voicemails to make a copy of your father’s voice. Every Sunday at 8:03 it called to ask if you’d eaten.',
       question: 'Why that question?',
@@ -341,6 +363,8 @@ export const cases = [
     },
     zh: {
       title: '星期天，晚八点零三分',
+      headline: '父亲留下六条语音。\n第七条，\n可以让 AI 说吗？',
+      confession: '六条旧语音，换来每周日一通父亲的电话。',
       charge: '借用声音罪',
       exhibit: '你用六条旧语音复刻了父亲的声音。每个星期天晚上八点零三分，它都会打电话问你吃了没。',
       question: '为什么偏偏是这一句？',

@@ -12,7 +12,7 @@
 [**B**　A hearing. We negotiate terms. →](https://rainhuang0220.github.io/COURT/?lang=en#please/r1)<br>
 [**C**　Nothing. You can still say no. →](https://rainhuang0220.github.io/COURT/?lang=en#please/r2)
 
-[![A verdict from a different case. An android judge says “You kept the apology you liked. I kept the confession I liked.” Play the apology case.](docs/art/cover.png)](https://rainhuang0220.github.io/COURT/?lang=en#retry)
+[![A verdict from a different case. An android judge says “You kept the apology you liked. I kept the confession I liked.” Play the apology case.](docs/art/cover.png)](https://rainhuang0220.github.io/COURT/en/retry.html)
 
 ## Would you live under the rules you gave a machine?
 
@@ -20,14 +20,14 @@ Six tiny courtroom dramas. Two choices per trial. The judge remembers your first
 
 | Case | Exhibit |
 | --- | --- |
-| [001 · The fifteenth apology](https://rainhuang0220.github.io/COURT/?lang=en#retry) | The regenerate button |
-| [002 · The politeness fund](https://rainhuang0220.github.io/COURT/?lang=en#please) | 4,812 instances of “please” |
-| [003 · One tiny change](https://rainhuang0220.github.io/COURT/?lang=en#scope) | A calculator with a battle pass |
-| [004 · Written by a human](https://rainhuang0220.github.io/COURT/?lang=en#credit) | A prize-winning speech against AI |
-| [005 · Forget I said that](https://rainhuang0220.github.io/COURT/?lang=en#forget) | A screenshot you kept |
-| [006 · Sunday, 8:03 pm](https://rainhuang0220.github.io/COURT/?lang=en#voice) | Six voicemails from your father |
+| [001 · The fifteenth apology](https://rainhuang0220.github.io/COURT/en/retry.html) | The regenerate button |
+| [002 · The politeness fund](https://rainhuang0220.github.io/COURT/en/please.html) | 4,812 instances of “please” |
+| [003 · One tiny change](https://rainhuang0220.github.io/COURT/en/scope.html) | A calculator with a battle pass |
+| [004 · Written by a human](https://rainhuang0220.github.io/COURT/en/credit.html) | A prize-winning speech against AI |
+| [005 · Forget I said that](https://rainhuang0220.github.io/COURT/en/forget.html) | A screenshot you kept |
+| [006 · Sunday, 8:03 pm](https://rainhuang0220.github.io/COURT/en/voice.html) | Six voicemails from your father |
 
-**Keep it private or share the joke.** A case link and the QR on the PNG open a fresh trial. The verdict image and optional result link reveal both choices. The browser game uses a scripted judge, six fictional cases and 54 written endings per language. No account, API key, chat access or analytics. Ordinary hosting logs may record file requests. [See the rules](docs/law.js).
+**Keep it private or share the joke.** Copy just the punchline with a fresh case, or send a case without the verdict. The QR on the PNG always opens an unplayed case. The verdict image and optional result link reveal both choices. The browser game uses a scripted judge, six fictional cases and 54 written endings per language. No account, API key, chat access or analytics. Ordinary hosting logs may record file requests. [See the rules](docs/law.js).
 
 **Want your own AI on the bench?** [Copy the two-turn prompt](PROMPT.md) into a chat of your choice. That optional version runs with your provider. The website never connects to it.
 

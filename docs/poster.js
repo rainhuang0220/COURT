@@ -6,18 +6,28 @@ const serif = 'News, "Songti SC", "Noto Serif CJK SC", SimSun, serif'
 const sans = 'DM, "PingFang SC", "Microsoft YaHei", sans-serif'
 const mono = 'Plex, "PingFang SC", sans-serif'
 
-function wrap(ctx, text, width, zh) {
-  const parts = zh ? Array.from(text) : text.split(' ')
-  const lines = []
-  let line = ''
-  for (const part of parts) {
-    const combined = line + (line && !zh ? ' ' : '') + part
-    if (line && ctx.measureText(combined).width > width && !/^[。！？、，。）」”]/.test(part)) {
-      lines.push(line)
-      line = part
-    } else line = combined
+// Balance the shortest layout, preferring a break after a complete thought.
+// Attach punctuation to its word. Do not split "4,812" or a pair of quotes.
+export function wrap(ctx, text, width, zh) {
+  const parts = zh ? text.match(/[“「（]*(?:\d[\d,]*|[A-Za-z]+|.)[。！、，？：」”）]*/gu) : text.split(' ')
+  const space = zh ? '' : ' '
+  const best = [{lines:[], cost:0}]
+  for (let end = 1; end <= parts.length; end++) {
+    for (let start = end - 1; start >= 0; start--) {
+      const line = parts.slice(start,end).join(space)
+      const length = ctx.measureText(line).width
+      if (length > width && end - start > 1) break
+      const prev = best[start]
+      const midClause = end !== parts.length && !/[.?!,，。？！][”」]?$/.test(line)
+      const cost = prev.cost + (1 - length / width) ** 2 + (midClause ? 0.045 : 0)
+      const prior = best[end]
+      if (!prior || prev.lines.length + 1 < prior.lines.length ||
+          (prev.lines.length + 1 === prior.lines.length && cost < prior.cost)) {
+        best[end] = {lines:[...prev.lines,line], cost}
+      }
+    }
   }
-  return [...lines, line]
+  return best.at(-1).lines
 }
 
 // The QR is always the unplayed case, even on the signed result.

@@ -17,6 +17,16 @@ export function link(id, lang, decision) {
   return base + '?lang=' + lang + '#' + id + (decision ? '/' + decision.law + decision.plea : '')
 }
 
+// Crawlers cannot see a fragment. Only the unplayed case has a public page.
+export const invitation = (id, lang) => base + lang + '/' + id + '.html'
+export function caption(id, lang, result) {
+  const c = getCase(id, lang)
+  const lines = lang === 'zh' ?
+    ['2091 · AI 法庭｜' + result.verdict + '。', c.confession, '“' + result.order + '”', '换你出庭 ↓'] :
+    ['AI COURT, 2091 · ' + result.verdict + '.', c.confession, '“' + result.order + '”', 'Your turn ↓']
+  return [...lines, invitation(id, lang)].join('\n')
+}
+
 // These are dramatic outcomes, not a moral score. Equal treatment can be cruel.
 export const outcomes = {
   en: ['Guilty', 'Acquitted', 'Dismissed', 'Guilty', 'Pardoned'],
