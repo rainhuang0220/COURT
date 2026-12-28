@@ -1,4 +1,4 @@
-import { repo, number, docket, getCase, positions, route, link, invitation, caption, decide } from './law.js'
+import { repo, number, docket, getCase, positions, route, link, caption, decide } from './law.js'
 import { icon } from './icons.js'
 import { drawPoster } from './poster.js'
 
@@ -6,16 +6,15 @@ const $ = selector => document.querySelector(selector)
 const modal = $('#modal')
 const sound = $('#ambience')
 const invited = document.documentElement.dataset.invitation
-if (docket.includes(invited) && location.protocol !== 'file:') {
-  // The public host serves /COURT/en/... under a project subdirectory. Freeze
-  // relative assets before removing the language directory from the address.
+const root = new URL(invited ? '../' : './', location.href)
+const offline = location.protocol === 'file:'
+if (!offline) {
+  // Keep assets anchored to the project when swapping invitation URLs.
   const favicon = $('link[rel="icon"]')
   favicon.href = new URL(favicon.getAttribute('href'), location.href).href
   for (const asset of [sound, $('#judge')]) asset.src = new URL(asset.getAttribute('src'), location.href).href
-  const locale = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en'
-  history.replaceState(null, '', '../?lang=' + locale + '#' + invited)
 }
-const language = new URLSearchParams(location.search).get('lang') || navigator.language
+const language = new URLSearchParams(location.search).get('lang') || (invited ? document.documentElement.lang : navigator.language)
 let lang = /^zh/i.test(language) ? 'zh' : 'en'
 const t = (en, zh) => lang === 'zh' ? zh : en
 let id, law, decision, appeal, openFile, noteTimer, posterUrl
@@ -35,15 +34,22 @@ function notice(message) {
   noteTimer = setTimeout(() => { box.textContent = '' }, 3300)
 }
 
+function address() {
+  // Browser share and reload start a new trial. Only an explicitly opened
+  // verdict can put the two decisions in the address bar.
+  const url = offline ? '#' + id : link(id,lang,openFile ? decision : null,root)
+  if (url !== (offline ? location.hash : location.href)) history.replaceState(null, '', url)
+}
 function readPage() {
   closeSheet()
-  const info = route(location.hash)
+  const slug = location.pathname.split('/').at(-1).replace(/\.html$/, '')
+  const info = route(location.hash || '#' + slug)
   id = info.id
   law = info.law
   decision = info.plea === undefined ? null : decide(id, lang, law, info.plea)
-  if (law !== undefined && !decision) history.replaceState(null, '', '#' + id)
   openFile = !!decision
   appeal = false
+  if (!offline || !openFile) address()
   render(false)
 }
 function begin(which) {
@@ -51,8 +57,7 @@ function begin(which) {
   id = which
   law = decision = null
   openFile = appeal = false
-  // A reload or copied address opens the public case, never a private answer.
-  if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id)
+  address()
   render()
 }
 function audioButton() {
@@ -221,7 +226,7 @@ document.addEventListener('click', async event => {
     case 'home': begin(docket[0]); break
     case 'lang':
       lang = t('zh', 'en')
-      if (location.protocol !== 'file:') history.replaceState(null, '', '?lang=' + lang + location.hash)
+      if (!offline) address()
       if (decision) decision = decide(id, lang, law, decision.plea)
       render(false); break
     case 'sound':
@@ -241,7 +246,7 @@ document.addEventListener('click', async event => {
     case 'close': closeSheet(); break
     case 'share': await shareSheet(); break
     case 'quote': await copyText(caption(id, lang, decision), true); break
-    case 'case-link': await copyText(invitation(id, lang)); break
+    case 'case-link': await copyText(link(id, lang)); break
     case 'result-link': await copyText(link(id, lang, decision)); break
     case 'appeal': appealSheet(); break
     case 'argue': argue(Number(v)); break

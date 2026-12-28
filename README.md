@@ -26,7 +26,7 @@ Seven tiny courtroom dramas. Two choices per trial. The judge remembers your fir
 | [004 · Written by a human](https://rainhuang0220.github.io/COURT/en/credit.html) | A prize-winning speech against AI |
 | [005 · Forget I said that](https://rainhuang0220.github.io/COURT/en/forget.html) | A screenshot you kept |
 | [006 · Sunday, 8:03 pm](https://rainhuang0220.github.io/COURT/en/voice.html) | Six voicemails from your father |
-| [007 · Keep it to five](https://rainhuang0220.github.io/COURT/en/limit.html) | A microphone that cuts out after five words |
+| [007 · Keep it to five](https://rainhuang0220.github.io/COURT/en/limit.html) | A microphone that cuts out after five words · [13s clip](https://github.com/rainhuang0220/COURT/releases/download/v1.1.0/COURT-007-en.mp4) |
 
 **Keep it private or share the joke.** Copy just the punchline with a fresh case, or send a case without the verdict. The QR on the PNG always opens an unplayed case. The verdict image and optional result link reveal both choices. The browser game uses a scripted judge and 63 written endings per language. No account, API key, chat access or analytics. Ordinary hosting logs may record file requests. [See the rules](docs/law.js).
 

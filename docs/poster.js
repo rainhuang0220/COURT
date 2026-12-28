@@ -93,7 +93,7 @@ export async function drawPoster(image, id, lang, result) {
   print(result.human, '570 32px ' + sans, 285, 1078, ink, 718)
   line(1118)
   print(t('Your turn to stand trial.', '轮到你出庭了。'), '570 48px ' + serif, 64, 1212)
-  print('rainhuang0220.github.io/COURT/#' + id, '500 26px ' + mono, 64, 1276, red, 724)
+  print(link(id, lang).replace('https://', ''), '500 26px ' + mono, 64, 1276, red, 724)
   drawCode(ctx, link(id, lang))
   return new Promise((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('PNG unavailable')), 'image/png'))
 }

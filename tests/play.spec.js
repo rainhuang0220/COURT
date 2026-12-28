@@ -5,6 +5,11 @@ import { readFile } from 'node:fs/promises'
 const action = (page, n) => page.locator('[data-do="' + n + '"]')
 const pick = (page, n) => action(page,'choose').and(page.locator('[data-value="' + n + '"]')).click()
 const path = (lang, id) => './?lang=' + lang + '#' + id
+function blankCase(page, lang, id) {
+  const url = new URL(page.url())
+  expect(url.pathname.endsWith('/' + lang + '/' + id + '.html')).toBe(true)
+  expect([url.search,url.hash]).toEqual(['',''])
+}
 const errors = new WeakMap()
 test.beforeEach(async ({page}) => {
   const list = []
@@ -29,7 +34,7 @@ for(const lang of ['en','zh']) {
         const d = decide(id,lang,x,y)
         await expect(page.locator('blockquote')).toContainText(d.order)
         await expect(page.locator('h1')).toContainText(d.verdict)
-        expect(new URL(page.url()).hash).toBe('#' + id)
+        blankCase(page, lang, id)
       }
     }
   })
@@ -38,7 +43,7 @@ for(const lang of ['en','zh']) {
 test('a playable README option leads directly to the cross-examination',async({page})=>{
   await page.goto(path('zh','retry/r0'))
   await expect(page.locator('.precedent')).toContainText('我提的问')
-  expect(new URL(page.url()).hash).toBe('#retry')
+  blankCase(page, 'zh', 'retry')
   await pick(page,2)
   await expect(page.locator('blockquote')).toContainText(getCase('retry','zh').orders[2])
 })
@@ -88,11 +93,11 @@ test('separate case and result links with clipboard fallback', async ({page})=>{
   await action(page,'case-link').click()
   await expect(page.locator('#manual')).toHaveValue('https://rainhuang0220.github.io/COURT/en/please.html')
   await action(page,'result-link').click()
-  await expect(page.locator('#manual')).toHaveValue('https://rainhuang0220.github.io/COURT/?lang=en#please/12')
+  await expect(page.locator('#manual')).toHaveValue('https://rainhuang0220.github.io/COURT/en/please.html#please/12')
   await page.goto(path('en','please/12'))
   await expect(page.locator('#bench blockquote')).toContainText(getCase('please','en').orders[5])
   await action(page,'start').click()
-  expect(new URL(page.url()).hash).toBe('#please')
+  blankCase(page, 'en', 'please')
   await action(page,'next').click()
   await expect(page.locator('.testimony')).toContainText(getCase('scope','en').exhibit)
 })
@@ -109,12 +114,12 @@ test('localized invitations lead to an unplayed case with one document request',
     await page.goto(root + lang + '/' + id + '.html')
     await expect(page.locator('.testimony')).toHaveText(getCase(id,lang).exhibit)
     await expect(action(page,'choose')).toHaveCount(3)
-    expect(new URL(page.url()).hash).toBe('#'+id)
+    blankCase(page, lang, id)
     expect(documents).toBe(++count)
     await expect(page.locator('#judge')).toHaveJSProperty('naturalWidth',1536)
     const assets = await page.evaluate(()=>[document.querySelector('link[rel=icon]').href,
       document.querySelector('audio').src, document.querySelector('#judge').src])
-    expect(assets).toEqual(['favicon.svg','art/chamber.mp3','art/court.webp'].map(path=>new URL(path,page.url()).href))
+    expect(assets).toEqual(['favicon.svg','art/chamber.mp3','art/court.webp'].map(path=>new URL('../'+path,page.url()).href))
   }
   await action(page,'sound').click()
   await expect(page.locator('audio')).toHaveJSProperty('paused',false)
@@ -122,6 +127,27 @@ test('localized invitations lead to an unplayed case with one document request',
   await pick(page,0)
   await action(page,'share').click()
   await expect(page.locator('#preview img')).toBeVisible()
+})
+
+test('browser share tracks language and case without exposing a private plea', async ({page})=>{
+  await page.goto('./zh/limit.html')
+  await pick(page,0)
+  await pick(page,2)
+  blankCase(page, 'zh', 'limit')
+  await action(page,'lang').click()
+  blankCase(page, 'en', 'limit')
+  await page.reload()
+  await expect(action(page,'choose')).toHaveCount(3)
+  await expect(page.locator('.testimony')).toHaveText(getCase('limit','en').exhibit)
+  await action(page,'next').click()
+  blankCase(page, 'en', 'retry')
+  await page.goto('./en/limit.html#limit/02')
+  await expect(page.locator('#bench blockquote')).toContainText(decide('limit','en',0,2).order)
+  await action(page,'lang').click()
+  expect(new URL(page.url()).hash).toBe('#limit/02')
+  await expect(page.locator('#bench blockquote')).toContainText(decide('limit','zh',0,2).order)
+  await action(page,'start').click()
+  blankCase(page, 'zh', 'limit')
 })
 
 test('copying a verdict by itself includes the quote and a fresh case without any choice code', async ({page})=>{

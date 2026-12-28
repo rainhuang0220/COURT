@@ -26,7 +26,7 @@
 | [004 · 纯人类创作](https://rainhuang0220.github.io/COURT/zh/credit.html) | 一篇痛斥 AI 的获奖演讲 |
 | [005 · 刚才那句，忘了吧](https://rainhuang0220.github.io/COURT/zh/forget.html) | 一张你没删的截图 |
 | [006 · 星期天，晚八点零三分](https://rainhuang0220.github.io/COURT/zh/voice.html) | 父亲留下的六条语音 |
-| [007 · 限五个字](https://rainhuang0220.github.io/COURT/zh/limit.html) | 一支只让你说五个字的麦克风 |
+| [007 · 限五个字](https://rainhuang0220.github.io/COURT/zh/limit.html) | 一支只让你说五个字的麦克风 · [13 秒短片](https://github.com/rainhuang0220/COURT/releases/download/v1.1.0/COURT-007-zh.mp4) |
 
 **一个人也能玩。** 可以把判词和题目一起复制，也可以只发题。案号链接和二维码打开的都是空白庭审。判决图片和单独的结果链接会展示你的两次选择。网页版使用虚构剧本和[公开的判决逻辑](docs/law.js)，每种语言各有 63 条判词。无需登录，没有 API 调用、聊天记录读取或统计脚本。托管方可能记录常规文件请求。
 

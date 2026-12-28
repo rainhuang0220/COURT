@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { cases } from '../docs/cases.js'
-import { caption, decide, getCase, invitation, link, number, route, positions, docket } from '../docs/law.js'
+import { caption, decide, getCase, link, number, route, positions, docket } from '../docs/law.js'
 import { invitationPage } from '../scripts/invitations.js'
 
 test('published case IDs, numbers and the first shared verdict stay stable', () => {
@@ -44,7 +44,7 @@ test('each social preview shows its own case without a decision', () => {
     const file = new URL('../docs/' + lang + '/' + id, import.meta.url)
     const html = readFileSync(new URL(file.href+'.html'), 'utf8').replaceAll('\r\n','\n')
     assert.equal(html, invitationPage(id,lang), 'Regenerate invitation pages with npm run cards')
-    const entry = invitation(id,lang)
+    const entry = link(id,lang)
     assert.ok(html.includes('property="og:url" content="' + entry + '"'))
     assert.ok(html.includes('property="og:image" content="' + entry.replace('.html','.jpg') + '"'))
     assert.ok(html.includes(getCase(id,lang).headline.replaceAll('\n','')))
@@ -62,8 +62,9 @@ for (const lang of ['en', 'zh']) {
     assert.equal(c.pleas.flat().length, 6)
     assert.equal(new Set(c.orders).size,9)
     const bare = new URL(link(item.id,lang))
-    assert.deepEqual(route(bare.hash),{id:item.id})
-    assert.equal(bare.search,'?lang=' + lang)
+    assert.equal(bare.hash,'')
+    assert.equal(bare.search,'')
+    assert.equal(bare.pathname,'/COURT/' + lang + '/' + item.id + '.html')
     for (const stage of [false, true]) assert.deepEqual(positions(item.id,stage).sort(),[0,1,2])
     for(let x=0;x<3;x++) for(let y=0;y<3;y++){
       const d=decide(item.id,lang,x,y)
@@ -71,14 +72,14 @@ for (const lang of ['en', 'zh']) {
       assert.equal(d.order,c.orders[3*x+y])
       assert.ok(d.order?.length && d.finding && d.verdict)
       const url = new URL(link(item.id,lang,d))
-      assert.equal(url.origin + url.pathname, 'https://rainhuang0220.github.io/COURT/')
+      assert.equal(url.origin + url.pathname,bare.href)
       assert.deepEqual(route(url.hash), {id:item.id,law:x,plea:y})
       assert.equal(d.machine,c.labels[x])
       assert.equal(d.human,c.labels[y])
       const quote = caption(item.id,lang,d)
       assert.ok(quote.includes(c.confession) && quote.includes(d.order) && quote.includes(d.verdict))
       const target = quote.split('\n').at(-1)
-      assert.equal(target,invitation(item.id,lang))
+      assert.equal(target,link(item.id,lang))
       assert.equal(new URL(target).hash,'')
       assert.equal(new URL(target).search,'')
       assert.ok(quote.replace(target,'').length * (lang === 'zh' ? 2 : 1) + 23 <= 280)

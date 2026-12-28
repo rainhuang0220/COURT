@@ -13,18 +13,20 @@ export function route(hash) {
   const [, id, law, plea] = match
   return law === undefined ? { id } : { id, law: Number(law), plea: Number(plea) }
 }
-export function link(id, lang, decision) {
-  return base + '?lang=' + lang + '#' + id + (decision ? '/' + decision.law + decision.plea : '')
+// The host sees only the localized case. Explicitly shared choices always
+// stay in a fragment, which also keeps old #case/01 links playable.
+export function link(id, lang, decision, root = base) {
+  const url = new URL(lang + '/' + id + '.html', root)
+  if (decision) url.hash = id + '/' + decision.law + decision.plea
+  return url.href
 }
 
-// Crawlers cannot see a fragment. Only the unplayed case has a public page.
-export const invitation = (id, lang) => base + lang + '/' + id + '.html'
 export function caption(id, lang, result) {
   const c = getCase(id, lang)
   const lines = lang === 'zh' ?
     ['2091 · AI 法庭｜' + result.verdict + '。', c.confession, '“' + result.order + '”', '换你出庭 ↓'] :
     ['AI COURT, 2091 · ' + result.verdict + '.', c.confession, '“' + result.order + '”', 'Your turn ↓']
-  return [...lines, invitation(id, lang)].join('\n')
+  return [...lines, link(id, lang)].join('\n')
 }
 
 // These are dramatic outcomes, not a moral score. Equal treatment can be cruel.

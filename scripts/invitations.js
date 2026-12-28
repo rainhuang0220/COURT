@@ -2,7 +2,7 @@
 // two static entry pages, with social metadata in the appropriate language.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { docket, getCase, invitation } from '../docs/law.js'
+import { docket, getCase, link } from '../docs/law.js'
 
 const docs = new URL('../docs/', import.meta.url)
 const shell = readFileSync(new URL('index.html', docs), 'utf8')
@@ -10,7 +10,7 @@ const escape = s => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAl
 
 export function invitationPage(id, lang) {
   const c = getCase(id, lang)
-  const url = invitation(id, lang)
+  const url = link(id, lang)
   const headline = c.headline.replaceAll('\n','')
   const title = escape(headline) + ' · COURT'
   const locale = lang === 'zh' ? 'zh-CN' : 'en'
