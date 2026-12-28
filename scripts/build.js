@@ -14,7 +14,7 @@ if (/<\/script/i.test(script)) throw Error('Inline script contains a closing tag
 const css = asText('style.css').replace(/url\("(fonts\/[\w-]+\.woff2)"\)/g, (_, file) => 'url("' + dataURI(file, 'font/woff2') + '")')
 const licenses = [asText('../LICENSE'), 'QR encoder © 2009 Kazuhiko Arase, MIT License', ...['newsreader', 'dm-sans', 'mono'].map(f => asText('fonts/' + f + '-LICENSE.txt'))].join('\n')
 const html = asText('index.html')
-  .replace(/<link rel="preload".*\n/, '')
+  .replace(/<link rel="(?:module)?preload".*\n/g, '')
   .replace('href="favicon.svg"', 'href="' + dataURI('favicon.svg', 'image/svg+xml') + '"')
   .replace('src="art/court.webp"', 'src="' + dataURI('art/court.webp', 'image/webp') + '"')
   .replace('src="art/chamber.mp3"', 'src="' + dataURI('art/chamber.mp3', 'audio/mpeg') + '"')
