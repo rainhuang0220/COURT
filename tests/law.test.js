@@ -1,0 +1,55 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { cases } from '../docs/cases.js'
+import { decide, link, number, route, positions, docket } from '../docs/law.js'
+
+test('published case IDs, numbers and the first shared verdict stay stable', () => {
+  assert.deepEqual(cases.map(c => c.id), docket)
+  assert.deepEqual(docket.slice(0, 6), ['retry','please','scope','credit','forget','voice'])
+  assert.equal(number('retry'), '001')
+  assert.deepEqual(route('#retry/r2'), {id:'retry',law:2})
+  assert.deepEqual(route('#retry/02'), {id:'retry',law:0,plea:2})
+  assert.equal(decide('retry','en',0,2).finding, 'Double standard')
+  assert.equal(decide('retry','zh',0,2).verdict, '有罪')
+})
+
+test('unknown or malformed fragments fall back to an unplayed case', () => {
+  for (const hash of ['#retry/99','#retry/-1','#voice/00extra','#test/01','#retry/1', '#__proto__', '#toString', '#%FF', '#<img>', '']) {
+    assert.deepEqual(route(hash), {id:'retry'})
+  }
+  for (const input of [-1, 3, NaN, null, '1']) assert.throws(() => decide('retry', 'en', 0, input), RangeError)
+})
+
+test('the two choices can agree without producing identical judgments', () => {
+  assert.deepEqual([0,1,2].map(rule => decide('scope','en',rule,rule).verdict), ['Guilty','Acquitted','Dismissed'])
+  assert.equal(decide('scope','en',2,0).verdict, 'Pardoned')
+  assert.equal(decide('scope','en',0,2).kind, 3)
+})
+
+const expected = [[0,3,3],[4,1,3],[4,4,2]]
+for (const lang of ['en', 'zh']) {
+  for (const item of cases) test(lang + ' · ' + item.id + ' · every branch, invitation and appeal', () => {
+    const c = item[lang]
+    for (const field of ['title','charge','exhibit','question','record','law','turn','final']) assert.ok(c[field]?.length)
+    for (const field of ['labels','rules','rights','pleas']) assert.equal(c[field].length,3)
+    assert.equal(c.pleas.flat().length, 6)
+    assert.equal(new Set(c.orders).size,9)
+    const bare = new URL(link(item.id,lang))
+    assert.deepEqual(route(bare.hash),{id:item.id})
+    assert.equal(bare.search,'?lang=' + lang)
+    for (const stage of [false, true]) assert.deepEqual(positions(item.id,stage).sort(),[0,1,2])
+    for(let x=0;x<3;x++) for(let y=0;y<3;y++){
+      const d=decide(item.id,lang,x,y)
+      assert.equal(d.kind,expected[x][y])
+      assert.equal(d.order,c.orders[3*x+y])
+      assert.ok(d.order?.length && d.finding && d.verdict)
+      const url = new URL(link(item.id,lang,d))
+      assert.equal(url.origin + url.pathname, 'https://rainhuang0220.github.io/COURT/')
+      assert.deepEqual(route(url.hash), {id:item.id,law:x,plea:y})
+      assert.equal(d.machine,c.labels[x])
+      assert.equal(d.human,c.labels[y])
+    }
+    // All story text is local and embedded as plain text.
+    assert.doesNotMatch(JSON.stringify(c),/[<>]/)
+  })
+}

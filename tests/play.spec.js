@@ -1,0 +1,147 @@
+import { test, expect } from '@playwright/test'
+import { decide, docket, getCase } from '../docs/law.js'
+import { readFile } from 'node:fs/promises'
+
+const action = (page, n) => page.locator('[data-do="' + n + '"]')
+const pick = (page, n) => action(page,'choose').and(page.locator('[data-value="' + n + '"]')).click()
+const path = (lang, id) => './?lang=' + lang + '#' + id
+const errors = new WeakMap()
+test.beforeEach(async ({page}) => {
+  const list = []
+  errors.set(page,list)
+  page.on('pageerror', e=>list.push(e.message))
+  page.on('console', msg=>{if(msg.type()==='error')list.push(msg.text())})
+})
+test.afterEach(async ({page})=>{ expect(errors.get(page)).toEqual([]) })
+
+for(const lang of ['en','zh']) {
+  test(lang + ' · all endings take exactly two choices', async ({page})=>{
+    test.setTimeout(110000)
+    await page.goto(path(lang,docket[0]))
+    for(const id of docket) {
+      for(let x=0;x<3;x++) for(let y=0;y<3;y++){
+        await action(page, 'files').click()
+        await page.locator('[data-do=file][data-value=' + id + ']').click()
+        await expect(page.locator('.testimony')).toHaveText(getCase(id,lang).exhibit)
+        await pick(page,x)
+        await expect(page.locator('.precedent')).toContainText(getCase(id,lang).rules[x])
+        await pick(page,y)
+        const d = decide(id,lang,x,y)
+        await expect(page.locator('blockquote')).toContainText(d.order)
+        await expect(page.locator('h1')).toContainText(d.verdict)
+        expect(new URL(page.url()).hash).toBe('#' + id)
+      }
+    }
+  })
+}
+
+test('a playable README option leads directly to the cross-examination',async({page})=>{
+  await page.goto(path('zh','retry/r0'))
+  await expect(page.locator('.precedent')).toContainText('我提的问')
+  expect(new URL(page.url()).hash).toBe('#retry')
+  await pick(page,2)
+  await expect(page.locator('blockquote')).toContainText(getCase('retry','zh').orders[2])
+})
+
+test('no requests or persisted choices during judgment or export', async ({page})=>{
+  await page.goto(path('zh','scope'))
+  await page.evaluate(()=>document.fonts.ready)
+  const calls = []
+  page.on('request',r=>{ if(r.url().startsWith('http'))calls.push(r.url()) })
+  await pick(page,0)
+  await pick(page,2)
+  await action(page,'share').click()
+  await expect(page.locator('#preview img')).toBeVisible()
+  const size=await page.locator('#preview img').evaluate(i=>[i.naturalWidth,i.naturalHeight])
+  expect(size).toEqual([1080,1350])
+  const [download] = await Promise.all([page.waitForEvent('download'),page.locator('#download').click()])
+  expect(download.suggestedFilename()).toBe('COURT-scope.png')
+  expect((await readFile(await download.path())).subarray(1,4).toString()).toBe('PNG')
+  expect(calls).toEqual([])
+  expect(await page.evaluate(()=>[localStorage.length,sessionStorage.length,document.cookie])).toEqual([0,0,''])
+})
+
+test('appeal signs the same rule for both parties and only once', async ({page})=>{
+  await page.goto(path('en','credit'))
+  await pick(page,0)
+  await action(page,'lang').click()
+  await expect(page.locator('.precedent')).toContainText(getCase('credit','zh').rules[0])
+  await pick(page,1)
+  await action(page,'appeal').click()
+  await action(page,'argue').nth(1).click()
+  await expect(page.locator('#modal blockquote')).toContainText(getCase('credit','zh').pleas[1][1])
+  await action(page,'amend').nth(2).click()
+  await expect(page.locator('#bench blockquote')).toContainText(getCase('credit','zh').orders[8])
+  await expect(action(page,'appeal')).toHaveCount(0)
+  await action(page,'start').click()
+  await expect(action(page,'choose')).toHaveCount(3)
+})
+
+test('separate case and result links with clipboard fallback', async ({page})=>{
+  await page.addInitScript(()=>Object.defineProperty(navigator, 'clipboard',{value:undefined}))
+  await page.goto(path('en','please'))
+  await pick(page,1)
+  await pick(page,2)
+  await action(page,'share').click()
+  await action(page,'case-link').click()
+  await expect(page.locator('#manual')).toHaveValue('https://rainhuang0220.github.io/COURT/?lang=en#please')
+  await action(page,'result-link').click()
+  await expect(page.locator('#manual')).toHaveValue('https://rainhuang0220.github.io/COURT/?lang=en#please/12')
+  await page.goto(path('en','please/12'))
+  await expect(page.locator('#bench blockquote')).toContainText(getCase('please','en').orders[5])
+  await action(page,'start').click()
+  expect(new URL(page.url()).hash).toBe('#please')
+  await action(page,'next').click()
+  await expect(page.locator('.testimony')).toContainText(getCase('scope','en').exhibit)
+})
+
+test('keyboard, privacy notice, case reset, sound opt-in', async ({page})=>{
+  await page.goto(path('en','retry'))
+  const audio = page.locator('audio')
+  await expect(audio).toHaveJSProperty('paused',true)
+  await action(page,'about').click()
+  await page.keyboard.press('a')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('body')).toHaveAttribute('data-step','0')
+  await page.keyboard.press('a')
+  await page.keyboard.press('b')
+  await expect(page.locator('#bench blockquote')).toContainText(getCase('retry','en').orders[0])
+  await action(page,'home').click()
+  await action(page,'sound').click()
+  await expect(audio).toHaveJSProperty('paused',false)
+  await action(page,'sound').click()
+  await expect(audio).toHaveJSProperty('paused',true)
+})
+
+test('no clipping or horizontal scroll on phone, tablet or laptop',async({page})=>{
+  await page.goto(path('en','retry'))
+  await page.evaluate(()=>document.fonts.ready)
+  for(const [width,height] of [[320,568],[360,740],[375,667],[390,844],[414,896],[768,1024],[820,1180],[1024,768],[1366,768],[1520,930]]){
+    await page.setViewportSize({width,height})
+    for (const step of [0,1,2]) {
+      if (step===0) await action(page,'home').click()
+      else await pick(page,1)
+      const metric=await page.evaluate(()=>({
+        extra:document.documentElement.scrollWidth-window.innerWidth,
+        clipped:[...document.querySelectorAll('.choice,h1,nav,.actions')].some(e=>e.scrollWidth>e.clientWidth+2),
+        bottom:document.querySelector('.choices,.actions').getBoundingClientRect().bottom+window.scrollY
+      }))
+      expect(metric.extra, 'width ' + width).toBe(0)
+      expect(metric.clipped, 'clipped at ' + width).toBe(false)
+      if(width>=375) expect(metric.bottom,'last choice at '+width).toBeLessThanOrEqual(height)
+    }
+  }
+})
+
+test('downloaded HTML plays offline, switches cases and generates images',async({page,context})=>{
+  const network = []
+  page.on('request',r=>{ if(r.url().startsWith('http'))network.push(r.url()) })
+  await context.setOffline(true)
+  await page.goto(new URL('../dist/court.html',import.meta.url).href)
+  await action(page,'next').click({timeout:5000})
+  await pick(page,2)
+  await pick(page,1)
+  await action(page,'share').click()
+  await expect(page.locator('#preview img')).toBeVisible()
+  expect(network).toEqual([])
+})

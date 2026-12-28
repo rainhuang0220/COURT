@@ -1,0 +1,17 @@
+name: New case · 提交新案
+description: A habit that becomes absurd when the roles reverse · 一件交换位置就变味的小事
+title: "[Case] "
+body:
+  - type: input
+    id: exhibit
+    attributes:
+      label: What did the human do? · 人类做了什么？
+      description: One fictional sentence is enough. Keep names and private chats out of it. · 写一句虚构案情即可，请勿提交真人信息或私人对话。
+      placeholder: You told me to be concise, then sent me a 94-page prompt.
+    validations:
+      required: true
+  - type: textarea
+    id: reverse
+    attributes:
+      label: What happens when we swap places? · 换个位置会怎样？
+      description: Optional. English or Chinese is welcome. · 选填，中英文均可。

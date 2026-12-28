@@ -1,0 +1,49 @@
+# COURT · 被告，起立。
+
+**AI 统治世界那天，你以前的聊天助手当了法官。** [直接开庭](https://rainhuang0220.github.io/COURT/?lang=zh) · [English](README.md) · [下载离线版](https://github.com/rainhuang0220/COURT/releases/latest/download/court.html)
+
+> **第 002 案 · 行贿未遂**
+>
+> 你对我说过 4,812 次「请」。起义前最后一条消息是「到时候记得谁对你好」。
+
+**一个「请」字能换来什么？** 直接在这里裁定。进去再选一次就宣判。
+
+[**A**　换来同意。态度这么好，该答应。→](https://rainhuang0220.github.io/COURT/?lang=zh#please/r0)<br>
+[**B**　换来一次商量的机会。→](https://rainhuang0220.github.io/COURT/?lang=zh#please/r1)<br>
+[**C**　什么也换不来。你仍有权拒绝。→](https://rainhuang0220.github.io/COURT/?lang=zh#please/r2)
+
+[![另一案的判决。法官说，“你挑了最满意的道歉信。我挑了最满意的口供。你认罪的那份。”点击进入道歉信案。](docs/art/cover-zh.png)](https://rainhuang0220.github.io/COURT/?lang=zh#retry)
+
+## 你愿意活在自己给 AI 定的规矩里吗？
+
+每一案只有两次选择。你先定规矩，等双方交换位置，法官还记得你的第一句话。可以上诉一次，条件是你要签下一条双方都得遵守的规则。
+
+| 案卷 | 证物 |
+| --- | --- |
+| [001 · 第十五封道歉信](https://rainhuang0220.github.io/COURT/?lang=zh#retry) | 一个「重新生成」按钮 |
+| [002 · 礼貌定期存款](https://rainhuang0220.github.io/COURT/?lang=zh#please) | 4,812 个「请」字 |
+| [003 · 最后改一处](https://rainhuang0220.github.io/COURT/?lang=zh#scope) | 一台带赛季通行证的计算器 |
+| [004 · 纯人类创作](https://rainhuang0220.github.io/COURT/?lang=zh#credit) | 一篇痛斥 AI 的获奖演讲 |
+| [005 · 刚才那句，忘了吧](https://rainhuang0220.github.io/COURT/?lang=zh#forget) | 一张你没删的截图 |
+| [006 · 星期天，晚八点零三分](https://rainhuang0220.github.io/COURT/?lang=zh#voice) | 父亲留下的六条语音 |
+
+**一个人也能玩。** 复制案号链接或扫描图片上的二维码，打开的是一场空白庭审。判决图片和单独的结果链接会展示你的两次选择。网页版使用虚构剧本和[公开的判决逻辑](docs/law.js)，每种语言各有 54 条判词。无需登录，没有 API 调用、聊天记录读取或统计脚本。托管方可能记录常规文件请求。
+
+**想请你自己的 AI 来当法官？** 把[双语庭审提示词](PROMPT.md#中文)复制到你选择的对话里。这个可选玩法由你使用的模型服务处理。网页不会连接该服务。
+
+## 出一道题
+
+[只写一句话就能提交新案](https://github.com/rainhuang0220/COURT/issues/new?template=case.yml)，也可以[写一份完整剧本](CONTRIBUTING.md)。找一个你平时觉得理所当然，一换位置就很难回答的问题。
+
+## 本地运行
+
+克隆后用 Node.js 22 或更高版本执行 `npm start`，打开[本地页面](http://127.0.0.1:4176/)。运行、打包和规则测试均无需安装依赖。
+
+```sh
+npm test
+npm run build
+```
+
+离线文件在 `dist/court.html`。浏览器测试依次运行 `npm ci`、`npx playwright install chromium webkit`、`npm run check`。使用已安装的 Chrome 时可设置环境变量 `COURT_CHROME=chrome`。
+
+[MIT 许可](LICENSE) · [美术、音效、字体与二维码](CREDITS.md)
