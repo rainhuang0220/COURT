@@ -76,7 +76,7 @@ export function hear(input, lang) {
 
 export function micCaption(lang, r) {
   const lines = lang === 'zh'
-    ? ['我让 AI 五个字道歉。它当了法官，也只给我五个字上诉。', '我「' + r.line + '」', '法官「' + r.verdict + '。' + r.order + '」', '给你五个字，你怎么辩？']
-    : ['I gave AI five words to apologize. Now it’s the judge.', 'Me “' + r.line + '”', 'Judge “' + r.verdict + '. ' + r.order + '”', 'Your defense in five words?']
+    ? ['我只给 AI 五个字道歉。它当了法官，也只给我五个字上诉。', '我说「' + r.line + '」', '它说「' + r.verdict + '。' + r.order + '」', '给你五个字，你怎么辩？']
+    : ['I gave AI five words to apologize. Now it’s the judge.', 'My plea was “' + r.line + '”', 'It ruled “' + r.verdict + '. ' + r.order + '”', 'Your defense in five words?']
   return [...lines, micLink(lang)].join('\n')
 }

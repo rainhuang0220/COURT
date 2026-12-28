@@ -195,7 +195,8 @@ function closeSheet() {
 function files() {
   sheet(t('Case files', '案卷'), '<p>' + t('2091. AI rules the world. Your old chatbot is the judge. Two choices decide your fate.', '2091 年，AI 统治了世界。你从前的聊天助手坐上了审判席。两次选择，决定你的判决。') + '</p><div class="list">' +
     docket.map(k => btn('file', '<small>' + number(k) + '</small><span>' + getCase(k, lang).title + '</span>' +
-      (tried.has(k) ? icon('tick') : icon('next')), k === id ? 'current' : '', 'data-value="' + k + '"')).join('') + '</div>' +
+      (tried.has(k) ? icon('tick') : icon('next')), !mic && k === id ? 'current' : '', 'data-value="' + k + '"')).join('') +
+    btn('mic', '<small>' + icon('mic') + '</small><span>' + t('Bonus · Five-word appeal','番外 · 五字上诉') + '</span>' + icon('next'), mic ? 'current' : '') + '</div>' +
     external(repo + '/issues/new?template=case.yml', t('Submit a charge', '提交新案') + icon('up'), 'under'))
 }
 function about() {
@@ -237,16 +238,36 @@ async function copyText(value, quote = false) {
   }
 }
 
+const quoteText = () => mic ? micCaption(lang,decision) : caption(id,lang,decision)
+function shareData() {
+  const lines = quoteText().split('\n')
+  const url = lines.pop()
+  return {text:lines.join('\n'),url}
+}
+async function sendQuote() {
+  const button = $('[data-do="send-quote"]')
+  try {
+    await navigator.share(shareData())
+  } catch (e) {
+    if (e.name !== 'AbortError' && button.isConnected) {
+      notice(t('Use Copy quote to share it manually.', '系统分享不可用，可复制判词再发送。'))
+    }
+  }
+}
 async function shareSheet() {
-  const intro = mic ? t('The quote and image include your recorded words. Check them before sharing.', '判词和图片带有你入卷的发言。分享前请先确认。') :
-    t('Share the punchline or just the case. Both links open a fresh trial.', '可以带上判词，也可以只出题。对方打开后自己选。')
+  const native = typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(shareData()))
+  const intro = mic ? t('The quote and image include your plea. Check them before sharing.', '判词和图片带有你入卷的发言。分享前请先确认。') :
+    t('The quote comes with a fresh trial. You can also send just the question.', '判词会附上原题，对方打开后自己选。也可以只出题。')
   sheet(t('Share verdict', '分享判决书'), '<div class="sharegrid"><div id="preview"></div><div class="tools">' +
     '<p>' + intro + '</p>' +
-    btn('quote', icon('clip') + t('Copy quote + case link', '复制判词和案号链接'), 'primary') +
+    '<div class="tool-pair">' + (native ?
+      btn('send-quote', icon('share') + t('Send quote', '发送判词'), 'primary') +
+      btn('quote', icon('clip') + t('Copy quote', '复制判词'), 'secondary') :
+      btn('quote', icon('clip') + t('Copy quote + case link', '复制判词和案号链接'), 'primary')) + '</div>' +
     btn('case-link', icon('link') + t('Copy case link only', '只复制案号链接'), 'secondary') +
     '<p>' + (mic ? t('The link and QR open an empty microphone.', '链接和二维码只会打开空白话筒。') :
       t('The image and result link include your two choices.', '图片和结果链接含你的两次选择。')) + '</p>' +
-    '<a class="secondary" id="download" aria-disabled="true" download="COURT-' + id + '.png">' + icon('down') + t('Preparing image…', '正在生成图片…') + '</a>' +
+    '<div class="tool-pair"><a class="secondary" id="download" aria-disabled="true" download="COURT-' + id + '.png">' + icon('down') + t('Preparing image…', '正在生成图片…') + '</a></div>' +
     (mic ? '' : btn('result-link', icon('link') + t('Copy result link', '复制结果链接'), 'secondary')) +
     '<textarea id="manual" rows="3" readonly hidden aria-label="' + t('Text to copy','待复制内容') + '"></textarea></div></div>', 'sharing')
   const preview = $('#preview')
@@ -270,12 +291,12 @@ async function shareSheet() {
       share.onclick = () => navigator.share({files:[file]}).catch(e => {
         if (e.name !== 'AbortError') notice(t('Save the image to share it', '可先保存图片再发送'))
       })
-      $('#download').after(share)
+      $('#download').before(share)
     }
   } catch {
     if (preview.isConnected && !posterUrl) {
       preview.textContent = t('Image unavailable. Use the link instead.', '图片生成失败，可复制链接。')
-      $('#download').remove()
+      $('#download').parentElement.remove()
     }
   }
 }
@@ -317,7 +338,8 @@ document.addEventListener('click', async event => {
     case 'start': begin(id); break
     case 'close': closeSheet(); break
     case 'share': await shareSheet(); break
-    case 'quote': await copyText(mic ? micCaption(lang,decision) : caption(id, lang, decision), true); break
+    case 'send-quote': await sendQuote(); break
+    case 'quote': await copyText(quoteText(), true); break
     case 'case-link': await copyText(mic ? micLink(lang) : link(id, lang)); break
     case 'result-link': await copyText(link(id, lang, decision)); break
     case 'appeal': appealSheet(); break

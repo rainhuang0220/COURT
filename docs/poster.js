@@ -126,5 +126,16 @@ export async function drawPoster(image, id, lang, result) {
   print(speech ? t('Your defense in five words?','给你五个字，你怎么辩？') : t('Your turn to stand trial.', '轮到你出庭了。'), '570 48px ' + serif, 64, 1212, ink, 739)
   print(url.replace('https://', ''), '500 26px ' + mono, 64, 1276, red, 724)
   drawCode(ctx, url)
-  return new Promise((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('PNG unavailable')), 'image/png'))
+  // On Chromium a modal can starve the idle PNG encoder for several seconds.
+  // This fixed-size receipt is small enough to encode in one pass.
+  const encoded = canvas.toDataURL('image/png').split(',')[1]
+  if (!encoded) throw new Error('PNG unavailable')
+  let bytes
+  if (Uint8Array.fromBase64) bytes = Uint8Array.fromBase64(encoded)
+  else {
+    const raw = atob(encoded)
+    bytes = new Uint8Array(raw.length)
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i)
+  }
+  return new Blob([bytes], {type:'image/png'})
 }

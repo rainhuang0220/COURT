@@ -24,8 +24,8 @@ export function link(id, lang, decision, root = base) {
 export function caption(id, lang, result) {
   const c = getCase(id, lang)
   const lines = lang === 'zh' ?
-    ['2091 · AI 法庭｜' + result.verdict + '。', c.confession, '“' + result.order + '”', '换你出庭 ↓'] :
-    ['AI COURT, 2091 · ' + result.verdict + '.', c.confession, '“' + result.order + '”', 'Your turn ↓']
+    [c.confession, '2091 年，AI 成了我的法官。', '“' + result.order + '”', result.verdict + '。换你出庭 ↓'] :
+    [c.confession, 'In 2091, AI became my judge.', '“' + result.order + '”', result.verdict + '. Your turn ↓']
   return [...lines, link(id, lang)].join('\n')
 }
 

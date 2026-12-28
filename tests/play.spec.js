@@ -283,11 +283,93 @@ test('IME confirmation does not submit a plea and typing a/b/c never picks an ex
 
 test('the five-word appeal and its share image also work completely offline',async({page,context})=>{
   await context.setOffline(true)
-  await page.goto(new URL('../dist/court.html?lang=zh#mic',import.meta.url).href)
+  await page.goto(new URL('../dist/court.html?lang=zh',import.meta.url).href)
+  await action(page,'files').click()
+  await page.locator('#modal [data-do="mic"]').click()
+  await page.reload()
   await page.locator('#plea').fill('我还没说完')
   await action(page,'speak').click()
   await expect(page.locator('#testimony')).toHaveText('我还没说完')
   await action(page,'share').click()
   await expect(page.locator('#preview img')).toBeVisible()
   expect(new URL(page.url()).hash).toBe('#mic')
+})
+
+test('the native sheet receives the punchline with a fresh case, only on a separate tap',async({page})=>{
+  await page.addInitScript(()=>{
+    window.shared = []
+    Object.defineProperty(navigator,'canShare',{value:data=>!!data.text})
+    Object.defineProperty(navigator,'share',{value:async data=>{window.shared.push(data)}})
+  })
+  await page.goto('./en/please.html#please/02')
+  await action(page,'share').click()
+  const payload = () => page.evaluate(()=>window.shared)
+  expect(await payload()).toEqual([])
+  await action(page,'send-quote').click()
+  const [sent] = await payload()
+  expect(sent.url).toBe('https://rainhuang0220.github.io/COURT/en/please.html')
+  expect(sent.text+'\n'+sent.url).toBe(caption('please','en',decide('please','en',0,2)))
+  expect(sent.text).toMatch(/^I said “please”/)
+  await action(page,'close').click()
+  await page.goto('./zh/five.html')
+  await page.locator('#plea').fill('我选择沉默绝密')
+  await action(page,'speak').click()
+  await action(page,'share').click()
+  await action(page,'send-quote').click()
+  const [mic]=await payload()
+  expect(mic.text).toContain('我选择沉默')
+  expect(mic.text).not.toContain('绝密')
+  expect(mic.url).toBe('https://rainhuang0220.github.io/COURT/zh/five.html')
+})
+
+test('cancel does nothing and a blocked native sheet leaves manual copying available',async({page})=>{
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator, 'clipboard',{value:undefined})
+    Object.defineProperty(navigator,'canShare',{value:()=>true})
+    let prompted = false
+    Object.defineProperty(navigator,'share',{value:async()=>{
+      const error = new DOMException('Share rejected',prompted ? 'NotAllowedError' : 'AbortError')
+      prompted = true
+      throw error
+    }})
+  })
+  await page.goto('./zh/limit.html#limit/02')
+  await action(page,'share').click()
+  await action(page,'send-quote').click()
+  await expect(page.locator('#sheet-notice')).toHaveText('')
+  await expect(page.locator('#manual')).toBeHidden()
+  await action(page,'send-quote').click()
+  await expect(page.locator('#sheet-notice')).toContainText('复制判词')
+  await action(page,'quote').click()
+  await expect(page.locator('#manual')).toHaveValue(caption('limit','zh',decide('limit','zh',0,2)))
+  await action(page,'close').click()
+  await expect(page.locator('#manual')).toHaveCount(0)
+})
+
+test('copy-only mode stays available when a browser has no text share support',async({page})=>{
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,'canShare',{value:()=>false})
+    Object.defineProperty(navigator,'share',{value:async()=>{throw Error('must not be called')}})
+  })
+  await page.goto('./zh/five.html')
+  await action(page,'example').last().click()
+  await action(page,'share').click()
+  await expect(action(page,'send-quote')).toHaveCount(0)
+  await expect(action(page,'quote')).toBeVisible()
+  await expect(page.locator('#download')).toHaveAttribute('href',/^blob:/)
+})
+
+test('a verdict still exports if the artwork and fonts fail or the browser lacks fromBase64',async({page})=>{
+  await page.goto('./en/please.html#please/02')
+  await page.evaluate(()=>{
+    Object.defineProperty(Uint8Array,'fromBase64',{value:undefined})
+    document.getElementById('judge').decode=async()=>{throw Error('Artwork missing')}
+    document.fonts.load=async()=>{throw Error('Fonts unavailable')}
+  })
+  await action(page,'share').click()
+  const preview=page.locator('#preview img')
+  await expect(preview).toBeVisible()
+  await expect(preview).toHaveJSProperty('naturalWidth',1080)
+  await expect(preview).toHaveJSProperty('naturalHeight',1350)
+  await expect(page.locator('#download')).toHaveAttribute('href',/^blob:/)
 })
