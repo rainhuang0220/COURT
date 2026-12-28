@@ -28,6 +28,16 @@ test('the two choices can agree without producing identical judgments', () => {
   assert.equal(decide('scope','en',0,2).kind, 3)
 })
 
+test('the court cuts both parties off at exactly five words or characters', () => {
+  for (const lang of ['zh','en']) {
+    const c = getCase('limit',lang)
+    for(const text of [c.exhibit,c.turn]) {
+      const fragment = text.match(/[「“]([^」”]+)[」”]/)[1].replace(/…+$/, '')
+      assert.equal(lang === 'zh' ? [...fragment].length : fragment.split(' ').length,5)
+    }
+  }
+})
+
 const expected = [[0,3,3],[4,1,3],[4,4,2]]
 test('each social preview shows its own case without a decision', () => {
   for (const lang of ['en', 'zh']) for (const id of docket) {

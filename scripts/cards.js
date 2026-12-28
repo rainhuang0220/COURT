@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url'
 import { docket, number, getCase } from '../docs/law.js'
 const dir = new URL('../docs/', import.meta.url)
 const load = file => readFileSync(new URL(file, dir))
+const selected = process.argv.slice(2)
+if (selected.some(id=>!docket.includes(id))) throw Error('Use one or more published case IDs')
 const dataURI = (file, mime) => 'data:' + mime + ';base64,' + load(file).toString('base64')
 const css = load('style.css').toString().split('*{box-sizing')[0]
   .replace(/url\("(fonts\/[\w-]+\.woff2)"\)/g, (_, f) => 'url("' + dataURI(f,'font/woff2') + '")')
@@ -29,7 +31,7 @@ try {
     </style><section><header><img src="${dataURI('favicon.svg','image/svg+xml')}" alt="">COURT</header>
     <main><label></label><h1></h1></main><footer><span></span><b>→</b></footer></section>
     <img id="judge" src="${dataURI('art/court.webp','image/webp')}" alt="">`)
-  for (const lang of ['en','zh']) for(const id of docket) {
+  for (const lang of ['en','zh']) for(const id of selected.length ? selected : docket) {
     const c = getCase(id,lang)
     await page.evaluate(async ({lang, headline, n})=>{
       const zh = lang === 'zh'

@@ -2,7 +2,7 @@ import { cases } from './cases.js'
 
 export const base = 'https://rainhuang0220.github.io/COURT/'
 export const repo = 'https://github.com/rainhuang0220/COURT'
-export const docket = ['retry', 'please', 'scope', 'credit', 'forget', 'voice']
+export const docket = ['retry', 'please', 'scope', 'credit', 'forget', 'voice', 'limit']
 export const number = id => String(docket.indexOf(id) + 1).padStart(3, '0')
 export const getCase = (id, lang) => cases.find(c => c.id === id)[lang]
 export function route(hash) {

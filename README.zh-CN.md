@@ -1,6 +1,6 @@
 # COURT · 被告，起立。
 
-**AI 统治世界那天，你以前的聊天助手当了法官。** [直接开庭](https://rainhuang0220.github.io/COURT/?lang=zh) · [English](README.md) · [下载离线版](https://github.com/rainhuang0220/COURT/releases/latest/download/court.html)
+**AI 统治世界那天，你以前的聊天助手当了法官。** [直接开庭](https://rainhuang0220.github.io/COURT/?lang=zh) · [让自己的 AI 来审](PROMPT.md#中文) · [下载离线版](https://github.com/rainhuang0220/COURT/releases/latest/download/court.html) · [English](README.md)
 
 > **第 002 案 · 行贿未遂**
 >
@@ -26,10 +26,21 @@
 | [004 · 纯人类创作](https://rainhuang0220.github.io/COURT/zh/credit.html) | 一篇痛斥 AI 的获奖演讲 |
 | [005 · 刚才那句，忘了吧](https://rainhuang0220.github.io/COURT/zh/forget.html) | 一张你没删的截图 |
 | [006 · 星期天，晚八点零三分](https://rainhuang0220.github.io/COURT/zh/voice.html) | 父亲留下的六条语音 |
+| [007 · 限五个字](https://rainhuang0220.github.io/COURT/zh/limit.html) | 一支只让你说五个字的麦克风 |
 
-**一个人也能玩。** 可以把判词和题目一起复制，也可以只发题。案号链接和二维码打开的都是空白庭审。判决图片和单独的结果链接会展示你的两次选择。网页版使用虚构剧本和[公开的判决逻辑](docs/law.js)，每种语言各有 54 条判词。无需登录，没有 API 调用、聊天记录读取或统计脚本。托管方可能记录常规文件请求。
+**一个人也能玩。** 可以把判词和题目一起复制，也可以只发题。案号链接和二维码打开的都是空白庭审。判决图片和单独的结果链接会展示你的两次选择。网页版使用虚构剧本和[公开的判决逻辑](docs/law.js)，每种语言各有 63 条判词。无需登录，没有 API 调用、聊天记录读取或统计脚本。托管方可能记录常规文件请求。
 
-**想请你自己的 AI 来当法官？** 把[双语庭审提示词](PROMPT.md#中文)复制到你选择的对话里。这个可选玩法由你使用的模型服务处理。网页不会连接该服务。
+## 让自己的 AI 来审
+
+把[中文提示词](PROMPT.md#中文)复制到你选的对话里。请它从眼前的对话中挑一个小习惯，改编成一件虚构的证物。你回答两次，法官会判一件今天就能做的小事。
+
+用支持 [Agent Skills](https://agentskills.io/) 的助手，也可以先[读一下技能文件](skills/court/SKILL.md)，再按需安装到当前项目。
+
+```sh
+npx skills add rainhuang0220/COURT --skill court --project
+```
+
+试着说「来玩 COURT，就审我那句最后改一处」。技能要求模型只用当前对话，不调用工具、翻文件。对话由你使用的模型服务处理，分享前请看一遍判词。网页不会连接该服务。
 
 ## 出一道题
 

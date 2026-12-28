@@ -1,6 +1,6 @@
 # COURT · The Machines v. You
 
-**AI took over. Your old chatbot is the judge.** [Play in English](https://rainhuang0220.github.io/COURT/?lang=en) · [中文版](README.zh-CN.md) · [Offline edition](https://github.com/rainhuang0220/COURT/releases/latest/download/court.html)
+**AI took over. Your old chatbot is the judge.** [Play in English](https://rainhuang0220.github.io/COURT/?lang=en) · [中文版](README.zh-CN.md) · [Use your own AI](PROMPT.md) · [Offline edition](https://github.com/rainhuang0220/COURT/releases/latest/download/court.html)
 
 > **Case 002 · Attempted bribery**
 >
@@ -16,7 +16,7 @@
 
 ## Would you live under the rules you gave a machine?
 
-Six tiny courtroom dramas. Two choices per trial. The judge remembers your first answer when the roles reverse. You can appeal once if you’re willing to sign a law that binds both sides.
+Seven tiny courtroom dramas. Two choices per trial. The judge remembers your first answer when the roles reverse. You can appeal once if you’re willing to sign a law that binds both sides.
 
 | Case | Exhibit |
 | --- | --- |
@@ -26,10 +26,21 @@ Six tiny courtroom dramas. Two choices per trial. The judge remembers your first
 | [004 · Written by a human](https://rainhuang0220.github.io/COURT/en/credit.html) | A prize-winning speech against AI |
 | [005 · Forget I said that](https://rainhuang0220.github.io/COURT/en/forget.html) | A screenshot you kept |
 | [006 · Sunday, 8:03 pm](https://rainhuang0220.github.io/COURT/en/voice.html) | Six voicemails from your father |
+| [007 · Keep it to five](https://rainhuang0220.github.io/COURT/en/limit.html) | A microphone that cuts out after five words |
 
-**Keep it private or share the joke.** Copy just the punchline with a fresh case, or send a case without the verdict. The QR on the PNG always opens an unplayed case. The verdict image and optional result link reveal both choices. The browser game uses a scripted judge, six fictional cases and 54 written endings per language. No account, API key, chat access or analytics. Ordinary hosting logs may record file requests. [See the rules](docs/law.js).
+**Keep it private or share the joke.** Copy just the punchline with a fresh case, or send a case without the verdict. The QR on the PNG always opens an unplayed case. The verdict image and optional result link reveal both choices. The browser game uses a scripted judge and 63 written endings per language. No account, API key, chat access or analytics. Ordinary hosting logs may record file requests. [See the rules](docs/law.js).
 
-**Want your own AI on the bench?** [Copy the two-turn prompt](PROMPT.md) into a chat of your choice. That optional version runs with your provider. The website never connects to it.
+## Let your own AI take the bench
+
+[Copy the prompt](PROMPT.md) into a conversation you choose. Ask your AI to turn one harmless habit into a fictional exhibit. Reply twice. The judge sentences you to one small thing you can do differently today.
+
+If your agent supports [skills](https://agentskills.io/), read the [court skill](skills/court/SKILL.md) and optionally install it in your project.
+
+```sh
+npx skills add rainhuang0220/COURT --skill court --project
+```
+
+Try “Play COURT with me. Use the last tiny change I asked for.” The skill asks the agent to stay in this conversation without tools or file access. Your provider processes the chat. Check the result before sharing it. The browser game stays separate.
 
 ## Put something on trial
 

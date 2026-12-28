@@ -9,13 +9,14 @@ Start with [one sentence](https://github.com/rainhuang0220/COURT/issues/new?temp
 3. Put the same player on the receiving end of that rule. Keep the stakes comparable.
 4. Read the verdict without the preceding screens. Can a stranger understand the joke? Can a player point to the choice that caused it?
 
-Example premise for a new case — the human enforces a five-word limit on the AI. The judge grants the defendant five words to explain a complicated mistake.
+In [case 007](https://rainhuang0220.github.io/COURT/en/limit.html), the human enforces a five-word limit. The first five words of their appeal are “With the greatest possible respect.”
 
 ## Add it to the game
 
 Append a unique lowercase ID to `docket` in [law.js](docs/law.js) and append an object to [cases.js](docs/cases.js). Keep published IDs and choice indices stable. Use plain text, never HTML. Include both languages, with natural wording in each. Filings in either language can be discussed before translation.
 
 - `exhibit`, `law` and `rules` form the first screen. `turn`, `final` and `rights` form the second.
+- `headline` is the question on the invitation image. Use a line break where Chinese text should wrap. `confession` is the fictional first-person setup that goes with a copied verdict.
 - Keep `rules`, `rights` and `labels` in the same logical order. The person with power decides at index 0, a shared process at 1, the affected party at 2. Display positions vary.
 - Write nine short `orders` in the following order. Aim for 105 English characters or 42 Chinese characters each. The computation is `3 * rule + plea`.
 
@@ -26,6 +27,6 @@ Append a unique lowercase ID to `docket` in [law.js](docs/law.js) and append an 
 | Affected party | Pardoned | Pardoned | Dismissed |
 
 - The appeal uses `record`, `question` and three `pleas`. Each plea pairs an excuse with the judge’s reply. The last choice sets one rule for both parties.
-- Add a case link to both READMEs. Run `npm run check` after following the [setup instructions](README.md#run-locally). Check the verdict image on a phone. Scan the code and verify it leads to the blank case.
+- Add a case link to both READMEs. After [setup](README.md#run-locally), run `npm run cards -- yourcaseid` to generate static invitations. Use a system with Chinese fonts, then check both previews. Run `npm run check`. Scan the verdict image on a phone and verify it leads to the blank case.
 
 The matrix is a dramatic convention for this fictional court. It offers no legal or psychological assessment.

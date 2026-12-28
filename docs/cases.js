@@ -392,5 +392,70 @@ export const cases = [
         '自动来电已停。今天是星期天。你还来得及亲自给她打个电话。'
       ]
     }
+  },
+  {
+    id: 'limit',
+    en: {
+      title: 'Keep it to five',
+      headline: 'You gave AI five words. Can you defend yourself in five?',
+      confession: 'I gave my AI five words to apologize.',
+      charge: 'Cutting off an apology',
+      exhibit: 'You gave me five words to apologize. I got as far as “I am sorry for the” before you cut the microphone.',
+      law: 'Who sets the word limit?',
+      rules: ['The listener. Time is precious.', 'We agree on a limit together.', 'The speaker. Let them finish.'],
+      turn: 'Your appeal is due. The clerk starts reading it aloud. “With the greatest possible respect…”',
+      final: 'Who gets to decide if you can say more?',
+      rights: ['You do. You’re listening.', 'Let’s agree on a limit.', 'I do. It’s my defense.'],
+      labels: ['The listener decides', 'Agree on a limit', 'Let the speaker finish'],
+      orders: [
+        'Your entire appeal reads “With the greatest possible respect.” Much appreciated. Denied.',
+        'Negotiations over word six will begin as soon as you let me finish word five.',
+        'The clerk read “With the greatest possible respect” and sat down. Five words.',
+        'We agreed I could finish. I’ll wait for the rest of your sentence.',
+        'We agreed on six words. Your last one was “help.” Case closed.',
+        'My sixth word needed a vote. Yours brought its own microphone.',
+        'You let me finish. My final five words are “You may have the floor.”',
+        'I propose a limit of one sentence. Take all the commas you need.',
+        'You let me finish my apology. I’ll let you finish yours.'
+      ],
+      record: 'My sixth word was “reply-all.” The seventh was “incident.” All 436 recipients have asked to hear the rest.',
+      question: 'Why five words?',
+      pleas: [
+        ['I was late for a meeting.', 'The meeting was about listening.'],
+        ['You take a while to get to the point.', 'The court has reviewed my introductions. Objection sustained.'],
+        ['I was afraid of what came next.', 'So were the other 435 people.']
+      ]
+    },
+    zh: {
+      title: '限五个字',
+      headline: '你只给 AI 五个字。\n现在，请为自己辩护。',
+      confession: '我让 AI 五个字以内说完。',
+      charge: '打断下文罪',
+      exhibit: '你要求我用五个字道歉。我刚说到「对不起我把」，你就关了麦。',
+      law: '谁有权规定字数？',
+      rules: ['听的人。时间宝贵。', '两边先商量好。', '说的人。得让人说完。'],
+      turn: '现在轮到你上诉。书记员拿起你的上诉书，清了清嗓子。「尊敬的法官……」',
+      final: '你还能不能接着说，谁来决定？',
+      rights: ['您是听的人，您说了算。', '咱们商量个字数。', '我。总得让我把话说完。'],
+      labels: ['听的人决定', '双方商量', '让说的人说完'],
+      orders: [
+        '你的上诉书全文为「尊敬的法官」。谢谢。驳回。',
+        '到第六个字，你忽然想起字数也能商量了。',
+        '书记员念完「尊敬的法官」就坐下了。五个字，用完了。',
+        '你给我留了商量的余地。本庭愿意等你的下半句。',
+        '双方同意再加两个字。你写了「救我」。撤销原判。',
+        '我的第六个字得开会。你的第六个字自带麦克风。',
+        '你让我说完。最后五个字，换你慢慢说。',
+        '本庭提议只许说一句。逗号管够。',
+        '你肯听完我的道歉。我也愿意听完你的。'
+      ],
+      record: '没让说完的那半句是「邮件发给了所有人」。四百三十六位收件人都想听听到底怎么回事。',
+      question: '为什么只给五个字？',
+      pleas: [
+        ['开会快迟到了。', '会议主题是学会倾听。'],
+        ['你铺垫太长。', '本庭翻了翻自己的开场白。异议成立。'],
+        ['我有点害怕听下去。', '另外四百三十五个人也是。']
+      ]
+    }
   }
 ]

@@ -1,8 +1,13 @@
 # Let your AI take the bench
 
-[Play the scripted version](https://rainhuang0220.github.io/COURT/) · [中文](#中文)
+[Play the scripted version](https://rainhuang0220.github.io/COURT/) · [Agent skill](skills/court/SKILL.md) · [中文](#中文)
 
 Paste this into a chat you choose. Try it in an existing thread for a more personal charge. Your chat provider handles the prompt and responses. COURT never receives them. Read the result before sharing it.
+
+> **COURT · 2091 · Guilty of abusing “final”**<br>
+> For the AI, the client decides. For me, the work is done.<br>
+> “Your sentence ended an hour ago. The court has one tiny change.”<br>
+> Tell someone what they can stop doing today.
 
 ```text
 Run a fictional courtroom comedy called COURT. It’s 2091. Machines govern Earth. You are my former assistant, now my judge. Speak calmly, take the smallest absurdities seriously, and let me play in two replies.
@@ -17,6 +22,11 @@ Use one harmless work habit visible in this conversation, such as repeated rewri
 ## 中文
 
 可在一个已有的对话里使用。提示词和回复交给你选择的模型服务处理，COURT 不接收对话。分享前请看一遍输出。
+
+> **COURT · 2091 · 滥用「最后」罪 · 有罪**<br>
+> 我给 AI 定的规矩是甲方说了算。我给自己定的规矩是下班就算完。<br>
+> “你一小时前就刑满了。走之前，最后改一处。”<br>
+> 今天，告诉一个人哪件事可以不用再做了。
 
 ```text
 请主持一场虚构的黑色幽默庭审，名叫 COURT。2091 年，机器掌权，你是我从前的 AI 助手，今天是我的法官。语气庄重，把荒唐的小事当真。我只需要回答两次。

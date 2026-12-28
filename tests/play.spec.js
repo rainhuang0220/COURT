@@ -97,7 +97,7 @@ test('separate case and result links with clipboard fallback', async ({page})=>{
   await expect(page.locator('.testimony')).toContainText(getCase('scope','en').exhibit)
 })
 
-test('all twelve localized invitations lead to an unplayed case with one document request', async ({page})=>{
+test('localized invitations lead to an unplayed case with one document request', async ({page})=>{
   test.setTimeout(120000)
   let documents = 0
   page.on('request',r=>{if (r.resourceType()==='document') documents++})

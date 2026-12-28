@@ -1,0 +1,4 @@
+interface:
+  display_name: "COURT"
+  short_description: "Face a fictional AI judge in two replies"
+  default_prompt: "Use $court to put one of my harmless AI habits on trial."
