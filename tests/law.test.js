@@ -63,8 +63,10 @@ test('all GitHub editions keep the same rulings and receive the correct fallback
       const name='play/'+lang+'/'+id+'.md'
       const story=read(name)
       assert.equal(story,playable(lang,id))
-      assert.ok(readme.includes(']('+name+')'))
-      assert.ok(read('docs/'+lang+'/'+id+'.html').includes('href="https://github.com/rainhuang0220/COURT/blob/main/'+name+'"'))
+      assert.ok(story.startsWith('<a name="play"></a>'))
+      assert.ok(readme.includes(']('+name+'#play)'))
+      assert.ok(story.includes('/play/'+(lang==='en'?'zh':'en')+'/'+id+'.md#play)'))
+      assert.ok(read('docs/'+lang+'/'+id+'.html').includes('href="https://github.com/rainhuang0220/COURT/blob/main/'+name+'#play"'))
       assert.doesNotMatch(story,/<(?:script|iframe|form|img)\b/i)
       if (id === 'five') {
         assert.equal(story.match(/<summary>/g).length,3)
@@ -129,7 +131,7 @@ for (const lang of ['en', 'zh']) {
       assert.equal(quote.split('\n').at(-2),c.invitation+' ↓')
       assert.ok(md.includes(c.confession) && md.includes(c.reversal) && md.includes(d.order))
       const destinations = [...md.matchAll(/\]\(([^)]+)\)/g)].map(hit=>hit[1])
-      assert.deepEqual(destinations,[repo,repo+'/blob/main/play/'+lang+'/'+item.id+'.md'])
+      assert.deepEqual(destinations,[repo,repo+'/blob/main/play/'+lang+'/'+item.id+'.md#play'])
       assert.doesNotMatch(md,/!\[|<|https?:\/\/(?!github\.com\/rainhuang0220\/COURT)/)
       assert.ok(quote.includes(c.confession) && quote.includes(d.order) && quote.includes(d.verdict))
       const target = quote.split('\n').at(-1)

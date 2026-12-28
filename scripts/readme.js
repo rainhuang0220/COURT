@@ -2,7 +2,7 @@
 // branch from the same case and decision matrix as the site.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { getCase, positions, number, decide, link, docket, repo } from '../docs/law.js'
+import { getCase, positions, number, decide, link, docket, repo, playLink } from '../docs/law.js'
 import { examples, hear, micLink } from '../docs/mic.js'
 
 const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -67,15 +67,14 @@ export function playable(lang,id) {
   const index = docket.indexOf(id)
   const next = id === 'five' ? docket[0] : docket[index+1] || 'five'
   const entry = id === 'five' ? micLink(lang) : link(id,lang)
-  const file = (language,slug) => repo + '/blob/main/play/' + language + '/' + slug + '.md'
   return [
-    '**[COURT](' + repo + ') · 2091**　' + t('Your former AI assistant is now your judge.', '你从前的 AI 助手坐上了审判席。'),
+    '<a name="play"></a>**[COURT](' + repo + ') · 2091**　' + t('Your former AI assistant is now your judge.', '你从前的 AI 助手坐上了审判席。'),
     '',
     id === 'five' ? five(lang) : trial(lang,id,true),
     '',
-    '[' + (next === 'five' ? t('Bonus appeal →','番外篇 →') : t('Next case →','下一案 →')) + '](' + file(lang,next) + ') · ' +
+    '[' + (next === 'five' ? t('Bonus appeal →','番外篇 →') : t('Next case →','下一案 →')) + '](' + playLink(next,lang) + ') · ' +
       '[' + (id === 'five' ? t('Write your own defense', '自己写五个字') : t('Play with appeals and posters','网页版可上诉、做海报')) + '](' + entry + ') · ' +
-      '[' + t('中文','English') + '](' + file(t('zh','en'),id) + ')',
+      '[' + t('中文','English') + '](' + playLink(id,t('zh','en')) + ')',
     ''
   ].join('\n')
 }

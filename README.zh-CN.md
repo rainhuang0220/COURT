@@ -82,20 +82,20 @@
 
 | 网页版 | 证物 | GitHub 内开庭 |
 | --- | --- | --- |
-| [001 · 第十五封道歉信](https://rainhuang0220.github.io/COURT/zh/retry.html) | 一个「重新生成」按钮 | [点两次](play/zh/retry.md) |
-| [002 · 礼貌定期存款](https://rainhuang0220.github.io/COURT/zh/please.html) | 4,812 个「请」字 | [点两次](play/zh/please.md) |
-| [003 · 最后改一处](https://rainhuang0220.github.io/COURT/zh/scope.html) | 一台带赛季通行证的计算器 | [点两次](play/zh/scope.md) |
-| [004 · 纯人类创作](https://rainhuang0220.github.io/COURT/zh/credit.html) | 一篇痛斥 AI 的获奖演讲 | [点两次](play/zh/credit.md) |
-| [005 · 刚才那句，忘了吧](https://rainhuang0220.github.io/COURT/zh/forget.html) | 一张你没删的截图 | [点两次](play/zh/forget.md) |
-| [006 · 星期天，晚八点零三分](https://rainhuang0220.github.io/COURT/zh/voice.html) | 父亲留下的六条语音 | [点两次](play/zh/voice.md) |
-| [007 · 限五个字](https://rainhuang0220.github.io/COURT/zh/limit.html) | 一支只让你说五个字的麦克风 · [13 秒短片](https://github.com/rainhuang0220/COURT/releases/download/v1.1.0/COURT-007-zh.mp4) | [点两次](play/zh/limit.md) |
-| [008 · 今年最后一个仓库](https://rainhuang0220.github.io/COURT/zh/year.html) | 一个防止自己再开新坑的新仓库 | [点两次](play/zh/year.md) |
+| [001 · 第十五封道歉信](https://rainhuang0220.github.io/COURT/zh/retry.html) | 一个「重新生成」按钮 | [点两次](play/zh/retry.md#play) |
+| [002 · 礼貌定期存款](https://rainhuang0220.github.io/COURT/zh/please.html) | 4,812 个「请」字 | [点两次](play/zh/please.md#play) |
+| [003 · 最后改一处](https://rainhuang0220.github.io/COURT/zh/scope.html) | 一台带赛季通行证的计算器 | [点两次](play/zh/scope.md#play) |
+| [004 · 纯人类创作](https://rainhuang0220.github.io/COURT/zh/credit.html) | 一篇痛斥 AI 的获奖演讲 | [点两次](play/zh/credit.md#play) |
+| [005 · 刚才那句，忘了吧](https://rainhuang0220.github.io/COURT/zh/forget.html) | 一张你没删的截图 | [点两次](play/zh/forget.md#play) |
+| [006 · 星期天，晚八点零三分](https://rainhuang0220.github.io/COURT/zh/voice.html) | 父亲留下的六条语音 | [点两次](play/zh/voice.md#play) |
+| [007 · 限五个字](https://rainhuang0220.github.io/COURT/zh/limit.html) | 一支只让你说五个字的麦克风 · [13 秒短片](https://github.com/rainhuang0220/COURT/releases/download/v1.1.0/COURT-007-zh.mp4) | [点两次](play/zh/limit.md#play) |
+| [008 · 今年最后一个仓库](https://rainhuang0220.github.io/COURT/zh/year.html) | 一个防止自己再开新坑的新仓库 | [点两次](play/zh/year.md#play) |
 
 **[GitHub 年度审判](https://rainhuang0220.github.io/COURT/zh/year.html)** · “判处有期维护，直到交付一个项目。禁止为本次服刑开发进度管理工具。”
 
 [第 008 案](https://rainhuang0220.github.io/COURT/zh/year.html)选两次就宣判。想在判决图上写个数，再点「加上我的 2026 开仓数」。可以在本地手填数字。只有在年度页点「查我的 2026」才会把用户名直接发给 GitHub。[计数逻辑](docs/github.js)在最近 100 个自己名下的公开仓库中统计 2026 年（UTC）创建的非 Fork 仓库。游戏只保留总数和统计范围。个性化图片和判词会显示数字，不含用户名或仓库名，这个模式的分享链接只打开空白题。仓库数不代表烂尾数。
 
-**[给你五个字，你怎么辩？](https://rainhuang0220.github.io/COURT/zh/five.html)** 试试「申请换法官」。也可以自己写一句。第六个字起不入卷。这个番外用[本地台词](docs/mic.js)回应，不录音、不上传。导出的图片和判词里有你入卷的发言，链接始终是空白题。离线版从「案卷 → 番外」进入。[GitHub 内试玩三句](play/zh/five.md)。
+**[给你五个字，你怎么辩？](https://rainhuang0220.github.io/COURT/zh/five.html)** 试试「申请换法官」。也可以自己写一句。第六个字起不入卷。这个番外用[本地台词](docs/mic.js)回应，不录音、不上传。导出的图片和判词里有你入卷的发言，链接始终是空白题。离线版从「案卷 → 番外」进入。[GitHub 内试玩三句](play/zh/five.md#play)。
 
 **一个人也能玩。** 宣判后点一次就能复制判词和原题，或打开设备的分享菜单。只想发题，选「判决图 → 链接和 Markdown」。支持的设备上，点「发图和链接」会把判决图和空白庭审链接一起交给系统分享面板。有些应用只保留图片，图里的二维码也能打开原题。判决图和单独的结果链接会展示你的两次选择。
 
@@ -117,7 +117,7 @@ npx skills add rainhuang0220/COURT --skill court --project
 
 在网页版选「判决图 → 链接和 Markdown → 复制 Markdown 判词」。把[四行判词](play/README.md#中文)贴进 README，读者就能在 GitHub 里重新审这桩案子。
 
-也可以直接复制一份 [Markdown 案卷](play/zh/scope.md)的原文。两轮选择和九条判词都在这一个文件里，无需脚本、服务器或 GitHub Actions。
+也可以直接复制一份 [Markdown 案卷](play/zh/scope.md#play)的原文。两轮选择和九条判词都在这一个文件里，无需脚本、服务器或 GitHub Actions。
 
 ## 出一道题
 

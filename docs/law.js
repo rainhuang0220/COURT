@@ -49,13 +49,18 @@ export function caption(id, lang, result, evidence) {
   ].join('\n')
 }
 
+// Jump past GitHub’s file toolbar so a small screen opens on the case.
+export function playLink(id, lang) {
+  return repo + '/blob/main/play/' + lang + '/' + id + '.md#play'
+}
+
 // A self-contained quote that also works in a profile README. No third-party
 // badge, remote image or visitor counter. Only static case text and a count.
 export function readmeQuote(id, lang, {law,plea}, evidence) {
   const c = getCase(id,lang,evidence)
   const d = decide(id,lang,law,plea)
   const zh = lang === 'zh'
-  const entry = repo + '/blob/main/play/' + lang + '/' + id + '.md'
+  const entry = playLink(id,lang)
   return [
     '> [**COURT · 2091**](' + repo + ') · ' + c.charge + ' · `' + d.verdict + '`',
     '> ' + c.confession + (zh ? '' : ' ') + c.reversal,

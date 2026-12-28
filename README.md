@@ -82,20 +82,20 @@ Eight tiny courtroom dramas. Two choices per trial. The judge remembers your fir
 
 | Web edition | Exhibit | Play on GitHub |
 | --- | --- | --- |
-| [001 · The fifteenth apology](https://rainhuang0220.github.io/COURT/en/retry.html) | The regenerate button | [Two clicks](play/en/retry.md) |
-| [002 · The politeness fund](https://rainhuang0220.github.io/COURT/en/please.html) | 4,812 instances of “please” | [Two clicks](play/en/please.md) |
-| [003 · One tiny change](https://rainhuang0220.github.io/COURT/en/scope.html) | A calculator with a battle pass | [Two clicks](play/en/scope.md) |
-| [004 · Written by a human](https://rainhuang0220.github.io/COURT/en/credit.html) | A prize-winning speech against AI | [Two clicks](play/en/credit.md) |
-| [005 · Forget I said that](https://rainhuang0220.github.io/COURT/en/forget.html) | A screenshot you kept | [Two clicks](play/en/forget.md) |
-| [006 · Sunday, 8:03 pm](https://rainhuang0220.github.io/COURT/en/voice.html) | Six voicemails from your father | [Two clicks](play/en/voice.md) |
-| [007 · Keep it to five](https://rainhuang0220.github.io/COURT/en/limit.html) | A microphone that cuts out after five words · [13s clip](https://github.com/rainhuang0220/COURT/releases/download/v1.1.0/COURT-007-en.mp4) | [Two clicks](play/en/limit.md) |
-| [008 · One last repo](https://rainhuang0220.github.io/COURT/en/year.html) | A repo to stop you starting more repos | [Two clicks](play/en/year.md) |
+| [001 · The fifteenth apology](https://rainhuang0220.github.io/COURT/en/retry.html) | The regenerate button | [Two clicks](play/en/retry.md#play) |
+| [002 · The politeness fund](https://rainhuang0220.github.io/COURT/en/please.html) | 4,812 instances of “please” | [Two clicks](play/en/please.md#play) |
+| [003 · One tiny change](https://rainhuang0220.github.io/COURT/en/scope.html) | A calculator with a battle pass | [Two clicks](play/en/scope.md#play) |
+| [004 · Written by a human](https://rainhuang0220.github.io/COURT/en/credit.html) | A prize-winning speech against AI | [Two clicks](play/en/credit.md#play) |
+| [005 · Forget I said that](https://rainhuang0220.github.io/COURT/en/forget.html) | A screenshot you kept | [Two clicks](play/en/forget.md#play) |
+| [006 · Sunday, 8:03 pm](https://rainhuang0220.github.io/COURT/en/voice.html) | Six voicemails from your father | [Two clicks](play/en/voice.md#play) |
+| [007 · Keep it to five](https://rainhuang0220.github.io/COURT/en/limit.html) | A microphone that cuts out after five words · [13s clip](https://github.com/rainhuang0220/COURT/releases/download/v1.1.0/COURT-007-en.mp4) | [Two clicks](play/en/limit.md#play) |
+| [008 · One last repo](https://rainhuang0220.github.io/COURT/en/year.html) | A repo to stop you starting more repos | [Two clicks](play/en/year.md#play) |
 
 **[Put your 2026 GitHub record on trial](https://rainhuang0220.github.io/COURT/en/year.html)** · “Sentenced to ship one project. You may not build a dashboard to track your sentence.”
 
 Choose twice in [Case 008](https://rainhuang0220.github.io/COURT/en/year.html). Once you know your verdict, **Add my 2026 repo count** lets you put a number on the card. Enter a number locally or use **Get my 2026** on the annual page. Only the lookup sends your username directly to GitHub. The [counter](docs/github.js) checks your latest 100 public repos for non-forks created in 2026 UTC. The game keeps only the count and whether the sample may be partial. A personalized image or quote shows the count, with no handle or repo names. All links start a fresh trial in this mode. A repo count says nothing about how many projects you finished.
 
-**[Your defense in five words?](https://rainhuang0220.github.io/COURT/en/five.html)** Try “I request a different judge.” Or write your own appeal. The mic cuts out after word five. This bonus scene uses [scripted replies](docs/mic.js) on your device. No recording or upload. The image and quote show your plea. The link always opens a blank mic. Offline, open **Case files → Bonus**. [Try three pleas on GitHub](play/en/five.md).
+**[Your defense in five words?](https://rainhuang0220.github.io/COURT/en/five.html)** Try “I request a different judge.” Or write your own appeal. The mic cuts out after word five. This bonus scene uses [scripted replies](docs/mic.js) on your device. No recording or upload. The image and quote show your plea. The link always opens a blank mic. Offline, open **Case files → Bonus**. [Try three pleas on GitHub](play/en/five.md#play).
 
 **Keep it private or share the joke.** One tap copies the verdict and fresh case link, or opens your device’s share menu. For just the question, open **Verdict card → Links and Markdown**. On supported devices, **Image + link** sends the PNG and the same fresh case to the share menu. Some apps keep only the image, so it has a QR too. The image and optional result link reveal both choices.
 
@@ -117,7 +117,7 @@ Try “Play COURT with me. Use the last tiny change I asked for.” The skill as
 
 After a web trial, choose **Verdict card → Links and Markdown → Copy Markdown for README**. Paste [four lines](play/README.md) into a README and readers can try the same case on GitHub. The link starts fresh.
 
-For the entire game in your README, copy the raw text of [one case](play/en/scope.md). Both questions and all nine rulings travel together. No scripts, server or GitHub Actions required.
+For the entire game in your README, copy the raw text of [one case](play/en/scope.md#play). Both questions and all nine rulings travel together. No scripts, server or GitHub Actions required.
 
 ## Put something on trial
 

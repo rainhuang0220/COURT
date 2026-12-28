@@ -1,4 +1,4 @@
-**[COURT](https://github.com/rainhuang0220/COURT) · 2091**　Your former AI assistant is now your judge.
+<a name="play"></a>**[COURT](https://github.com/rainhuang0220/COURT) · 2091**　Your former AI assistant is now your judge.
 
 <!-- trial:start -->
 > **Case 002 · Attempted bribery**
@@ -72,4 +72,4 @@
 
 <!-- trial:end -->
 
-[Next case →](https://github.com/rainhuang0220/COURT/blob/main/play/en/scope.md) · [Play with appeals and posters](https://rainhuang0220.github.io/COURT/en/please.html) · [中文](https://github.com/rainhuang0220/COURT/blob/main/play/zh/please.md)
+[Next case →](https://github.com/rainhuang0220/COURT/blob/main/play/en/scope.md#play) · [Play with appeals and posters](https://rainhuang0220.github.io/COURT/en/please.html) · [中文](https://github.com/rainhuang0220/COURT/blob/main/play/zh/please.md#play)

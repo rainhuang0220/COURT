@@ -2,7 +2,7 @@
 // two static entry pages, with social metadata in the appropriate language.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { docket, getCase, link, repo } from '../docs/law.js'
+import { docket, getCase, link, playLink } from '../docs/law.js'
 import { micLink } from '../docs/mic.js'
 
 const docs = new URL('../docs/', import.meta.url)
@@ -24,7 +24,7 @@ export function invitationPage(id, lang, microphone = false) {
     '<div class="alternative">',
     '      <h1 id="heading">' + (lang === 'zh' ? '被告，<i>起立。</i>' : 'The Machines<br><i>v. You.</i>') + '</h1>',
     '      <p>' + description + '</p>',
-    '      <a class="primary" href="' + repo + '/blob/main/play/' + lang + '/' + (microphone ? 'five' : id) + '.md">' +
+    '      <a class="primary" href="' + playLink(microphone ? 'five' : id,lang) + '">' +
       (lang === 'zh' ? '直接在 GitHub 开庭 →' : 'Play this case on GitHub →') + '</a>',
     '    </div>'
   ].join('\n')

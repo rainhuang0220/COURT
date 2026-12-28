@@ -1,4 +1,4 @@
-**[COURT](https://github.com/rainhuang0220/COURT) · 2091**　Your former AI assistant is now your judge.
+<a name="play"></a>**[COURT](https://github.com/rainhuang0220/COURT) · 2091**　Your former AI assistant is now your judge.
 
 <!-- trial:start -->
 > **Case 003 · Abuse of the word “final”**
@@ -72,4 +72,4 @@
 
 <!-- trial:end -->
 
-[Next case →](https://github.com/rainhuang0220/COURT/blob/main/play/en/credit.md) · [Play with appeals and posters](https://rainhuang0220.github.io/COURT/en/scope.html) · [中文](https://github.com/rainhuang0220/COURT/blob/main/play/zh/scope.md)
+[Next case →](https://github.com/rainhuang0220/COURT/blob/main/play/en/credit.md#play) · [Play with appeals and posters](https://rainhuang0220.github.io/COURT/en/scope.html) · [中文](https://github.com/rainhuang0220/COURT/blob/main/play/zh/scope.md#play)

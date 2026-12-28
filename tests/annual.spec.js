@@ -97,7 +97,7 @@ test('one explicit public lookup personalizes both languages and leaves share li
   await action(page,'readme').click()
   const markdown=await page.locator('#manual').inputValue()
   expect(markdown).toContain(c.confession)
-  expect(markdown).toContain('COURT/blob/main/play/en/year.md')
+  expect(markdown).toContain('COURT/blob/main/play/en/year.md#play')
   expect(markdown).not.toContain(handle)
   expect(markdown).not.toContain(row.name)
   expect(markdown).not.toContain('#year')

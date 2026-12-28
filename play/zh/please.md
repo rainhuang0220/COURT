@@ -1,4 +1,4 @@
-**[COURT](https://github.com/rainhuang0220/COURT) · 2091**　你从前的 AI 助手坐上了审判席。
+<a name="play"></a>**[COURT](https://github.com/rainhuang0220/COURT) · 2091**　你从前的 AI 助手坐上了审判席。
 
 <!-- trial:start -->
 > **第 002 案 · 行贿未遂罪**
@@ -72,4 +72,4 @@
 
 <!-- trial:end -->
 
-[下一案 →](https://github.com/rainhuang0220/COURT/blob/main/play/zh/scope.md) · [网页版可上诉、做海报](https://rainhuang0220.github.io/COURT/zh/please.html) · [English](https://github.com/rainhuang0220/COURT/blob/main/play/en/please.md)
+[下一案 →](https://github.com/rainhuang0220/COURT/blob/main/play/zh/scope.md#play) · [网页版可上诉、做海报](https://rainhuang0220.github.io/COURT/zh/please.html) · [English](https://github.com/rainhuang0220/COURT/blob/main/play/en/please.md#play)

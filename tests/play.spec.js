@@ -120,7 +120,7 @@ test('separate case and result links with clipboard fallback', async ({page})=>{
   await action(page,'readme').click()
   const markdown = await page.locator('#manual').inputValue()
   expect(markdown).toContain(getCase('please','en').orders[5])
-  expect(markdown).toContain('COURT/blob/main/play/en/please.md')
+  expect(markdown).toContain('COURT/blob/main/play/en/please.md#play')
   expect(markdown).not.toContain('#please')
   await action(page,'case-link').click()
   await expect(page.locator('#manual')).toHaveValue('https://rainhuang0220.github.io/COURT/en/please.html')
@@ -496,7 +496,7 @@ test('without JavaScript the invitation still points to this same playable GitHu
       await plain.goto('./'+lang+'/'+id+'.html')
       const link = plain.locator('#bench a')
       await expect(link).toBeVisible()
-      await expect(link).toHaveAttribute('href','https://github.com/rainhuang0220/COURT/blob/main/play/'+lang+'/'+id+'.md')
+      await expect(link).toHaveAttribute('href','https://github.com/rainhuang0220/COURT/blob/main/play/'+lang+'/'+id+'.md#play')
     }
   } finally {await context.close()}
 })

@@ -1,4 +1,4 @@
-**[COURT](https://github.com/rainhuang0220/COURT) · 2091**　你从前的 AI 助手坐上了审判席。
+<a name="play"></a>**[COURT](https://github.com/rainhuang0220/COURT) · 2091**　你从前的 AI 助手坐上了审判席。
 
 <!-- trial:start -->
 > **第 006 案 · 借用声音罪**
@@ -72,4 +72,4 @@
 
 <!-- trial:end -->
 
-[下一案 →](https://github.com/rainhuang0220/COURT/blob/main/play/zh/limit.md) · [网页版可上诉、做海报](https://rainhuang0220.github.io/COURT/zh/voice.html) · [English](https://github.com/rainhuang0220/COURT/blob/main/play/en/voice.md)
+[下一案 →](https://github.com/rainhuang0220/COURT/blob/main/play/zh/limit.md#play) · [网页版可上诉、做海报](https://rainhuang0220.github.io/COURT/zh/voice.html) · [English](https://github.com/rainhuang0220/COURT/blob/main/play/en/voice.md#play)
