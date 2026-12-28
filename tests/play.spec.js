@@ -103,12 +103,18 @@ test('localized invitations lead to an unplayed case with one document request',
   page.on('request',r=>{if (r.resourceType()==='document') documents++})
   let count = 0
   for(const lang of ['zh','en']) for(const id of docket) {
-    await page.goto('./' + lang + '/' + id + '.html')
+    // Also test project pages from a subdirectory. A root-only test hides
+    // accidentally rebased URLs because "../" and "./" both resolve to "/".
+    const root = process.env.COURT_URL ? './' : './COURT/'
+    await page.goto(root + lang + '/' + id + '.html')
     await expect(page.locator('.testimony')).toHaveText(getCase(id,lang).exhibit)
     await expect(action(page,'choose')).toHaveCount(3)
     expect(new URL(page.url()).hash).toBe('#'+id)
     expect(documents).toBe(++count)
     await expect(page.locator('#judge')).toHaveJSProperty('naturalWidth',1536)
+    const assets = await page.evaluate(()=>[document.querySelector('link[rel=icon]').href,
+      document.querySelector('audio').src, document.querySelector('#judge').src])
+    expect(assets).toEqual(['favicon.svg','art/chamber.mp3','art/court.webp'].map(path=>new URL(path,page.url()).href))
   }
   await action(page,'sound').click()
   await expect(page.locator('audio')).toHaveJSProperty('paused',false)

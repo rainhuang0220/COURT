@@ -7,7 +7,11 @@ const modal = $('#modal')
 const sound = $('#ambience')
 const invited = document.documentElement.dataset.invitation
 if (docket.includes(invited) && location.protocol !== 'file:') {
-  // Keep one canonical play URL without a second page load or a tracking redirect.
+  // The public host serves /COURT/en/... under a project subdirectory. Freeze
+  // relative assets before removing the language directory from the address.
+  const favicon = $('link[rel="icon"]')
+  favicon.href = new URL(favicon.getAttribute('href'), location.href).href
+  for (const asset of [sound, $('#judge')]) asset.src = new URL(asset.getAttribute('src'), location.href).href
   const locale = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en'
   history.replaceState(null, '', '../?lang=' + locale + '#' + invited)
 }
