@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { cases } from '../docs/cases.js'
 import { caption, decide, getCase, link, number, route, positions, docket } from '../docs/law.js'
 import { invitationPage } from '../scripts/invitations.js'
-import { books, trial } from '../scripts/readme.js'
+import { books, trial, playable } from '../scripts/readme.js'
 
 test('published case IDs, numbers and the first shared verdict stay stable', () => {
   assert.deepEqual(cases.map(c => c.id), docket)
@@ -55,6 +55,31 @@ test('both README hearings offer exactly nine real rulings in two clicks', ()=>{
     }
   }
 })
+test('all GitHub editions keep the same rulings and receive the correct fallback links', () => {
+  for (const [lang, book] of books) {
+    const read = name => readFileSync(new URL('../' + name,import.meta.url),'utf8').replaceAll('\r\n','\n')
+    const readme = read(book)
+    for(const id of [...docket,'five']) {
+      const name='play/'+lang+'/'+id+'.md'
+      const story=read(name)
+      assert.equal(story,playable(lang,id))
+      assert.ok(readme.includes(']('+name+')'))
+      assert.ok(read('docs/'+lang+'/'+id+'.html').includes('href="https://github.com/rainhuang0220/COURT/blob/main/'+name+'"'))
+      assert.doesNotMatch(story,/<(?:script|iframe|form|img)\b/i)
+      if (id === 'five') {
+        assert.equal(story.match(/<summary>/g).length,3)
+        continue
+      }
+      assert.equal(story.match(/<summary>/g).length,12)
+      for (let a=0;a<3;a++) for(let b=0;b<3;b++) {
+        const ruling=decide(id,lang,a,b)
+        assert.ok(story.includes(ruling.order))
+        assert.ok(story.includes('href="'+link(id,lang,ruling)+'"'))
+      }
+    }
+  }
+})
+
 test('each social preview shows its own case without a decision', () => {
   for (const lang of ['en', 'zh']) for (const id of docket) {
     const file = new URL('../docs/' + lang + '/' + id, import.meta.url)

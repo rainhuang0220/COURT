@@ -51,6 +51,11 @@ figcaption em{display:none;font-style:normal}
 @media(max-width:1100px){figcaption span{display:none}figcaption em{display:inline}}
 figcaption b{width:6px;height:6px;border-radius:50%;background:#ff543b}
 #bench{grid-area:bench;display:flex;align-items:center;padding:clamp(16px,3vh,45px) clamp(34px,5.1vw,118px) clamp(16px,3vh,45px) clamp(0px,1.65vw,42px)}
+/* Leave the same case reachable if a module fails or scripts are disabled. */
+.alternative{animation:wait-for-game 1s step-end}
+.alternative p{font-size:18px;line-height:1.5;margin-bottom:16px}
+.alternative a{margin:6px 6px 0 0}
+@keyframes wait-for-game{from{visibility:hidden}to{visibility:visible}}
 .page{width:100%;max-width:700px;margin-inline:auto;animation:appear .38s ease both}
 @keyframes appear{from{opacity:.15;transform:translateY(5px)}to{opacity:1;transform:none}}
 .kicker{gap:15px;color:var(--muted);margin-bottom:clamp(22px,3.6vh,44px);font-size:12px}

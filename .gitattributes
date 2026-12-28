@@ -7,3 +7,5 @@
 docs/en/*.html linguist-generated
 docs/zh/*.html linguist-generated
 docs/vendor/* linguist-vendored
+play/en/*.md linguist-generated
+play/zh/*.md linguist-generated

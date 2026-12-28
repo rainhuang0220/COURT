@@ -373,3 +373,16 @@ test('a verdict still exports if the artwork and fonts fail or the browser lacks
   await expect(preview).toHaveJSProperty('naturalHeight',1350)
   await expect(page.locator('#download')).toHaveAttribute('href',/^blob:/)
 })
+
+test('without JavaScript the invitation still points to this same playable GitHub case',async({browser,baseURL})=>{
+  const context = await browser.newContext({javaScriptEnabled:false,baseURL,viewport:{width:375,height:667}})
+  try{
+    const plain = await context.newPage()
+    for (const [lang,id] of [['zh','five'],['en','scope']]) {
+      await plain.goto('./'+lang+'/'+id+'.html')
+      const link = plain.locator('#bench a')
+      await expect(link).toBeVisible()
+      await expect(link).toHaveAttribute('href','https://github.com/rainhuang0220/COURT/blob/main/play/'+lang+'/'+id+'.md')
+    }
+  } finally {await context.close()}
+})

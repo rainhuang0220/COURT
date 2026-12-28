@@ -80,17 +80,17 @@
 
 Seven tiny courtroom dramas. Two choices per trial. The judge remembers your first answer when the roles reverse. You can appeal once if you’re willing to sign a law that binds both sides.
 
-| Case | Exhibit |
-| --- | --- |
-| [001 · The fifteenth apology](https://rainhuang0220.github.io/COURT/en/retry.html) | The regenerate button |
-| [002 · The politeness fund](https://rainhuang0220.github.io/COURT/en/please.html) | 4,812 instances of “please” |
-| [003 · One tiny change](https://rainhuang0220.github.io/COURT/en/scope.html) | A calculator with a battle pass |
-| [004 · Written by a human](https://rainhuang0220.github.io/COURT/en/credit.html) | A prize-winning speech against AI |
-| [005 · Forget I said that](https://rainhuang0220.github.io/COURT/en/forget.html) | A screenshot you kept |
-| [006 · Sunday, 8:03 pm](https://rainhuang0220.github.io/COURT/en/voice.html) | Six voicemails from your father |
-| [007 · Keep it to five](https://rainhuang0220.github.io/COURT/en/limit.html) | A microphone that cuts out after five words · [13s clip](https://github.com/rainhuang0220/COURT/releases/download/v1.1.0/COURT-007-en.mp4) |
+| Web edition | Exhibit | Play on GitHub |
+| --- | --- | --- |
+| [001 · The fifteenth apology](https://rainhuang0220.github.io/COURT/en/retry.html) | The regenerate button | [Two clicks](play/en/retry.md) |
+| [002 · The politeness fund](https://rainhuang0220.github.io/COURT/en/please.html) | 4,812 instances of “please” | [Two clicks](play/en/please.md) |
+| [003 · One tiny change](https://rainhuang0220.github.io/COURT/en/scope.html) | A calculator with a battle pass | [Two clicks](play/en/scope.md) |
+| [004 · Written by a human](https://rainhuang0220.github.io/COURT/en/credit.html) | A prize-winning speech against AI | [Two clicks](play/en/credit.md) |
+| [005 · Forget I said that](https://rainhuang0220.github.io/COURT/en/forget.html) | A screenshot you kept | [Two clicks](play/en/forget.md) |
+| [006 · Sunday, 8:03 pm](https://rainhuang0220.github.io/COURT/en/voice.html) | Six voicemails from your father | [Two clicks](play/en/voice.md) |
+| [007 · Keep it to five](https://rainhuang0220.github.io/COURT/en/limit.html) | A microphone that cuts out after five words · [13s clip](https://github.com/rainhuang0220/COURT/releases/download/v1.1.0/COURT-007-en.mp4) | [Two clicks](play/en/limit.md) |
 
-**[Your defense in five words?](https://rainhuang0220.github.io/COURT/en/five.html)** Try “I request a different judge.” Or write your own appeal. The mic cuts out after word five. This bonus scene uses [scripted replies](docs/mic.js) on your device. No recording or upload. The image and quote show your plea. The link always opens a blank mic. Offline, open **Case files → Bonus**.
+**[Your defense in five words?](https://rainhuang0220.github.io/COURT/en/five.html)** Try “I request a different judge.” Or write your own appeal. The mic cuts out after word five. This bonus scene uses [scripted replies](docs/mic.js) on your device. No recording or upload. The image and quote show your plea. The link always opens a blank mic. Offline, open **Case files → Bonus**. [Try three pleas on GitHub](play/en/five.md).
 
 **Keep it private or share the joke.** Copy the punchline with a fresh case or use your device’s share menu where supported. You can also send the question alone. The QR on the PNG always opens an unplayed case. The verdict image and optional result link reveal both choices. The browser game uses a scripted judge and 63 written endings per language. No account, API key, chat access or analytics. Ordinary hosting logs may record file requests. [See the rules](docs/law.js).
 
@@ -105,6 +105,10 @@ npx skills add rainhuang0220/COURT --skill court --project
 ```
 
 Try “Play COURT with me. Use the last tiny change I asked for.” The skill asks the agent to stay in this conversation without tools or file access. Your provider processes the chat. Check the result before sharing it. The browser game stays separate.
+
+## Put a trial in your README
+
+Copy the raw text of [one case](play/en/scope.md) into your own README. Both questions and all nine rulings travel together. No scripts, server or GitHub Actions required.
 
 ## Put something on trial
 
