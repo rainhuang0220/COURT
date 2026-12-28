@@ -132,6 +132,32 @@ dialog[open]{animation:appear .18s ease}
 .tools textarea{width:100%;padding:9px;background:#fffdf7;border:1px solid var(--rule);font:15px/1.4 var(--sans);color:var(--ink);resize:vertical}
 #sheet-notice:not(:empty){margin-top:14px;text-align:center;font-size:15px;color:var(--red)}
 #notice:not(:empty){position:fixed;inset:auto 50% 28px auto;transform:translateX(50%);white-space:nowrap;color:white;background:var(--ink);font-size:14px;padding:12px 20px;pointer-events:none;z-index:5}
+.meter,.speak{display:flex;align-items:center;gap:10px}
+.meter{margin:24px 0 9px;justify-content:space-between;font-weight:650}
+#count{font:500 13px var(--mono);color:var(--red)}
+.speak input{width:100%;min-width:0;flex:1;height:52px;background:#fffdf7;border:1px solid #a29c90;border-radius:4px;padding:10px 14px;font-size:17px}
+.speak input:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.speak button,.alternatives{font-size:15px}
+.speak button{padding-inline:17px}
+.speak button:disabled{color:#675f56;background:#e8e1d6;border-color:transparent;cursor:default}
+.alternatives,.mic-note{color:var(--muted);line-height:1.5}
+.alternatives{margin:18px 0 10px}
+.mic-note{font-size:13px;margin-top:14px}
+.microphone .choice{min-height:46px;padding-block:10px}
+.said{background:var(--ink);color:var(--paper);margin-top:26px;text-align:center;overflow-wrap:anywhere;padding:17px 20px;font:550 clamp(21px,2.2vw,34px)/1.26 var(--serif)}
+:lang(zh) .said{letter-spacing:.48em;text-indent:.48em;font-size:clamp(25px,2.75vw,42px);font-weight:650}
+.microphone blockquote{margin:23px 0 25px}
+.keep{white-space:nowrap}
+:root:has(.night){background:#201f1e}
+.night{--paper:#201f1e;--ink:#fff6e8;--muted:#c4bbad;--rule:#70685e;--red:#ff735b;color:var(--ink);background:var(--paper)}
+.night .primary{color:var(--paper)}
+.night .primary:hover{background:#ff876f}
+.night #judge{filter:brightness(.5) contrast(1.13)}
+.night #scene{background:#211f1c}
+.night .said{color:var(--ink);background:#322f2c;border:1px solid var(--rule)}
+.night dialog{--paper:#f7f4ed;--red:#bf2f1b;--ink:#23211e;--muted:#706b61;--rule:#cbc6bb}
+.night dialog .primary{color:white}
+.night dialog .primary:hover{background:#9d2615}
 @media(min-width:801px) and (max-height:800px){
 header{min-height:66px}footer{min-height:58px}main{padding-block:20px}
 #bench{padding-block:13px}
@@ -157,7 +183,8 @@ nav{font-size:14px;gap:16px}
 nav .icon{font-size:15px}
 nav .files{gap:6px}
 .lang{font-size:13px}
-.github span,.divider,.progress{display:none}
+.divider,.progress{display:none}
+.github span{position:absolute;clip-path:inset(50%);overflow:hidden;height:1px;width:1px}
 .github .icon{width:19px;height:19px}
 main{display:flex;flex-direction:column;padding:0;flex:1}
 #scene{height:clamp(162px,30svh,360px);margin-inline:calc(-1 * var(--pad))}
@@ -191,6 +218,15 @@ blockquote{font-size:clamp(24px,7vw,34px);margin-block:22px}
 dl{padding-block:13px;gap:8px 18px}
 }
 @media(max-width:590px){
+.microphone[data-step="0"] #scene{height:clamp(115px,22svh,230px)}
+.meter{margin:16px 0 7px}
+.speak input{height:46px;padding-inline:10px;font-size:16px}
+.speak button{padding:10px 13px;min-height:46px;gap:6px}
+.alternatives{margin:13px 0 8px;font-size:14px}
+.mic-note{margin-top:9px;font-size:12px}
+.microphone .choice{min-height:44px;padding-block:9px}
+.said{margin-top:19px;padding:15px 9px}
+.microphone blockquote{margin:18px 0}
 .sharegrid{grid-template-columns:1fr;gap:6px;margin-top:14px}
 #preview{width:min(100%,30svh);justify-self:center}
 .tools{gap:7px}
@@ -208,5 +244,14 @@ nav .files .icon{display:none}
 h1,:lang(zh) h1{margin-bottom:9px}
 .primary,.secondary{font-size:14px;padding:11px 14px;min-height:46px}
 footer button:first-child{font-size:11px}
+}
+@media(max-width:365px) and (max-height:630px){
+.microphone #scene,.microphone[data-step="0"] #scene,.microphone[data-step="2"] #scene{height:92px}
+.microphone #bench{padding-block:11px}
+.microphone .kicker{margin-bottom:8px}
+.microphone .choices{gap:4px}
+.meter{margin:10px 0 5px}
+.alternatives{margin:9px 0 6px;font-size:13px}
+.microphone .testimony{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

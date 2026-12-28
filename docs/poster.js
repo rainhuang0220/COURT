@@ -1,4 +1,5 @@
 import { link, number, getCase } from './law.js'
+import { micLink } from './mic.js'
 import { qrcode } from './vendor/qrcode.js'
 
 const paper = '#f7f4ed', ink = '#231f1b', red = '#bb2a19'
@@ -47,13 +48,15 @@ function drawCode(ctx, url) {
 
 export async function drawPoster(image, id, lang, result) {
   const zh = lang === 'zh'
+  const speech = result.kind === 'mic'
+  const url = speech ? micLink(lang) : link(id,lang)
   const c = getCase(id, lang)
   const t = (en, cn) => zh ? cn : en
   const canvas = document.createElement('canvas')
   canvas.width = 1080
   canvas.height = 1350
   const ctx = canvas.getContext('2d')
-  await Promise.all([image.decode(), document.fonts.load('500 54px News'), zh ? null : document.fonts.load('italic 480 120px News'),
+  const [art] = await Promise.allSettled([image.decode(), document.fonts.load('500 54px News'), zh ? null : document.fonts.load('italic 480 120px News'),
     document.fonts.load('500 28px Plex'), document.fonts.load('600 32px DM')])
   ctx.fillStyle = paper
   ctx.fillRect(0, 0, 1080, 1350)
@@ -67,11 +70,23 @@ export async function drawPoster(image, id, lang, result) {
   ctx.textAlign = 'right'
   print('2091   /   ' + t('THE MACHINES v. YOU', 'AI 诉你案') + '   /   ' + number(id), '500 24px ' + mono, 1016, 74)
   ctx.textAlign = 'left'
-  ctx.drawImage(image, 0, 0, image.naturalWidth, image.naturalHeight * .526, 0, 118, 1080, 379)
+  if (art.status === 'fulfilled') {
+    ctx.drawImage(image, 0, 0, image.naturalWidth, image.naturalHeight * .526, 0, 118, 1080, 379)
+    if (result.dark) {
+      ctx.fillStyle = 'rgba(12,15,23,.55)'
+      ctx.fillRect(0,118,1080,379)
+      print(t('DARK MODE','深色模式'), '500 26px ' + mono,64,447,paper)
+    }
+  } else {
+    ctx.fillStyle = ink
+    ctx.fillRect(0,118,1080,379)
+    print(t('The Machines', '被告，'),'600 122px '+serif,64,299,paper)
+    print(t('v. You.', '起立。'),'600 122px '+serif,64,435,'#ff654d')
+  }
   print(result.verdict + t('.', '。'), t('italic 480 126px ', '700 92px ') + serif, 60, 626, red, 593)
   ctx.textAlign = 'right'
-  print(result.finding.toUpperCase(), '500 27px ' + mono, 1016, 580, red, 333)
-  print(c.charge, '550 30px ' + sans, 1016, 627, ink, 352)
+  print(speech ? '0' + result.words.length + ' / 05' : result.finding.toUpperCase(), '500 27px ' + mono, 1016, 580, red, 333)
+  print(speech ? t('Five-word appeal', '五字上诉') : c.charge, '550 30px ' + sans, 1016, 627, ink, 352)
   ctx.textAlign = 'left'
   line(663)
   const quote = '“' + result.order + '”'
@@ -84,16 +99,32 @@ export async function drawPoster(image, id, lang, result) {
     size -= 2
   } while (size > 32)
   const gap = zh ? size * 1.42 : size * 1.12
-  const center = 818 + (zh ? .34 : .28) * size
-  lines.forEach((s, i) => print(s, ctx.font, 64, center + (i - (lines.length - 1) / 2) * gap))
-  line(960)
-  print(t('FOR THE AI', '你给 AI'), '500 25px ' + mono, 65, 1021, '#726b60')
-  print(t('FOR YOU', '你给自己'), '500 25px ' + mono, 65, 1078, '#726b60')
-  print(result.machine, '570 32px ' + sans, 285, 1021, ink, 718)
-  print(result.human, '570 32px ' + sans, 285, 1078, ink, 718)
+  const quoteFont = ctx.font
+  if (speech) {
+    const slots = zh ? 5 : 1
+    const w = zh ? 180 : 952
+    const y = 700
+    for (let i = 0; i < slots; i++) {
+      const x = 64 + i * 193
+      ctx.fillStyle = !zh || result.words[i] ? ink : '#e6dfd3'
+      ctx.fillRect(x,y,w,112)
+      ctx.textAlign = 'center'
+      print(zh ? result.words[i] || '' : result.line, (zh ? '650 62px ' : '570 49px ') + serif, x+w/2, y+74, paper, w-38)
+    }
+    ctx.textAlign = 'left'
+  }
+  const center = (speech ? 960 : 818) + (zh ? .34 : .28) * size
+  lines.forEach((s, i) => print(s, quoteFont, 64, center + (i - (lines.length - 1) / 2) * gap))
+  if (!speech) {
+    line(960)
+    print(t('FOR THE AI', '你给 AI'), '500 25px ' + mono, 65, 1021, '#726b60')
+    print(t('FOR YOU', '你给自己'), '500 25px ' + mono, 65, 1078, '#726b60')
+    print(result.machine, '570 32px ' + sans, 285, 1021, ink, 718)
+    print(result.human, '570 32px ' + sans, 285, 1078, ink, 718)
+  }
   line(1118)
-  print(t('Your turn to stand trial.', '轮到你出庭了。'), '570 48px ' + serif, 64, 1212)
-  print(link(id, lang).replace('https://', ''), '500 26px ' + mono, 64, 1276, red, 724)
-  drawCode(ctx, link(id, lang))
+  print(speech ? t('Your defense in five words?','给你五个字，你怎么辩？') : t('Your turn to stand trial.', '轮到你出庭了。'), '570 48px ' + serif, 64, 1212, ink, 739)
+  print(url.replace('https://', ''), '500 26px ' + mono, 64, 1276, red, 724)
+  drawCode(ctx, url)
   return new Promise((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('PNG unavailable')), 'image/png'))
 }

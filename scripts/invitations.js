@@ -3,19 +3,23 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { docket, getCase, link } from '../docs/law.js'
+import { micLink } from '../docs/mic.js'
 
 const docs = new URL('../docs/', import.meta.url)
 const shell = readFileSync(new URL('index.html', docs), 'utf8')
 const escape = s => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 
-export function invitationPage(id, lang) {
+export function invitationPage(id, lang, microphone = false) {
   const c = getCase(id, lang)
-  const url = link(id, lang)
+  const url = microphone ? micLink(lang) : link(id, lang)
   const headline = c.headline.replaceAll('\n','')
   const title = escape(headline) + ' · COURT'
   const locale = lang === 'zh' ? 'zh-CN' : 'en'
   const alt = lang === 'zh' ? 'AI 法官站在被告面前。' : 'An android judge towers above a defendant. '
-  const description = escape(c.exhibit + ' ' + c.law)
+  const description = escape(microphone ? (lang === 'zh' ?
+    'AI 当上法官。你有五个字上诉，写一句话或直接选一句。无需登录。' :
+    'AI is the judge. You get five words to appeal. Write a line or pick one. No sign-up.') :
+    c.exhibit + ' ' + c.law)
   const meta = [
     '<title>' + title + '</title>',
     '<meta name="description" content="' + description + '">',
@@ -25,7 +29,7 @@ export function invitationPage(id, lang) {
     '<meta property="og:url" content="' + url + '">',
     '<meta property="og:title" content="' + title + '">',
     '<meta property="og:description" content="' + description + '">',
-    '<meta property="og:image" content="' + url.replace('.html','.jpg') + '">',
+    '<meta property="og:image" content="' + link(id, lang).replace('.html','.jpg') + '">',
     '<meta property="og:image:alt" content="' + escape(alt + headline) + '">'
   ].join('\n')
   return shell
@@ -39,5 +43,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (const lang of ['en', 'zh']) {
     mkdirSync(new URL(lang + '/', docs), {recursive:true})
     for (const id of docket) writeFileSync(new URL(lang + '/' + id + '.html', docs), invitationPage(id, lang))
+    writeFileSync(new URL(lang + '/five.html', docs), invitationPage('limit', lang, true))
   }
 }

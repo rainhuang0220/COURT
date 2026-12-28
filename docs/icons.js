@@ -1,4 +1,5 @@
 const graphics = {
+  mic: '<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4-1h8"/>',
   cases: '<path d="M3 19V5h7l2 3h9v11zM3 11h18"/>',
   audio: '<path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/>',
   quiet: '<path d="M3 10v4m4-7v10m5-8v6m5-5 5 5m0-5-5 5"/>',

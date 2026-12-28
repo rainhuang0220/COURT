@@ -1,6 +1,7 @@
 import { repo, number, docket, getCase, positions, route, link, caption, decide } from './law.js'
 import { icon } from './icons.js'
 import { drawPoster } from './poster.js'
+import { examples, transcribe, hear, micLink, micCaption } from './mic.js'
 
 const $ = selector => document.querySelector(selector)
 const modal = $('#modal')
@@ -17,10 +18,11 @@ if (!offline) {
 const language = new URLSearchParams(location.search).get('lang') || (invited ? document.documentElement.lang : navigator.language)
 let lang = /^zh/i.test(language) ? 'zh' : 'en'
 const t = (en, zh) => lang === 'zh' ? zh : en
-let id, law, decision, appeal, openFile, noteTimer, posterUrl
+let id, law, decision, appeal, openFile, noteTimer, posterUrl, mic
 const tried = new Set()
 const data = () => getCase(id, lang)
-const labels = () => t(['Set the law', 'Defend yourself', 'Verdict'], ['制定规则', '为自己辩护', '宣判'])
+const labels = () => mic ? t(['Five words', 'Ruling'], ['五字上诉', '裁定']) :
+  t(['Set the law', 'Defend yourself', 'Verdict'], ['制定规则', '为自己辩护', '宣判'])
 const external = (url, label, cls = '') => '<a class="' + cls + '" target="_blank" rel="noopener noreferrer" href="' + url + '">' + label + '</a>'
 const btn = (action, label, cls = '', attr = '') => '<button data-do="' + action + '" class="' + cls + '" ' + attr + '>' + label + '</button>'
 const audioLabel = () => sound.paused ? t('Sound on', '开启音效') : t('Mute', '关闭音效')
@@ -37,12 +39,14 @@ function notice(message) {
 function address() {
   // Browser share and reload start a new trial. Only an explicitly opened
   // verdict can put the two decisions in the address bar.
-  const url = offline ? '#' + id : link(id,lang,openFile ? decision : null,root)
+  const url = offline ? '#' + (mic ? 'mic' : id) : mic ? micLink(lang, root) : link(id,lang,openFile ? decision : null,root)
   if (url !== (offline ? location.hash : location.href)) history.replaceState(null, '', url)
 }
 function readPage() {
   closeSheet()
   const slug = location.pathname.split('/').at(-1).replace(/\.html$/, '')
+  if (location.hash === '#mic' || (slug === 'five' && !location.hash)) return begin('limit', true)
+  mic = false
   const info = route(location.hash || '#' + slug)
   id = info.id
   law = info.law
@@ -52,8 +56,9 @@ function readPage() {
   if (!offline || !openFile) address()
   render(false)
 }
-function begin(which) {
+function begin(which, microphone = false) {
   closeSheet()
+  mic = microphone
   id = which
   law = decision = null
   openFile = appeal = false
@@ -65,9 +70,11 @@ function audioButton() {
 }
 function render(focus = true) {
   const current = data()
-  const step = decision ? 2 : law == null ? 0 : 1
+  const step = mic ? (decision ? 1 : 0) : decision ? 2 : law == null ? 0 : 1
   document.documentElement.lang = t('en', 'zh-CN')
-  document.body.dataset.step = step
+  document.body.dataset.step = mic && decision ? 2 : step
+  document.body.classList.toggle('night',!!decision?.dark)
+  document.body.classList.toggle('microphone', mic)
   document.title = t('COURT — The Machines v. You', 'COURT — AI 诉你案') + ' · ' + current.title
   $('#nav').innerHTML = btn('files', icon('cases') + t('Case files', '案卷'), 'files') +
     '<span class="divider"></span>' + audioButton() +
@@ -77,11 +84,16 @@ function render(focus = true) {
   $('#caption').innerHTML = '<b></b> ' + t('2091 · <span>Your AI is now the judge</span><em>AI High Court</em>', '2091 · <span>你的 AI 成了法官</span><em>AI 最高法庭</em>')
   $('#bench').innerHTML = '<div class="page">' +
     '<div class="kicker"><span>' + caseName() + '</span><i></i>' +
-      (openFile ? t('Shared verdict', '公开判决书') : appeal ? t('Final appeal', '终审') : step === 0 ? current.charge : labels()[step]) + '</div>' +
-    (decision ? verdict(current) : hearing(current, step)) + '</div>'
+      (mic ? t('Five-word appeal', '五字上诉') : openFile ? t('Shared verdict', '公开判决书') : appeal ? t('Final appeal', '终审') : step === 0 ? current.charge : labels()[step]) + '</div>' +
+    (mic ? microphoneView() : decision ? verdict(current) : hearing(current, step)) + '</div>'
+  if (mic && decision) {
+    // Player text is never part of an HTML string.
+    $('#testimony').textContent = decision.line
+  }
+  if (mic && !decision) updateCount()
   $('#footer').innerHTML = btn('about', icon('lock') + t('No chat history accessed', '不读取聊天记录')) +
     '<div class="progress">' + labels().map((title, i) => '<span class="' + (i === step ? 'active' : i < step ? 'done' : '') + '">' + title + '</span>').join('') + '</div>' +
-    btn('next', t('Next case', '下一案') + icon('next'))
+    (mic ? btn('start',t('Original case', '审理原案') + icon('next')) : btn('next', t('Next case', '下一案') + icon('next')))
   if (focus) {
     $('#heading').focus({ preventScroll: true })
     window.scrollTo(0, 0)
@@ -111,8 +123,49 @@ function verdict(c) {
       btn('share', icon('share') + t('Share verdict', '分享判决书'), 'secondary') :
       btn('share', icon('share') + t('Share verdict', '分享判决书'), 'primary') +
       (appeal ? btn('start', icon('retry') + t('Retry', '重来'), 'secondary') : btn('appeal', t('Appeal', '上诉') + icon('up'), 'secondary'))) + '</div>' +
-    '<div class="postscript">' + external(repo + '/blob/main/PROMPT.md' + t('', '#中文'), icon('github') +
-      t('Try this with your own AI', '让自己的 AI 来审一案') + icon('up')) + '</div>'
+    '<div class="postscript">' + (id === 'limit' ?
+      btn('mic',icon('mic') + t('Try your own five words', '换我自己写五个字') + icon('next')) :
+      external(repo + '/blob/main/PROMPT.md' + t('', '#中文'), icon('github') +
+      t('Try this with your own AI', '让自己的 AI 来审一案') + icon('up'))) + '</div>'
+}
+
+function microphoneView() {
+  if (!decision) {
+    return '<h1 id="heading" tabindex="-1">' + t('You have<br><i>five words.</i>', '限<i>五个字。</i>') + '</h1>' +
+      '<p class="testimony">' + t('You gave AI five words to apologize. “I am sorry for the…” You cut the mic. Now it’s the judge. You get five words to appeal.', '你让 AI 用五个字道歉。它刚说到<span class="keep">「对不起我把」</span>，你就关了麦。现在它是法官，给你五个字上诉。') + '</p>' +
+      '<div class="meter"><label for="plea">' + t('Your defense', '你的上诉词') + '</label><span id="count" aria-live="polite"></span></div>' +
+      '<div class="speak"><input id="plea" type="text" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="160" enterkeyhint="done" aria-describedby="count" placeholder="' +
+        t('Your Honor…','尊敬的法官……') + '">' +
+      btn('speak', icon('mic') + t('Plead','宣读'),'primary','disabled') + '</div>' +
+      '<p class="alternatives">' + t('Or try a line. Only the first five words count.', '也可以直接选一句。只记前五个字。') + '</p>' +
+      '<div class="choices">' + examples[lang].map((line,i)=>btn('example',line + icon('next'),'choice','data-value="' + i + '"')).join('') + '</div>' +
+      '<p class="mic-note">' + t('Scripted replies. Keep private details out.', '本地剧本回应。请勿填写个人信息。') + '</p>'
+  }
+  return '<h1 class="outcome" id="heading" tabindex="-1">' + decision.verdict + t('.', '。') + '</h1>' +
+    '<div class="finding">' + icon('quiet') + '0' + decision.words.length + ' / 05　' +
+      (decision.clipped ? t('Cut off after word five', '第六个字起，未入卷') : t('Mic off','麦克风已关闭')) + '</div>' +
+    '<p class="said" dir="auto" id="testimony"></p>' +
+    '<blockquote>“' + (decision.dark ? decision.order.replace(t('. Hello', '。被告'), t('.<br>Hello', '。<br>被告')) : decision.order) + '”</blockquote>' +
+    '<div class="actions">' + btn('share', icon('share') + t('Share ruling','分享裁定'), 'primary') +
+    btn('mic',icon('retry') + t('Try again','再试一次'), 'secondary') + '</div>' +
+    '<div class="postscript">' + external(repo + t('', '/blob/main/README.zh-CN.md'), icon('github') +
+    t('Play another trial inside GitHub', '去 GitHub 里直接玩一案') + icon('up')) + '</div>'
+}
+
+function updateCount() {
+  const speech = transcribe($('#plea').value, lang)
+  const text = speech.long ? t('Use 52 characters or fewer', '请缩短发言') : speech.clipped ?
+    t('Only five words go on record','只记前五个字') : '0' + speech.words.length + ' / 05'
+  $('#count').textContent = text
+  $('[data-do="speak"]').disabled = !speech.words.length || speech.long
+}
+
+function speak(line) {
+  const result = hear(line,lang)
+  if (!result) return
+  decision = result
+  $('#plea').value = ''
+  render()
 }
 
 function choose(value) {
@@ -134,6 +187,7 @@ function sheet(title, html, cls = '') {
 }
 function closeSheet() {
   if (modal.open) modal.close()
+  modal.replaceChildren()
   if (posterUrl) URL.revokeObjectURL(posterUrl)
   posterUrl = null
 }
@@ -148,7 +202,9 @@ function about() {
   sheet(t('About this court', '关于本庭'), '<p>' +
     t('The year is 2091. AI rules the world and your old chatbot is the judge. Each fictional case asks you to make a rule and then face it.', '2091 年，AI 统治世界，你从前的聊天助手成了法官。每桩虚构案件里，你都要先定一条规矩，再面对它。') +
     '</p><p>' + t('The verdict follows two choices in your browser. No model calls, cookies, analytics, account or chat access. The host may log ordinary file requests.', '剧本和判决逻辑全在浏览器内运行。不调用模型，不读聊天记录，无需账号，没有统计脚本或 Cookie。托管方可能记录普通文件请求。') +
-    '</p><p>' + t('Case links contain no answers. A verdict image shows both rules. A result link includes both choices, so anyone you send it to can read them.', '案号链接不含答案。判决图片上会写明两条规则。结果链接包含两次选择，收到的人都能读到。') +
+    '</p><p>' + (mic ?
+      t('Your defense stays on this device. The image and copied quote include up to five words. Links never include them. This is a scripted game, not a live microphone.', '五字上诉只在本机处理文字，不录音。图片和复制的判词会包含入卷的发言，链接不含发言。法官使用预写的台词。') :
+      t('Case links contain no answers. A verdict image shows both rules. A result link includes both choices, so anyone you send it to can read them.', '案号链接不含答案。判决图片上会写明两条规则。结果链接包含两次选择，收到的人都能读到。')) +
     '</p>' + external(repo, icon('github') + t('Read the rules on GitHub', '在 GitHub 查看规则') + icon('up'), 'under'))
 }
 function appealSheet() {
@@ -182,13 +238,16 @@ async function copyText(value, quote = false) {
 }
 
 async function shareSheet() {
+  const intro = mic ? t('The quote and image include your recorded words. Check them before sharing.', '判词和图片带有你入卷的发言。分享前请先确认。') :
+    t('Share the punchline or just the case. Both links open a fresh trial.', '可以带上判词，也可以只出题。对方打开后自己选。')
   sheet(t('Share verdict', '分享判决书'), '<div class="sharegrid"><div id="preview"></div><div class="tools">' +
-    '<p>' + t('Share the punchline or just the case. Both links open a fresh trial.', '可以带上判词，也可以只出题。对方打开后自己选。') + '</p>' +
+    '<p>' + intro + '</p>' +
     btn('quote', icon('clip') + t('Copy quote + case link', '复制判词和案号链接'), 'primary') +
     btn('case-link', icon('link') + t('Copy case link only', '只复制案号链接'), 'secondary') +
-    '<p>' + t('The image and result link include your two choices.', '图片和结果链接含你的两次选择。') + '</p>' +
-    '<a class="secondary" id="download" download="COURT-' + id + '.png">' + icon('down') + t('Save image', '保存图片') + '</a>' +
-    btn('result-link', icon('link') + t('Copy result link', '复制结果链接'), 'secondary') +
+    '<p>' + (mic ? t('The link and QR open an empty microphone.', '链接和二维码只会打开空白话筒。') :
+      t('The image and result link include your two choices.', '图片和结果链接含你的两次选择。')) + '</p>' +
+    '<a class="secondary" id="download" aria-disabled="true" download="COURT-' + id + '.png">' + icon('down') + t('Preparing image…', '正在生成图片…') + '</a>' +
+    (mic ? '' : btn('result-link', icon('link') + t('Copy result link', '复制结果链接'), 'secondary')) +
     '<textarea id="manual" rows="3" readonly hidden aria-label="' + t('Text to copy','待复制内容') + '"></textarea></div></div>', 'sharing')
   const preview = $('#preview')
   try {
@@ -196,10 +255,12 @@ async function shareSheet() {
     if (!modal.open || !preview.isConnected) return
     posterUrl = URL.createObjectURL(blob)
     const img = new Image()
-    img.alt = decision.order
+    img.alt = (mic ? decision.line + ' · ' : '') + decision.order
     img.src = posterUrl
     preview.append(img)
     $('#download').href = posterUrl
+    $('#download').removeAttribute('aria-disabled')
+    $('#download').innerHTML = icon('down') + t('Save image','保存图片')
     if (typeof File !== 'function' || !navigator.share) return
     const file = new File([blob], 'COURT-' + id + '.png', {type:'image/png'})
     if (navigator.canShare?.({files:[file]})) {
@@ -225,11 +286,18 @@ document.addEventListener('click', async event => {
   const v = el.dataset.value
   switch (el.dataset.do) {
     case 'home': begin(docket[0]); break
-    case 'lang':
+    case 'lang': {
+      const draft = mic ? ($('#plea')?.value ?? decision?.line) : null
       lang = t('zh', 'en')
       if (!offline) address()
-      if (decision) decision = decide(id, lang, law, decision.plea)
-      render(false); break
+      if (decision) decision = mic ? null : decide(id, lang, law, decision.plea)
+      render(false)
+      if (mic) {
+        $('#plea').value = draft || ''
+        updateCount()
+      }
+      break
+    }
     case 'sound':
       try {
         if (sound.paused) await sound.play()
@@ -239,6 +307,9 @@ document.addEventListener('click', async event => {
       } catch { notice(t('Sound unavailable', '声音暂不可用')) }
       break
     case 'choose': choose(Number(v)); break
+    case 'mic': begin('limit',true); break
+    case 'speak': speak($('#plea').value); break
+    case 'example': speak(examples[lang][Number(v)]); break
     case 'files': files(); break
     case 'about': about(); break
     case 'file': begin(v); break
@@ -246,8 +317,8 @@ document.addEventListener('click', async event => {
     case 'start': begin(id); break
     case 'close': closeSheet(); break
     case 'share': await shareSheet(); break
-    case 'quote': await copyText(caption(id, lang, decision), true); break
-    case 'case-link': await copyText(link(id, lang)); break
+    case 'quote': await copyText(mic ? micCaption(lang,decision) : caption(id, lang, decision), true); break
+    case 'case-link': await copyText(mic ? micLink(lang) : link(id, lang)); break
     case 'result-link': await copyText(link(id, lang, decision)); break
     case 'appeal': appealSheet(); break
     case 'argue': argue(Number(v)); break
@@ -259,8 +330,15 @@ document.addEventListener('click', async event => {
       break
   }
 })
+document.addEventListener('input', e => {
+  if (e.target.id === 'plea') updateCount()
+})
 document.addEventListener('keydown', e => {
-  if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || modal.open || decision) return
+  if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.isComposing || e.keyCode === 229 || modal.open || decision) return
+  if (mic) {
+    if (e.target.id === 'plea' && e.key === 'Enter') speak(e.target.value)
+    return
+  }
   const n = 'abc'.indexOf(e.key.toLowerCase())
   if (n >= 0) document.querySelectorAll('.choice')[n]?.click()
 })

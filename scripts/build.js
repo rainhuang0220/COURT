@@ -9,7 +9,7 @@ function unpack(name) {
   return asText(name).replace(/^import .*? from .*$/gm, '').replace(/^export default .*$/gm, '').replace(/^export /gm, '')
 }
 const script = ['"use strict";', 'const qrcode = (() => {', unpack('vendor/qrcode.js'), 'return qrcode;})();',
-  ...['cases.js','law.js','icons.js','poster.js','app.js'].map(unpack)].join('\n')
+  ...['cases.js','law.js','icons.js','mic.js','poster.js','app.js'].map(unpack)].join('\n')
 if (/<\/script/i.test(script)) throw Error('Inline script contains a closing tag')
 const css = asText('style.css').replace(/url\("(fonts\/[\w-]+\.woff2)"\)/g, (_, file) => 'url("' + dataURI(file, 'font/woff2') + '")')
 const licenses = [asText('../LICENSE'), 'QR encoder © 2009 Kazuhiko Arase, MIT License', ...['newsreader', 'dm-sans', 'mono'].map(f => asText('fonts/' + f + '-LICENSE.txt'))].join('\n')
