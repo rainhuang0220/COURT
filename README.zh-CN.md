@@ -1,6 +1,6 @@
 # COURT · 被告，起立。
 
-**AI 统治世界那天，你以前的聊天助手当了法官。** [直接开庭](https://rainhuang0220.github.io/COURT/?lang=zh) · [让自己的 AI 来审](PROMPT.md#中文) · [下载离线版](https://github.com/rainhuang0220/COURT/releases/latest/download/court.html) · [English](README.md)
+**AI 统治世界那天，你以前的聊天助手当了法官。** [直接开庭](https://rainhuang0220.github.io/COURT/?lang=zh) · [让自己的 AI 来审](PROMPT.md#中文) · [GitHub 年度审判](https://rainhuang0220.github.io/COURT/zh/year.html) · [下载离线版](https://github.com/rainhuang0220/COURT/releases/latest/download/court.html) · [English](README.md)
 
 <!-- trial:start -->
 > **第 002 案 · 行贿未遂罪**
@@ -89,10 +89,15 @@
 | [005 · 刚才那句，忘了吧](https://rainhuang0220.github.io/COURT/zh/forget.html) | 一张你没删的截图 | [点两次](play/zh/forget.md) |
 | [006 · 星期天，晚八点零三分](https://rainhuang0220.github.io/COURT/zh/voice.html) | 父亲留下的六条语音 | [点两次](play/zh/voice.md) |
 | [007 · 限五个字](https://rainhuang0220.github.io/COURT/zh/limit.html) | 一支只让你说五个字的麦克风 · [13 秒短片](https://github.com/rainhuang0220/COURT/releases/download/v1.1.0/COURT-007-zh.mp4) | [点两次](play/zh/limit.md) |
+| [008 · 今年最后一个仓库](https://rainhuang0220.github.io/COURT/zh/year.html) | 一个防止自己再开新坑的新仓库 | [点两次](play/zh/year.md) |
+
+**[GitHub 年度审判](https://rainhuang0220.github.io/COURT/zh/year.html)** · “判处有期维护，直到交付一个项目。禁止为本次服刑开发进度管理工具。”
+
+第 008 案可以直接玩，也可以在本地手填一个数字。只有点「查我的 2026」才会把用户名直接发给 GitHub。[计数逻辑](docs/github.js)在最近 100 个自己名下的公开仓库中统计 2026 年（UTC）创建的非 Fork 仓库。游戏只保留总数和统计范围。个性化图片和判词会显示数字，不含用户名或仓库名，这个模式的分享链接只打开空白题。仓库数不代表烂尾数。
 
 **[给你五个字，你怎么辩？](https://rainhuang0220.github.io/COURT/zh/five.html)** 试试「申请换法官」。也可以自己写一句。第六个字起不入卷。这个番外用[本地台词](docs/mic.js)回应，不录音、不上传。导出的图片和判词里有你入卷的发言，链接始终是空白题。离线版从「案卷 → 番外」进入。[GitHub 内试玩三句](play/zh/five.md)。
 
-**一个人也能玩。** 可以把判词和题目一起复制，或在支持系统分享的设备上直接发送。也可以只发题。案号链接和二维码打开的都是空白庭审。判决图片和单独的结果链接会展示你的两次选择。网页版使用虚构剧本和[公开的判决逻辑](docs/law.js)，每种语言各有 63 条判词。无需登录，没有 API 调用、聊天记录读取或统计脚本。托管方可能记录常规文件请求。
+**一个人也能玩。** 可以把判词和题目一起复制，或在支持系统分享的设备上直接发送。也可以只发题。案号链接和二维码打开的都是空白庭审。判决图片和单独的结果链接会展示你的两次选择。网页版使用虚构剧本和[公开的判决逻辑](docs/law.js)，每种语言各有 72 条判词。无需登录，不调模型，不读聊天记录，没有统计脚本。托管方可能记录常规文件请求。
 
 ## 让自己的 AI 来审
 

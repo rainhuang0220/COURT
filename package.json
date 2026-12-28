@@ -1,6 +1,6 @@
 {
   "name": "court",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "AI has taken power. The rules you wrote for machines now apply to you.",
   "type": "module",
   "private": true,

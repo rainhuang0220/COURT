@@ -19,8 +19,9 @@ const language = new URLSearchParams(location.search).get('lang') || (invited ? 
 let lang = /^zh/i.test(language) ? 'zh' : 'en'
 const t = (en, zh) => lang === 'zh' ? zh : en
 let id, law, decision, appeal, openFile, noteTimer, posterUrl, mic
+let evidence, lookup, manualCount = offline
 const tried = new Set()
-const data = () => getCase(id, lang)
+const data = () => getCase(id, lang, evidence)
 const labels = () => mic ? t(['Five words', 'Ruling'], ['五字上诉', '裁定']) :
   t(['Set the law', 'Defend yourself', 'Verdict'], ['制定规则', '为自己辩护', '宣判'])
 const external = (url, label, cls = '') => '<a class="' + cls + '" target="_blank" rel="noopener noreferrer" href="' + url + '">' + label + '</a>'
@@ -44,6 +45,7 @@ function address() {
 }
 function readPage() {
   closeSheet()
+  clearEvidence()
   const slug = location.pathname.split('/').at(-1).replace(/\.html$/, '')
   if (location.hash === '#mic' || (slug === 'five' && !location.hash)) return begin('limit', true)
   mic = false
@@ -58,6 +60,7 @@ function readPage() {
 }
 function begin(which, microphone = false) {
   closeSheet()
+  clearEvidence()
   mic = microphone
   id = which
   law = decision = null
@@ -75,6 +78,7 @@ function render(focus = true) {
   document.body.dataset.step = mic && decision ? 2 : step
   document.body.classList.toggle('night',!!decision?.dark)
   document.body.classList.toggle('microphone', mic)
+  document.body.classList.toggle('annual',id === 'year')
   document.title = t('COURT — The Machines v. You', 'COURT — AI 诉你案') + ' · ' + current.title
   $('#nav').innerHTML = btn('files', icon('cases') + t('Case files', '案卷'), 'files') +
     '<span class="divider"></span>' + audioButton() +
@@ -101,13 +105,15 @@ function render(focus = true) {
 }
 
 function hearing(c, step) {
-  const intro = t('The Machines<br><i>v. You.</i>', '被告，<i>起立。</i>')
+  const intro = id === 'year' ? t('One more <i>repo?</i>', '再开<i>一个？</i>') : t('The Machines<br><i>v. You.</i>', '被告，<i>起立。</i>')
   const turn = t('Your <i>turn.</i>', '现在，<i>轮到你。</i>')
   const choices = step ? c.rights : c.rules
   const prompt = step ? c.final : c.law
   return '<h1 id="heading" tabindex="-1">' + (step ? turn : intro) + '</h1>' +
     (step ? '<div class="precedent">' + icon('scales') + t('You ruled', '你刚才裁定') + ' <strong>“' + c.rules[law] + '”</strong></div>' : '') +
+    (step && evidence ? '<p class="tally">' + docketCount() + '</p>' : '') +
     '<p class="testimony">' + (step ? c.turn : c.exhibit) + '</p>' +
+    (id === 'year' && !step ? yearPanel() : '') +
     '<p class="ask">' + prompt + '</p>' +
     '<div class="choices">' + positions(id, step).map((n, i) =>
       btn('choose', '<kbd>' + 'ABC'[i] + '</kbd><span>' + choices[n] + '</span>' + icon('next'), 'choice', 'data-value="' + n + '" aria-keyshortcuts="' + 'ABC'[i] + '"')
@@ -115,7 +121,7 @@ function hearing(c, step) {
 }
 
 function verdict(c) {
-  const recap = openFile ? '<p class="recap">' + c.confession + t(' ', '') + c.reversal + '</p>' : ''
+  const recap = openFile || evidence ? '<p class="recap">' + c.confession + t(' ', '') + c.reversal + '</p>' : ''
   return '<h1 class="outcome" tabindex="-1" id="heading">' + decision.verdict + t('.', '。') + '</h1>' +
     '<div class="finding">' + icon('scales') + decision.finding + ' &nbsp; / &nbsp; ' + c.charge + '</div>' +
     recap + '<blockquote>“' + decision.order + '”</blockquote>' +
@@ -125,10 +131,100 @@ function verdict(c) {
       btn('share', icon('share') + t('Share verdict', '分享判决书'), 'secondary') :
       btn('share', icon('share') + t('Share verdict', '分享判决书'), 'primary') +
       (appeal ? btn('start', icon('retry') + t('Retry', '重来'), 'secondary') : btn('appeal', t('Appeal', '上诉') + icon('up'), 'secondary'))) + '</div>' +
-    '<div class="postscript">' + (id === 'limit' ?
+    '<div class="postscript">' + (id === 'year' ?
+      external(repo + '/blob/main/play/' + lang + '/year.md', icon('github') +
+        t('Play this case in GitHub Markdown', '在 GitHub 的 Markdown 里玩这一案') + icon('up')) : id === 'limit' ?
       btn('mic',icon('mic') + t('Try your own five words', '换我自己写五个字') + icon('next')) :
       external(repo + '/blob/main/PROMPT.md' + t('', '#中文'), icon('github') +
       t('Try this with your own AI', '让自己的 AI 来审一案') + icon('up'))) + '</div>'
+}
+
+// The only pages that can reach the GitHub API are the two annual
+// invitations. Reaching this case from another trial keeps it local.
+function docketCount() {
+  const {count,limited} = evidence
+  return '2026 · ' + count + t(' new public repo' + (count === 1 ? '' : 's'), ' 个新建公开仓库') +
+    (limited ? t(' in the last 100','（仅看最近 100 个）') : '')
+}
+function yearPanel() {
+  if (evidence) return '<div class="tally" role="status">' + docketCount() +
+    btn('clear-record',t('Remove','移除'),'record-link') + '</div>'
+  if (!offline && invited !== 'year') return '<a class="record-link attach" href="' + link('year',lang,null,root) + '">' +
+    t('Optional · Add your 2026 GitHub count →','可选 · 用自己的 GitHub 开仓数出庭 →') + '</a>'
+  const name = manualCount ? t('2026 repo count','2026 新建仓库数') : t('GitHub handle','GitHub 用户名')
+  const help = manualCount ?
+    t('Optional. New public repos, no forks. Processed locally.', '选填，公开仓库，不计 Fork。数字仅在本地处理。') :
+    t('Optional. Ask GitHub about your last 100 public repos. Excludes forks.', '选填。直接向 GitHub 查询最近 100 个公开仓库，统计时排除 Fork。')
+  const change = manualCount ? t('Use GitHub','用 GitHub 查询') : t('Enter a number','手填数字')
+  return '<div class="year-entry"><div class="speak">' +
+    '<input type="text" id="record" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off" enterkeyhint="done" ' +
+    (manualCount ? 'inputmode="numeric"' : 'maxlength="64"') +
+    ' aria-describedby="record-help" aria-label="' + name + '" placeholder="' + name + '">' +
+    btn('count-repos', manualCount ? t('Add','入卷') : t('Get my 2026','查我的 2026'), 'secondary') +
+    '</div><div id="record-help">' + help + (offline ? '' : ' ' + btn('manual-count',change,'record-link')) +
+    '</div><p id="record-error" role="status"></p></div>'
+}
+
+function stopLookup() {
+  lookup?.abort()
+  lookup = null
+}
+function clearEvidence() {
+  stopLookup()
+  evidence = null
+  manualCount = offline
+}
+async function addEvidence() {
+  const field = $('#record')
+  if (!field || lookup || id !== 'year' || law != null || decision) return
+  const value = field.value.trim()
+  const error = $('#record-error')
+  if (manualCount) {
+    if (!/^\d{1,5}$/.test(value)) {
+      error.textContent = t('Enter a whole number, 0 to 99999.', '请填写 0 到 99999 之间的整数。')
+      return
+    }
+    evidence = {count:Number(value), limited:false}
+    field.value = ''
+    render()
+    return
+  }
+  if (offline || invited !== 'year') return
+  const control = $('[data-do="count-repos"]')
+  const label = control.textContent
+  const request = new AbortController()
+  const timeout = setTimeout(() => request.abort(), 8500)
+  lookup = request
+  error.textContent = ''
+  control.textContent = t('Checking…','查询中…')
+  control.disabled = field.disabled = true
+  try {
+    const { lookupYear } = await import('./github.js')
+    if (request !== lookup || request.signal.aborted) throw new Error('cancelled')
+    const stats = await lookupYear(value, request.signal)
+    if (request !== lookup || !field.isConnected) return
+    field.value = ''
+    evidence = stats
+    render()
+  } catch (e) {
+    if (request !== lookup || !field.isConnected) return
+    if (e.message !== 'handle' && e.message !== '404') {
+      field.value = ''
+      manualCount = true
+      render(false)
+      $('#record-error').textContent = e.message === 'quota' ?
+        t('GitHub’s guest limit was reached. Enter a number or skip.', '此网络的 GitHub 匿名额度已用完。可手填或跳过。') :
+        t('GitHub unavailable. Enter a number or skip.', '暂时查不到。可手填或跳过。')
+      return
+    }
+    error.textContent = t('Check your username, or enter a count instead.', '请核对用户名，或改用手填数字。')
+    control.disabled = field.disabled = false
+    control.textContent = label
+    field.focus()
+  } finally {
+    clearTimeout(timeout)
+    if (request === lookup) lookup = null
+  }
 }
 
 function microphoneView() {
@@ -171,6 +267,7 @@ function speak(line) {
 }
 
 function choose(value) {
+  stopLookup()
   if (law == null) law = value
   else {
     decision = decide(id, lang, law, value)
@@ -205,7 +302,9 @@ function about() {
   sheet(t('About this court', '关于本庭'), '<p>' +
     t('The year is 2091. AI rules the world and your old chatbot is the judge. Each fictional case asks you to make a rule and then face it.', '2091 年，AI 统治世界，你从前的聊天助手成了法官。每桩虚构案件里，你都要先定一条规矩，再面对它。') +
     '</p><p>' + t('The verdict follows two choices in your browser. No model calls, cookies, analytics, account or chat access. The host may log ordinary file requests.', '剧本和判决逻辑全在浏览器内运行。不调用模型，不读聊天记录，无需账号，没有统计脚本或 Cookie。托管方可能记录普通文件请求。') +
-    '</p><p>' + (mic ?
+    '</p><p>' + (id === 'year' ?
+      t('Case 008 can count public repos created in 2026 UTC among the latest 100 you own, excluding forks. Only the lookup button sends your handle directly to GitHub. You can enter a number offline or skip this. Only the count and coverage enter the story. A repo count says nothing about completion.', '第 008 案可以从最近 100 个自己名下的公开仓库里，统计 2026 年（UTC）创建的非 Fork 仓库。只有主动取证才把用户名直接发给 GitHub。可离线手填数字或跳过。只有总数和统计范围会进入故事。仓库数量不代表完成情况。') + '</p><p>' : '') +
+    (mic ?
       t('Your defense stays on this device. The image and copied quote include up to five words. Links never include them. This is a scripted game, not a live microphone.', '五字上诉只在本机处理文字，不录音。图片和复制的判词会包含入卷的发言，链接不含发言。法官使用预写的台词。') :
       t('Case links contain no answers. A verdict image shows both rules. A result link includes both choices, so anyone you send it to can read them.', '案号链接不含答案。判决图片上会写明两条规则。结果链接包含两次选择，收到的人都能读到。')) +
     '</p>' + external(repo, icon('github') + t('Read the rules on GitHub', '在 GitHub 查看规则') + icon('up'), 'under'))
@@ -240,7 +339,7 @@ async function copyText(value, quote = false) {
   }
 }
 
-const quoteText = () => mic ? micCaption(lang,decision) : caption(id,lang,decision)
+const quoteText = () => mic ? micCaption(lang,decision) : caption(id,lang,decision,evidence)
 function shareData() {
   const lines = quoteText().split('\n')
   const url = lines.pop()
@@ -267,19 +366,20 @@ async function shareSheet() {
       btn('quote', icon('clip') + t('Copy quote', '复制判词'), 'secondary') :
       btn('quote', icon('clip') + t('Copy quote + case link', '复制判词和案号链接'), 'primary')) + '</div>' +
     btn('case-link', icon('link') + t('Copy case link only', '只复制案号链接'), 'secondary') +
-    '<p>' + (mic ? t('The link and QR open an empty microphone.', '链接和二维码只会打开空白话筒。') :
+    '<p>' + (evidence ? t('The quote and image show your count. No handle or repo names. Links start fresh.', '判词和图片含仓库数，不含用户名或仓库名。链接始终是空白题。') :
+      mic ? t('The link and QR open an empty microphone.', '链接和二维码只会打开空白话筒。') :
       t('The image and result link include your two choices.', '图片和结果链接含你的两次选择。')) + '</p>' +
     '<div class="tool-pair"><a class="secondary" id="download" aria-disabled="true" download="COURT-' + id + '.png">' + icon('down') + t('Preparing image…', '正在生成图片…') + '</a></div>' +
-    (mic ? '' : btn('result-link', icon('link') + t('Copy result link', '复制结果链接'), 'secondary')) +
+    (mic || evidence ? '' : btn('result-link', icon('link') + t('Copy result link', '复制结果链接'), 'secondary')) +
     '<textarea id="manual" rows="3" readonly hidden aria-label="' + t('Text to copy','待复制内容') + '"></textarea></div></div>', 'sharing')
   const preview = $('#preview')
   try {
-    const blob = await drawPoster($('#judge'), id, lang, decision)
+    const blob = await drawPoster($('#judge'), id, lang, decision, evidence)
     if (!modal.open || !preview.isConnected) return
     posterUrl = URL.createObjectURL(blob)
     const img = new Image()
-    const evidence = mic ? decision.line : data().confession + t(' ', '') + data().reversal
-    img.alt = [evidence, decision.verdict, decision.order].join(' · ')
+    const setup = mic ? decision.line : data().confession + t(' ', '') + data().reversal
+    img.alt = [setup, decision.verdict, decision.order].join(' · ')
     img.src = posterUrl
     preview.append(img)
     $('#download').href = posterUrl
@@ -311,6 +411,7 @@ document.addEventListener('click', async event => {
   switch (el.dataset.do) {
     case 'home': begin(docket[0]); break
     case 'lang': {
+      stopLookup()
       const draft = mic ? ($('#plea')?.value ?? decision?.line) : null
       lang = t('zh', 'en')
       if (!offline) address()
@@ -331,6 +432,14 @@ document.addEventListener('click', async event => {
       } catch { notice(t('Sound unavailable', '声音暂不可用')) }
       break
     case 'choose': choose(Number(v)); break
+    case 'count-repos': await addEvidence(); break
+    case 'manual-count':
+      stopLookup()
+      manualCount = !manualCount
+      render(false)
+      $('#record')?.focus()
+      break
+    case 'clear-record': clearEvidence(); render(false); $('#record')?.focus(); break
     case 'mic': begin('limit',true); break
     case 'speak': speak($('#plea').value); break
     case 'example': speak(examples[lang][Number(v)]); break
@@ -360,6 +469,10 @@ document.addEventListener('input', e => {
 })
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.isComposing || e.keyCode === 229 || modal.open || decision) return
+  if (e.target.id === 'record') {
+    if (e.key === 'Enter') addEvidence()
+    return
+  }
   if (mic) {
     if (e.target.id === 'plea' && e.key === 'Enter') speak(e.target.value)
     return
@@ -370,4 +483,13 @@ document.addEventListener('keydown', e => {
 modal.addEventListener('click', e => { if (e.target === modal) closeSheet() })
 modal.addEventListener('cancel', closeSheet)
 window.addEventListener('hashchange', readPage)
+window.addEventListener('pagehide', () => {
+  if (id !== 'year') return
+  clearEvidence()
+  const field = $('#record')
+  if (field) field.value = ''
+})
+window.addEventListener('pageshow', event => {
+  if (event.persisted && id === 'year') readPage()
+})
 readPage()

@@ -1,6 +1,6 @@
 # COURT · The Machines v. You
 
-**AI took over. Your old chatbot is the judge.** [Play in English](https://rainhuang0220.github.io/COURT/?lang=en) · [中文版](README.zh-CN.md) · [Use your own AI](PROMPT.md) · [Offline edition](https://github.com/rainhuang0220/COURT/releases/latest/download/court.html)
+**AI took over. Your old chatbot is the judge.** [Play in English](https://rainhuang0220.github.io/COURT/?lang=en) · [中文版](README.zh-CN.md) · [Use your own AI](PROMPT.md) · [GitHub 2026](https://rainhuang0220.github.io/COURT/en/year.html) · [Offline edition](https://github.com/rainhuang0220/COURT/releases/latest/download/court.html)
 
 <!-- trial:start -->
 > **Case 002 · Attempted bribery**
@@ -78,7 +78,7 @@
 
 ## Would you live under the rules you gave a machine?
 
-Seven tiny courtroom dramas. Two choices per trial. The judge remembers your first answer when the roles reverse. You can appeal once if you’re willing to sign a law that binds both sides.
+Eight tiny courtroom dramas. Two choices per trial. The judge remembers your first answer when the roles reverse. You can appeal once if you’re willing to sign a law that binds both sides.
 
 | Web edition | Exhibit | Play on GitHub |
 | --- | --- | --- |
@@ -89,10 +89,15 @@ Seven tiny courtroom dramas. Two choices per trial. The judge remembers your fir
 | [005 · Forget I said that](https://rainhuang0220.github.io/COURT/en/forget.html) | A screenshot you kept | [Two clicks](play/en/forget.md) |
 | [006 · Sunday, 8:03 pm](https://rainhuang0220.github.io/COURT/en/voice.html) | Six voicemails from your father | [Two clicks](play/en/voice.md) |
 | [007 · Keep it to five](https://rainhuang0220.github.io/COURT/en/limit.html) | A microphone that cuts out after five words · [13s clip](https://github.com/rainhuang0220/COURT/releases/download/v1.1.0/COURT-007-en.mp4) | [Two clicks](play/en/limit.md) |
+| [008 · One last repo](https://rainhuang0220.github.io/COURT/en/year.html) | A repo to stop you starting more repos | [Two clicks](play/en/year.md) |
+
+**[Put your 2026 GitHub record on trial](https://rainhuang0220.github.io/COURT/en/year.html)** · “Sentenced to ship one project. You may not build a dashboard to track your sentence.”
+
+In Case 008, play as written, enter a number locally or select **Get my 2026**. Only that lookup sends your username directly to GitHub. The [counter](docs/github.js) checks your latest 100 public repos for non-forks created in 2026 UTC. The game keeps only the count and whether the sample may be partial. A personalized image or quote shows the count, with no handle or repo names. All links start a fresh trial in this mode. A repo count says nothing about how many projects you finished.
 
 **[Your defense in five words?](https://rainhuang0220.github.io/COURT/en/five.html)** Try “I request a different judge.” Or write your own appeal. The mic cuts out after word five. This bonus scene uses [scripted replies](docs/mic.js) on your device. No recording or upload. The image and quote show your plea. The link always opens a blank mic. Offline, open **Case files → Bonus**. [Try three pleas on GitHub](play/en/five.md).
 
-**Keep it private or share the joke.** Copy the punchline with a fresh case or use your device’s share menu where supported. You can also send the question alone. The QR on the PNG always opens an unplayed case. The verdict image and optional result link reveal both choices. The browser game uses a scripted judge and 63 written endings per language. No account, API key, chat access or analytics. Ordinary hosting logs may record file requests. [See the rules](docs/law.js).
+**Keep it private or share the joke.** Copy the punchline with a fresh case or use your device’s share menu where supported. You can also send the question alone. The QR on the PNG always opens an unplayed case. The verdict image and optional result link reveal both choices. The browser game uses a scripted judge and 72 written endings per language. No account, API key, chat access or analytics. Ordinary hosting logs may record file requests. [See the rules](docs/law.js).
 
 ## Let your own AI take the bench
 

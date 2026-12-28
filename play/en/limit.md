@@ -72,4 +72,4 @@
 
 <!-- trial:end -->
 
-[Bonus appeal →](https://github.com/rainhuang0220/COURT/blob/main/play/en/five.md) · [Play with appeals and posters](https://rainhuang0220.github.io/COURT/en/limit.html) · [中文](https://github.com/rainhuang0220/COURT/blob/main/play/zh/limit.md)
+[Next case →](https://github.com/rainhuang0220/COURT/blob/main/play/en/year.md) · [Play with appeals and posters](https://rainhuang0220.github.io/COURT/en/limit.html) · [中文](https://github.com/rainhuang0220/COURT/blob/main/play/zh/limit.md)

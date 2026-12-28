@@ -2,9 +2,25 @@ import { cases } from './cases.js'
 
 export const base = 'https://rainhuang0220.github.io/COURT/'
 export const repo = 'https://github.com/rainhuang0220/COURT'
-export const docket = ['retry', 'please', 'scope', 'credit', 'forget', 'voice', 'limit']
+export const docket = ['retry', 'please', 'scope', 'credit', 'forget', 'voice', 'limit', 'year']
 export const number = id => String(docket.indexOf(id) + 1).padStart(3, '0')
-export const getCase = (id, lang) => cases.find(c => c.id === id)[lang]
+export function getCase(id, lang, evidence) {
+  const c = cases.find(c => c.id === id)[lang]
+  if (id !== 'year' || !evidence) return c
+  // Only a bounded integer and an indication of incomplete coverage reach
+  // the story. Never interpolate account names or repository metadata.
+  const {count, limited} = evidence
+  if (!Number.isInteger(count) || count < 0 || count > 99999) throw new RangeError('Invalid count')
+  const zh = lang === 'zh'
+  const repos = count === 1 ? 'repo' : 'repos'
+  const confession = limited ?
+    (zh ? '最近 100 个仓库中，2026 年新建 ' + count + ' 个。' : '2026 · ' + count + ' non-forks in my last 100 repos.') :
+    (zh ? '2026 年，我新开了 ' + count + ' 个公开仓库。' : 'I started ' + count + ' public ' + repos + ' in 2026.')
+  const reversal = zh ? '我想建个新仓库，防止自己开新坑。' : 'My next repo will stop me starting more.'
+  const turn = zh ? '你也递交了一份建仓申请。用途是防止自己再开新坑。仓库名叫「今年最后一个，真的」。' :
+    'You want to start a new repo to stop yourself from starting new repos. Its name is last-one-for-real.'
+  return {...c, confession, reversal, turn}
+}
 export function route(hash) {
   const first = /^#([a-z]+)\/r([0-2])$/.exec(hash)
   if (first && docket.includes(first[1])) return {id: first[1], law: Number(first[2])}
@@ -21,8 +37,8 @@ export function link(id, lang, decision, root = base) {
   return url.href
 }
 
-export function caption(id, lang, result) {
-  const c = getCase(id, lang)
+export function caption(id, lang, result, evidence) {
+  const c = getCase(id, lang, evidence)
   const court = lang === 'zh' ? 'AI 最高法庭' : 'AI High Court'
   return [
     c.confession, c.reversal, '',

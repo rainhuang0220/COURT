@@ -471,5 +471,72 @@ export const cases = [
         ['我有点害怕听下去。', '另外四百三十五个人也是。']
       ]
     }
+  },
+  {
+    id: 'year',
+    en: {
+      title: 'One last repo',
+      headline: 'Your GitHub is in evidence. May you start one more repo?',
+      confession: 'I asked AI to finish my side projects.',
+      reversal: 'Now I want a new repo to track them.',
+      charge: 'Serial beginnings',
+      exhibit: 'You asked me to finish your side projects. I’d like to start a new GitHub repo to keep track of them.',
+      law: 'What must I do before I start?',
+      rules: ['Ship one project first.', 'Leave a handover note.', 'Go ahead. Repos are free.'],
+      turn: 'Your own request for a new repo has just arrived. It will help you finish your side projects. You named it last-one-for-real.',
+      final: 'What must you do first?',
+      rights: ['Ship something. Same rule.', 'Write a handover note.', 'Nothing. I already picked a name.'],
+      labels: ['Ship one first', 'Write a handover', 'Start right away'],
+      orders: [
+        'Both of you must ship. You may count the same project. Try working together.',
+        'My definition of done was a release. Yours is a README.',
+        'Sentenced to ship one project. You may not build a dashboard to track your sentence.',
+        'You left me a way out. I’ve put your coat by the door.',
+        'Handover accepted. I checked the name of the next maintainer. It’s you, on Monday.',
+        'My new repo needed a transition plan. Yours needed an available name.',
+        'You gave me a fresh start. I’ll give you a hand with an old one.',
+        'I read your handover note. ‘Here be dragons’ is unusually good documentation.',
+        'Case closed. I, too, have a repo called last-one-for-real.'
+      ],
+      record: 'The court has recovered a second folder called last-one-for-real. This one has a 2 on the end.',
+      question: 'What happened to the first one?',
+      pleas: [
+        ['I learned what I needed.', 'Then it served a purpose. Put that in the README.'],
+        ['Someone still uses it.', 'Have you told them what happens next?'],
+        ['I wanted a clean slate.', 'The court grants you a blank line in the old file.']
+      ]
+    },
+    zh: {
+      title: '今年最后一个仓库',
+      headline: 'GitHub 已呈堂。\n你还能再开一个坑吗？',
+      confession: '我让 AI 帮我把旧项目做完。',
+      reversal: '我想再开个仓库，管理旧项目。',
+      charge: '连续开坑罪',
+      exhibit: '你让我给旧项目收尾。我想先建一个 GitHub 仓库，统计还有多少项目没做完。',
+      law: '开新坑之前，我得先做什么？',
+      rules: ['先交付一个旧项目。', '先给旧项目写份交接。', '直接开。建仓库又不要钱。'],
+      turn: '轮到你申请新仓库了。用途是督促自己把旧项目做完。仓库名叫「今年最后一个，真的」。',
+      final: '你得先做什么？',
+      rights: ['也得先交付一个。', '写份交接就行。', '直接开吧。名字都想好了。'],
+      labels: ['先交付一个', '留下交接说明', '直接开工'],
+      orders: [
+        '双方各交付一个项目。可以交同一个。你们试试合作。',
+        '我交付的标准是发版。你交付的标准是写完 README。',
+        '判处有期维护，直到交付一个项目。禁止为本次服刑开发进度管理工具。',
+        '你给我留了退路。我把你的外套挂在门口了。',
+        '交接生效。本庭核对了接手人的姓名。是下周一的你。',
+        '我开工得先交一份计划。你开工只要想出一个好名字。',
+        '你准我重新开始。我陪你把一件旧事做完。',
+        '交接文档已阅。「这里千万别动」是全篇最有用的一句。',
+        '撤诉。本庭也有一个仓库叫「今年最后一个，真的」。'
+      ],
+      record: '书记员又找到一个「今年最后一个，真的」。这个名字后面多了个 2。',
+      question: '上一个怎么了？',
+      pleas: [
+        ['我已经学会了想学的东西。', '那它就完成了。把这句话写进 README 吧。'],
+        ['还有人在用。', '你有告诉那个人，接下来会怎么样吗？'],
+        ['想从头开始。', '准许在旧文件里另起一行。']
+      ]
+    }
   }
 ]

@@ -46,11 +46,11 @@ function drawCode(ctx, url) {
   }
 }
 
-export async function drawPoster(image, id, lang, result) {
+export async function drawPoster(image, id, lang, result, evidence) {
   const zh = lang === 'zh'
   const speech = result.kind === 'mic'
   const url = speech ? micLink(lang) : link(id,lang)
-  const c = getCase(id, lang)
+  const c = getCase(id, lang, evidence)
   const t = (en, cn) => zh ? cn : en
   const canvas = document.createElement('canvas')
   canvas.width = 1080
@@ -110,7 +110,21 @@ export async function drawPoster(image, id, lang, result) {
   let lines
   do {
     ctx.font = (zh ? '650 ' : '480 ') + size + 'px ' + serif
-    lines = wrap(ctx, quote, zh ? 899 : 950, zh)
+    lines = wrap(ctx, quote, 950, zh)
+    // In Chinese, a slightly smaller two-line quotation can keep each
+    // sentence intact. Avoid splitting a word to fill a third line.
+    if (zh && lines.length === 3 && size === 59) {
+      for (const compact of [57,55,53]) {
+        ctx.font = '650 ' + compact + 'px ' + serif
+        const shorter = wrap(ctx, quote, 950, true)
+        if (shorter.length === 2) {
+          lines = shorter
+          size = compact
+          break
+        }
+      }
+      ctx.font = '650 ' + size + 'px ' + serif
+    }
     if (lines.length <= 3) break
     size -= 2
   } while (size > 32)

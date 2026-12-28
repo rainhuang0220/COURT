@@ -72,4 +72,4 @@
 
 <!-- trial:end -->
 
-[番外篇 →](https://github.com/rainhuang0220/COURT/blob/main/play/zh/five.md) · [网页版可上诉、做海报](https://rainhuang0220.github.io/COURT/zh/limit.html) · [English](https://github.com/rainhuang0220/COURT/blob/main/play/en/limit.md)
+[下一案 →](https://github.com/rainhuang0220/COURT/blob/main/play/zh/year.md) · [网页版可上诉、做海报](https://rainhuang0220.github.io/COURT/zh/limit.html) · [English](https://github.com/rainhuang0220/COURT/blob/main/play/en/limit.md)

@@ -68,6 +68,8 @@ export function playable(lang,id) {
   const file = (language,slug) => repo + '/blob/main/play/' + language + '/' + slug + '.md'
   return [
     '**[COURT](' + repo + ') · 2091**　' + t('Your former AI assistant is now your judge.', '你从前的 AI 助手坐上了审判席。'),
+    ...(id === 'year' ? ['', '[' + t('Bring your 2026 GitHub count to court', '用自己 2026 年的 GitHub 开仓数出庭') + '](' + entry + ') · ' +
+      t('Or play anonymously below.', '或在下方直接匿名开庭。')] : []),
     '',
     id === 'five' ? five(lang) : trial(lang,id,true),
     '',
