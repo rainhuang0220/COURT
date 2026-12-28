@@ -340,6 +340,7 @@ async function copyText(value, success = t('Link copied', '链接已复制')) {
 }
 
 const quoteText = () => mic ? micCaption(lang,decision) : caption(id,lang,decision,evidence)
+const freshCase = () => mic ? micLink(lang) : link(id,lang)
 function shareData() {
   const lines = quoteText().split('\n')
   const url = lines.pop()
@@ -354,6 +355,28 @@ async function sendQuote() {
       notice(t('Use Copy quote to share it manually.', '系统分享不可用，可复制判词再发送。'))
     }
   }
+}
+function addImageShare(blob) {
+  if (typeof File !== 'function' || !navigator.share || !navigator.canShare) return
+  const files = [new File([blob], 'COURT-' + id + '.png', {type:'image/png'})]
+  // A browser can ignore an unsupported member and still accept the rest.
+  // Verify the image first. The link matches the QR, never location.href.
+  if (!navigator.canShare({files})) return
+  const url = freshCase()
+  const together = navigator.canShare({url}) && navigator.canShare({files,url})
+  const button = document.createElement('button')
+  button.className = 'secondary'
+  button.innerHTML = icon('share') + (together ? t('Image + link','发图和链接') : t('Send image','发送图片'))
+  button.onclick = async () => {
+    try {
+      await navigator.share(together ? {files,url} : {files})
+    } catch (e) {
+      if (e.name !== 'AbortError' && button.isConnected) {
+        notice(t('Save the image to share it', '可先保存图片再发送'))
+      }
+    }
+  }
+  $('#download').before(button)
 }
 async function shareSheet() {
   const native = typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(shareData()))
@@ -388,17 +411,7 @@ async function shareSheet() {
     $('#download').href = posterUrl
     $('#download').removeAttribute('aria-disabled')
     $('#download').innerHTML = icon('down') + t('Save image','保存图片')
-    if (typeof File !== 'function' || !navigator.share) return
-    const file = new File([blob], 'COURT-' + id + '.png', {type:'image/png'})
-    if (navigator.canShare?.({files:[file]})) {
-      const share = document.createElement('button')
-      share.className = 'secondary'
-      share.innerHTML = icon('share') + t('Send image', '发送图片')
-      share.onclick = () => navigator.share({files:[file]}).catch(e => {
-        if (e.name !== 'AbortError') notice(t('Save the image to share it', '可先保存图片再发送'))
-      })
-      $('#download').before(share)
-    }
+    addImageShare(blob)
   } catch {
     if (preview.isConnected && !posterUrl) {
       preview.textContent = t('Image unavailable. Use the link instead.', '图片生成失败，可复制链接。')
@@ -458,7 +471,7 @@ document.addEventListener('click', async event => {
     case 'readme':
       await copyText(readmeQuote(id,lang,decision,evidence), t('Markdown copied for your README', '已复制判词，可粘贴到 README'))
       break
-    case 'case-link': await copyText(mic ? micLink(lang) : link(id, lang)); break
+    case 'case-link': await copyText(freshCase()); break
     case 'result-link': await copyText(link(id, lang, decision)); break
     case 'appeal': appealSheet(); break
     case 'argue': argue(Number(v)); break

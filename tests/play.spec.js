@@ -360,6 +360,77 @@ test('the native sheet receives the punchline with a fresh case, only on a separ
   expect(mic.url).toBe('https://rainhuang0220.github.io/COURT/zh/five.html')
 })
 
+test('an image can travel with a tappable fresh trial, never the sender’s URL',async({page})=>{
+  await page.addInitScript(()=>{
+    window.shared = []
+    Object.defineProperty(navigator,'canShare',{value:()=>true})
+    Object.defineProperty(navigator,'share',{value:async ({files,...rest})=>{
+      window.shared.push({...rest,files:files.map(f=>({type:f.type,name:f.name,size:f.size}))})
+    }})
+  })
+  for (const [entry,id,lang] of [
+    ['en/please.html#please/02','please','en'],['zh/five.html','five','zh'],['zh/year.html','year','zh']
+  ]) {
+    await page.goto('./'+entry)
+    if (id==='five') {
+      await page.locator('#plea').fill('我选择沉默绝密')
+      await action(page,'speak').click()
+    } else if (id==='year') {
+      await action(page,'manual-count').click()
+      await page.locator('#record').fill('214')
+      await action(page,'count-repos').click()
+      await pick(page,0)
+      await pick(page,2)
+    }
+    await action(page,'share').click()
+    await expect(page.locator('#preview img')).toBeVisible()
+    const send = page.getByRole('button',{name:lang==='zh'?'发图和链接':'Image + link',exact:true})
+    await expect(send).toBeVisible()
+    expect(await page.evaluate(()=>window.shared)).toEqual([])
+    await send.click()
+    const sent = await page.evaluate(()=>window.shared)
+    expect(sent).toEqual([{
+      url:'https://rainhuang0220.github.io/COURT/'+lang+'/'+id+'.html',
+      files:[{type:'image/png',name:'COURT-'+(id==='five'?'limit':id)+'.png',size:expect.any(Number)}]
+    }])
+    expect(sent[0].files[0].size).toBeGreaterThan(10000)
+  }
+})
+
+test('image sharing checks file support separately and never retries after dismissal',async({page})=>{
+  await page.addInitScript(()=>{
+    window.shared=[]
+    window.mode='both'
+    Object.defineProperty(navigator,'canShare',{value:data=>{
+      if (window.mode==='only-link') return !!data.url
+      if (window.mode==='no-mixing' && data.files && data.url) return false
+      return true
+    }})
+    Object.defineProperty(navigator,'share',{value:async data=>{
+      window.shared.push(Object.keys(data).sort())
+      if (window.mode==='both') throw new DOMException('Canceled','AbortError')
+    }})
+  })
+  await page.goto('./en/voice.html#voice/11')
+  await action(page,'share').click()
+  const button = name=>page.getByRole('button',{name,exact:true})
+  await button('Image + link').click()
+  await expect(page.locator('#sheet-notice')).toHaveText('')
+  expect(await page.evaluate(()=>window.shared)).toEqual([['files','url']])
+  await action(page,'close').click()
+  await page.evaluate(()=>{window.mode='no-mixing'})
+  await action(page,'share').click()
+  await button('Send image').click()
+  expect(await page.evaluate(()=>window.shared)).toEqual([['files','url'],['files']])
+  await action(page,'close').click()
+  await page.evaluate(()=>{window.mode='only-link'})
+  await action(page,'share').click()
+  await expect(page.locator('#preview img')).toBeVisible()
+  await expect(button('Image + link')).toHaveCount(0)
+  await expect(button('Send image')).toHaveCount(0)
+  await expect(page.locator('#download')).toBeVisible()
+})
+
 test('cancel does nothing and a blocked native sheet leaves manual copying available',async({page})=>{
   await page.addInitScript(()=>{
     Object.defineProperty(navigator, 'clipboard',{value:undefined})

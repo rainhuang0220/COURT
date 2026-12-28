@@ -97,7 +97,9 @@ In Case 008, play as written, enter a number locally or select **Get my 2026**. 
 
 **[Your defense in five words?](https://rainhuang0220.github.io/COURT/en/five.html)** Try “I request a different judge.” Or write your own appeal. The mic cuts out after word five. This bonus scene uses [scripted replies](docs/mic.js) on your device. No recording or upload. The image and quote show your plea. The link always opens a blank mic. Offline, open **Case files → Bonus**. [Try three pleas on GitHub](play/en/five.md).
 
-**Keep it private or share the joke.** Copy the punchline with a fresh case or use your device’s share menu where supported. You can also send the question alone. The QR on the PNG always opens an unplayed case. The verdict image and optional result link reveal both choices. The browser game uses a scripted judge and 72 written endings per language. No account, API key, chat access or analytics. Ordinary hosting logs may record file requests. [See the rules](docs/law.js).
+**Keep it private or share the joke.** Copy the punchline with a fresh case, or send just the question. On supported devices, **Image + link** sends the PNG and the same fresh case to the share menu. Some apps keep only the image, so it has a QR too. The image and optional result link reveal both choices.
+
+The browser game uses a scripted judge and 72 written endings per language. No account, API key, chat access or analytics. Ordinary hosting logs may record file requests. [See the rules](docs/law.js).
 
 ## Let your own AI take the bench
 
