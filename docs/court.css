@@ -25,8 +25,8 @@
 .front details[open] summary{padding-bottom:10px}
 .front textarea{width:100%;border-radius:3px;border:1px solid #9f9488;padding:14px 16px;font:15px/1.52 var(--sans);background:#fffcf6;resize:vertical;color:var(--ink)}
 .front #source{font-size:13px;text-decoration:underline;text-underline-offset:4px;margin-top:5px}
-.front .quick,.front .again{margin-top:22px}
-.front .quick a,.front .again{font-size:16px;line-height:1.4;font-weight:610;padding:9px 0;border-bottom:1px solid var(--ink)}
+.front .again{margin-top:22px}
+.front .again{font-size:16px;line-height:1.4;font-weight:610;padding:9px 0;border-bottom:1px solid var(--ink)}
 .front #sample{grid-area:sample;position:relative;align-self:center;width:min(39vw,57vh,550px);aspect-ratio:4/5;border:1px solid #c9c0af;background:#fbf8ef;box-shadow:0 16px 38px #63503a15,0 4px 6px #63503a0b}
 .front #sample img{display:block;width:100%;height:100%;object-fit:cover}
 .front #art{position:absolute;inset:0}
@@ -70,8 +70,7 @@
  .front .launch>*{font-size:15px;padding:11px 12px;min-height:50px;flex:auto;gap:6px}
  .front details{font-size:13px}
  .front summary{padding-block:13px}
- .front .quick{margin-top:0}
- .front .quick a,.front .again{font-size:14px;padding:6px 0}
+ .front .again{font-size:14px;padding:6px 0}
  .front #sample{width:100%;max-width:460px}
  .front footer{min-height:74px;align-items:center;font-size:12px;line-height:1.5;padding:10px 0}
  .front.received main{gap:8px;padding:14px 0}
@@ -83,8 +82,8 @@
  .front.received #review{font-size:13px;color:#61594f;padding-top:12px}
 }
 @media(max-width:360px){
- .front .launch>*{font-size:14px;padding-inline:9px}
- .front .launch .secondary svg{display:none}
+ .front .launch>*{font-size:13px;padding-inline:6px}
+ .front .launch svg{display:none}
  .front nav{font-size:13px;gap:11px}
  .front footer{flex-wrap:wrap;gap:0}
  .front footer button{min-height:32px}

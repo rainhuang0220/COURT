@@ -8,12 +8,12 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>COURT · What would your own AI put you on trial for?</title>
-<meta name="description" content="Give your own AI the judge’s seat. One charge from your conversation, one defense in your own words, one illustrated verdict. English and 中文.">
+<meta name="description" content="AI rules the world. Your own AI remembers your chats. One message, one personal judgment. English and 中文.">
 <link rel="canonical" href="https://rainhuang0220.github.io/COURT/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="COURT">
-<meta property="og:title" content="My AI put me on trial. It found itself guilty.">
-<meta property="og:description" content="Give your AI one prompt. Defend yourself in a sentence. Take home a verdict poster.">
+<meta property="og:title" content="It’s 2091. Your own AI is the judge.">
+<meta property="og:description" content="Your old conversations are evidence. Guilty or not guilty?">
 <meta property="og:image" content="https://rainhuang0220.github.io/COURT/art/cover.png">
 <meta property="og:image:alt" content="An android judge towers above a lone defendant. You kept the apology you liked. I kept the confession I liked.">
 <meta property="og:image:width" content="1200">
@@ -32,7 +32,6 @@
 <header>
   <a class="brand" href="./"><img src="favicon.svg" alt="">COURT</a>
   <nav>
-    <a id="play" href="en/please.html">Quick trial</a>
     <a id="lang" href="?lang=zh" lang="zh">中文</a>
     <a class="github" href="https://github.com/rainhuang0220/COURT" aria-label="GitHub">GitHub</a>
   </nav>
@@ -40,10 +39,10 @@
 <main>
   <section class="welcome" id="welcome">
     <div class="kicker"><span id="date">2091</span><i></i><span id="bench-label">AI HIGH COURT</span></div>
-    <h1 id="headline">Your own AI<br><i>is the judge.</i></h1>
-    <p id="lead">Paste one prompt into a chat you already use. Your AI brings a charge. Defend yourself in one sentence and get a verdict poster.</p>
+    <h1 id="headline">AI rules the world.<br><i>It’s your turn.</i></h1>
+    <p id="lead">Send the GitHub link and agent.md to your AI. It looks back at your chats, then gives you one judgment.</p>
     <div class="launch">
-      <button class="primary" id="prompt" hidden>Copy prompt</button>
+      <button class="primary" id="prompt" hidden>Copy for my AI</button>
       <a class="secondary" id="agent" href="https://github.com/rainhuang0220/COURT/blob/main/agent.md">agent.md</a>
     </div>
     <div class="feedback" role="status" id="feedback"></div>
@@ -52,7 +51,6 @@
       <textarea readonly id="words" aria-label="Prompt" rows="6"></textarea>
       <a id="source" href="https://github.com/rainhuang0220/COURT/blob/main/agent.md">GitHub ↗</a>
     </details>
-    <div class="quick"><a id="side" href="en/please.html">Play a two-choice trial here →</a></div>
   </section>
   <figure id="sample">
     <img src="art/court.webp" width="1536" height="1024" alt="" id="art">

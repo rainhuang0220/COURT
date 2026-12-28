@@ -1,7 +1,7 @@
 {
   "name": "court",
   "version": "2.0.0",
-  "description": "AI has taken power. The rules you wrote for machines now apply to you.",
+  "description": "It’s 2091. Your AI remembers your conversations and delivers one judgment.",
   "type": "module",
   "private": true,
   "license": "MIT",

@@ -40,7 +40,7 @@ test('the court cuts both parties off at exactly five words or characters', () =
 })
 
 const expected = [[0,3,3],[4,1,3],[4,4,2]]
-test('both README hearings offer exactly nine real rulings in two clicks', ()=>{
+test('both archived Markdown hearings offer exactly nine real rulings in two clicks', ()=>{
   for (const [lang, file] of books) {
     const actual = readFileSync(new URL('../' + file, import.meta.url),'utf8').replaceAll('\r\n','\n')
     const game = trial(lang)
@@ -64,7 +64,7 @@ test('all GitHub editions keep the same rulings and receive the correct fallback
       const story=read(name)
       assert.equal(story,playable(lang,id))
       assert.ok(story.startsWith('<a name="play"></a>'))
-      assert.ok(readme.includes(']('+name+'#play)'))
+      assert.ok(readme.includes(']('+lang+'/'+id+'.md#play)'))
       assert.ok(story.includes('/play/'+(lang==='en'?'zh':'en')+'/'+id+'.md#play)'))
       assert.ok(read('docs/'+lang+'/'+id+'.html').includes('href="https://github.com/rainhuang0220/COURT/blob/main/'+name+'#play"'))
       assert.doesNotMatch(story,/<(?:script|iframe|form|img)\b/i)

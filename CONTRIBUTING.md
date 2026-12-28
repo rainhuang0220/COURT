@@ -1,4 +1,18 @@
-# Write a case
+# Working on COURT
+
+The game starts with one message to the player’s own AI. Preserve that simplicity. Judge a small event the assistant can genuinely remember. Keep the player’s private information out of the judgment. Let each assistant choose what to say.
+
+- The short message and the content of `agent.md` live in [judge.js](docs/judge.js). Run `npm run readme` to regenerate the attachment, skill and prompt page. If the short message changes, update both READMEs.
+- [judgment.js](docs/judgment.js) draws the verdict in the browser. A URL fragment contains just a language, the outcome, a memory and a closing line. Keep user text out of network requests, storage and markup. A shared QR must open the start page.
+- Use fictional examples for public contributions. Never submit a chat export or private verdict.
+
+## Check your changes
+
+Use Node.js 22 or later. Run `npm start` and open [localhost](http://127.0.0.1:4176/). The site and `npm test` require no packages. For the full browser suite, run `npm ci`, `npx playwright install chromium webkit` and `npm run check`. Set `COURT_CHROME=chrome` to use installed Chrome.
+
+## Archived two-choice game
+
+The [English](play/cases.md) and [Chinese](play/cases.zh-CN.md) case files remain available for existing links. Run `npm run build` for the standalone scripted game.
 
 Start with [one sentence](https://github.com/rainhuang0220/COURT/issues/new?template=case.yml). English or Chinese works. A public issue is visible to everyone. Invent the details and omit chat logs, names and identifying information.
 
@@ -28,7 +42,7 @@ Append a unique lowercase ID to `docket` in [law.js](docs/law.js) and append an 
 | Affected party | Pardoned | Pardoned | Dismissed |
 
 - The appeal uses `record`, `question` and three `pleas`. Each plea pairs an excuse with the judge’s reply. The last choice sets one rule for both parties.
-- Add a case link to both READMEs. After [setup](README.md#run-locally), run `npm run cards -- yourcaseid` to generate static invitations. Use a system with Chinese fonts, then check both previews. Run `npm run check`. Scan the verdict image on a phone and verify it leads to the blank case.
-- The first trial in each README and the [playable Markdown files](play/en/scope.md) come from [the same case data](docs/cases.js). Run `npm run readme` after writing or changing a case. Link both its web and Markdown editions in the README tables.
+- Add a case link to both archived case tables. Run `npm run cards -- yourcaseid` to generate static invitations. Use a system with Chinese fonts, then check both previews. Run `npm run check`. Scan the verdict image on a phone and verify it leads to the blank case.
+- The first trial in each archived case list and the [playable Markdown files](play/en/scope.md) come from [the same case data](docs/cases.js). Run `npm run readme` after writing or changing a case. Link both its web and Markdown editions in the case tables.
 
 The matrix is a dramatic convention for this fictional court. It offers no legal or psychological assessment.

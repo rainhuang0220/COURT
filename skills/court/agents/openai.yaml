@@ -1,4 +1,4 @@
 interface:
   display_name: "COURT"
-  short_description: "Defend yourself once and get a verdict poster"
-  default_prompt: "Use $court to put one of my harmless AI habits on trial."
+  short_description: "Get a judgment based on your past chats"
+  default_prompt: "Use $court to judge me from our past conversations and give me one judgment."

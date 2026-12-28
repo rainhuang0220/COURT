@@ -21,7 +21,7 @@ async function copy() {
   try {
     await navigator.clipboard.writeText(prompt[lang])
     $('prompt').innerHTML=icon('tick')+t('Copied','已复制')
-    plain('feedback','Paste it in a chat you already use. Answer the judge once.','粘贴到你常用的 AI 对话里，等它开庭。')
+    plain('feedback','Paste it into your AI chat. That’s it.','发给自己的 AI 就行了。')
   } catch {
     showPrompt()
     plain('feedback','Copy the selected prompt and paste it in your chat.','开庭词已选中。请复制后发给你的 AI。')
@@ -30,52 +30,48 @@ async function copy() {
 
 function localize(received) {
   document.documentElement.lang=t('en','zh-CN')
-  document.title=t('COURT · Your own AI is the judge','COURT · 你的 AI 想告你什么？')
+  document.title=t('COURT · Your own AI is the judge','COURT · 2091 年，轮到你受审了。')
   document.body.classList.toggle('received',received)
   $('welcome').hidden=received
   $('receipt').hidden=!received
   document.querySelector('.sample-label').hidden=received
   document.querySelector('.brand').href=linkToStart()
-  $('play').href=lang+'/please.html'
-  plain('play','Quick trial','两问试玩')
   $('lang').hidden=received
   $('lang').href=t('?lang=zh','?lang=en')
   $('lang').lang=t('zh','en')
   plain('lang','中文','EN')
   document.querySelector('.github').innerHTML=icon('github')+'<span>GitHub</span>'
-  plain('bench-label','AI High Court','AI 掌权后的第一场庭审')
-  $('headline').innerHTML=t('Your AI is<br><i>the judge.</i>','你的 AI 想<br><i>告你什么？</i>')
-  plain('lead','Paste the prompt into a chat you already use. Your AI picks one thing you did. Defend yourself in one sentence and get a verdict poster.',
-    '把开庭词发到常用的 AI 对话里。AI 会翻出一件你俩之间的小事。你辩解一句，它就宣判，附上判决海报。')
+  plain('bench-label','AI rules the world','AI 统治了世界')
+  $('headline').innerHTML=t('Your AI is<br><i>the judge.</i>','今天，轮到你<br><i>受审了。</i>')
+  plain('lead','Send the link and instructions to your AI. It looks back at your past conversations and gives you a single judgment. Guilty or not guilty?',
+    '把下面这段话发给你的 AI。它会翻翻你们以前的聊天，判你有罪还是无罪。')
   $('words').value=prompt[lang]
-  $('words').setAttribute('aria-label',t('Trial prompt','开庭词'))
-  $('prompt').innerHTML=icon('clip')+t('Copy prompt','复制开庭词')
+  $('words').setAttribute('aria-label',t('Message for my AI','发给 AI 的内容'))
+  $('prompt').innerHTML=icon('clip')+t('Copy for my AI','复制链接和开庭词')
   $('prompt').hidden=false
   $('agent').href=download
   $('agent').download='agent.md'
   $('agent').innerHTML=icon('down')+t('Get agent.md','下载 agent.md')
   plain('explain-title','Read what you’re sending','先看看发给 AI 的内容')
-  plain('source','Use the GitHub link instead ↗','也可以把 GitHub 上这份文件发给 AI ↗')
-  $('side').href=lang+'/please.html'
-  $('side').innerHTML=t('No chatbot? Try a two-choice case','不想切应用？在这里选两次就能玩')+icon('next')
+  plain('source','Read agent.md on GitHub ↗','在 GitHub 上查看 agent.md ↗')
   document.querySelector('.sample-label').textContent=t('SAMPLE','示例')
   plain('court','AI HIGH COURT','AI 最高法庭')
   $('issued').innerHTML=t('Your <i>verdict.</i>','你的<i>判决书。</i>')
   plain('review','Check the wording before sharing. The QR starts a fresh trial.',
-    '发之前看一眼，别把隐私带出去。扫码的人会从头开庭。')
-  $('save').innerHTML=icon('down')+t('Save poster','保存海报')
-  $('send').innerHTML=icon('share')+t('Share','分享海报')
+    '分享前记得检查隐私。二维码只打开首页。')
+  $('save').innerHTML=icon('down')+t('Save judgment','保存判决书')
+  $('send').innerHTML=icon('share')+t('Share','分享')
   $('again').href=linkToStart()
   $('again').innerHTML=t('Try this with my AI','让我的 AI 来审')+icon('next')
-  plain('privacy',received?'Rendered on this device. Refreshing closes this verdict.':'Your AI provider handles the chat. COURT never asks for a transcript.',
-    received?'本机生成。刷新页面后，这份判决会消失。':'对话由你选择的 AI 服务处理。无需把聊天记录交给 COURT。')
-  plain('recover','Have a poster link?','已有海报链接？')
+  plain('privacy',received?'Rendered on this device. Refreshing closes this verdict.':'Your AI can only read the history it has access to.',
+    received?'本机生成。刷新页面后，这份判决会消失。':'AI 只能看到它有权读取的聊天。无需向 COURT 上传记录。')
+  plain('recover','Have a poster link?','已有图片链接？')
   $('recover').hidden=false
-  plain('recover-title','Open my poster','打开判决海报')
+  plain('recover-title','Open my poster','打开判决书')
   $('close').setAttribute('aria-label',t('Close','关闭'))
   plain('note','Paste only the poster link from your AI, including the part after #. The words in it are visible to anyone with the link.',
-    '只粘贴 AI 给你的海报链接，保留 # 后面的文字。拿到这条链接的人都能读到判词。')
-  plain('make','Open poster','打开海报')
+    '只粘贴 AI 给你的图片链接，保留 # 后面的文字。拿到这条链接的人都能读到判词。')
+  plain('make','Open poster','查看判决书')
 }
 function recover(invalid=false) {
   $('url').value=''
@@ -138,7 +134,7 @@ function start() {
 $('make').onclick=()=>{
   const card=readVerdict($('url').value)
   if(!card) {
-    plain('error','Check that the link contains the charge, evidence, defense and ruling.','请确认链接包含罪名、证据、辩解和判词，四段之间用 / 隔开。')
+    plain('error','Check that the link includes a story and a ruling.','请确认 # 后面有案情和判词，两段之间用 / 隔开。')
     return
   }
   $('manual').close()

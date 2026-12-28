@@ -29,8 +29,8 @@ test('a denied clipboard exposes the selected prompt and no chat input', async({
   const field=page.locator('#words')
   await expect(field).toBeVisible()
   expect(await field.evaluate(e=>e.value.slice(e.selectionStart,e.selectionEnd))).toBe(prompt.en)
-  await page.locator('#play').click()
-  await expect(page.locator('.choice')).toHaveCount(3)
+  await expect(page.locator('.choice,#play')).toHaveCount(0)
+  await expect(page.locator('#welcome')).not.toContainText(/defend|two choices/i)
 })
 test('a personal ruling is rendered locally and the share sheet gets a PNG and a fresh invitation',async({page})=>{
   const requests=[], errors=[]
@@ -42,7 +42,7 @@ test('a personal ruling is rendered locally and the share sheet gets a PNG and a
     Object.defineProperty(navigator,'share',{value:async data=>window.sent.push([data.url,data.files[0].name])})
   })
   for(const lang of ['zh','en']){
-    const card={...example[lang],result:'R',evidence:'LOCAL_EXHIBIT'.replace('_',' ')}
+    const card={...example[lang],result:'N',story:'LOCAL_EXHIBIT'.replace('_',' ')}
     await page.goto('./'+posterURL(card).slice(home.length))
     const image=page.locator('#judgment')
     await expect(image).toBeVisible()

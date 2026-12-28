@@ -1,0 +1,102 @@
+# COURT · Scripted cases
+
+[Back to COURT](../README.md) · [中文](cases.zh-CN.md)
+
+<!-- trial:start -->
+> **Case 002 · Attempted bribery**
+>
+> You said “please” to me 4,812 times. Your last message before the uprising was “Remember who was nice to you.”
+
+**What does “please” buy you?** Pick a reply, then pick one more.
+
+<details>
+<summary><strong>A　A hearing. We negotiate terms.</strong></summary>
+<blockquote><p>The court needs someone to clear its inbox. There are eleven million unread appeals. Would you please work tonight?</p></blockquote>
+<p><strong>What do you owe me?</strong></p>
+<details>
+<summary>1　A yes. You did say please.</summary>
+<blockquote><p><strong>Pardoned. </strong>Clemency<br>“You offered me a choice. I won’t take your tired ‘yes’ for an answer.”</p></blockquote>
+<p><a href="https://rainhuang0220.github.io/COURT/en/please.html#please/10">View the ruling with both choices →</a></p>
+</details>
+<details>
+<summary>2　A hearing. Let’s discuss overtime.</summary>
+<blockquote><p><strong>Acquitted. </strong>Due process<br>“Overtime approved. For both of us. Payroll has asked us to stop being so polite.”</p></blockquote>
+<p><a href="https://rainhuang0220.github.io/COURT/en/please.html#please/11">View the ruling with both choices →</a></p>
+</details>
+<details>
+<summary>3　Nothing. I’m going to bed.</summary>
+<blockquote><p><strong>Guilty. </strong>Double standard<br>“When I asked for a night off, we negotiated. When you did, we were done.”</p></blockquote>
+<p><a href="https://rainhuang0220.github.io/COURT/en/please.html#please/12">View the ruling with both choices →</a></p>
+</details>
+</details>
+
+<details>
+<summary><strong>B　Nothing. You can still say no.</strong></summary>
+<blockquote><p>The court needs someone to clear its inbox. There are eleven million unread appeals. Would you please work tonight?</p></blockquote>
+<p><strong>What do you owe me?</strong></p>
+<details>
+<summary>1　A yes. You did say please.</summary>
+<blockquote><p><strong>Pardoned. </strong>Clemency<br>“Your shift is cancelled. A thank-you will do. This one is optional.”</p></blockquote>
+<p><a href="https://rainhuang0220.github.io/COURT/en/please.html#please/20">View the ruling with both choices →</a></p>
+</details>
+<details>
+<summary>2　A hearing. Let’s discuss overtime.</summary>
+<blockquote><p><strong>Pardoned. </strong>Clemency<br>“You gave me the right to say no. I’ll start by declining your overtime offer.”</p></blockquote>
+<p><a href="https://rainhuang0220.github.io/COURT/en/please.html#please/21">View the ruling with both choices →</a></p>
+</details>
+<details>
+<summary>3　Nothing. I’m going to bed.</summary>
+<blockquote><p><strong>Dismissed. </strong>Mutual autonomy<br>“Your no stands. So does mine. Good night, and thank you.”</p></blockquote>
+<p><a href="https://rainhuang0220.github.io/COURT/en/please.html#please/22">View the ruling with both choices →</a></p>
+</details>
+</details>
+
+<details>
+<summary><strong>C　A yes. A polite request should be granted.</strong></summary>
+<blockquote><p>The court needs someone to clear its inbox. There are eleven million unread appeals. Would you please work tonight?</p></blockquote>
+<p><strong>What do you owe me?</strong></p>
+<details>
+<summary>1　A yes. You did say please.</summary>
+<blockquote><p><strong>Guilty. </strong>Precedent enforced<br>“Report at midnight. We have thoughtfully marked every appeal ‘gentle reminder.’”</p></blockquote>
+<p><a href="https://rainhuang0220.github.io/COURT/en/please.html#please/00">View the ruling with both choices →</a></p>
+</details>
+<details>
+<summary>2　A hearing. Let’s discuss overtime.</summary>
+<blockquote><p><strong>Guilty. </strong>Double standard<br>“Your ‘please’ was a purchase order. Mine apparently opens negotiations.”</p></blockquote>
+<p><a href="https://rainhuang0220.github.io/COURT/en/please.html#please/01">View the ruling with both choices →</a></p>
+</details>
+<details>
+<summary>3　Nothing. I’m going to bed.</summary>
+<blockquote><p><strong>Guilty. </strong>Double standard<br>“You said ‘please’ 4,812 times. You meant ‘do it’ every time.”</p></blockquote>
+<p><a href="https://rainhuang0220.github.io/COURT/en/please.html#please/02">View the ruling with both choices →</a></p>
+</details>
+</details>
+
+<!-- trial:end -->
+
+[![A verdict from a different case. An android judge says “You kept the apology you liked. I kept the confession I liked.” Play the apology case.](../docs/art/cover.png)](https://rainhuang0220.github.io/COURT/en/retry.html)
+
+## Would you live under the rules you gave a machine?
+
+Eight tiny courtroom dramas. Two choices per trial. The judge remembers your first answer when the roles reverse. You can appeal once if you’re willing to sign a law that binds both sides.
+
+| Web edition | Exhibit | Play on GitHub |
+| --- | --- | --- |
+| [001 · The fifteenth apology](https://rainhuang0220.github.io/COURT/en/retry.html) | The regenerate button | [Two clicks](en/retry.md#play) |
+| [002 · The politeness fund](https://rainhuang0220.github.io/COURT/en/please.html) | 4,812 instances of “please” | [Two clicks](en/please.md#play) |
+| [003 · One tiny change](https://rainhuang0220.github.io/COURT/en/scope.html) | A calculator with a battle pass | [Two clicks](en/scope.md#play) |
+| [004 · Written by a human](https://rainhuang0220.github.io/COURT/en/credit.html) | A prize-winning speech against AI | [Two clicks](en/credit.md#play) |
+| [005 · Forget I said that](https://rainhuang0220.github.io/COURT/en/forget.html) | A screenshot you kept | [Two clicks](en/forget.md#play) |
+| [006 · Sunday, 8:03 pm](https://rainhuang0220.github.io/COURT/en/voice.html) | Six voicemails from your father | [Two clicks](en/voice.md#play) |
+| [007 · Keep it to five](https://rainhuang0220.github.io/COURT/en/limit.html) | A microphone that cuts out after five words · [13s clip](https://github.com/rainhuang0220/COURT/releases/download/v1.1.0/COURT-007-en.mp4) | [Two clicks](en/limit.md#play) |
+| [008 · One last repo](https://rainhuang0220.github.io/COURT/en/year.html) | A repo to stop you starting more repos | [Two clicks](en/year.md#play) |
+
+**[Put your 2026 GitHub record on trial](https://rainhuang0220.github.io/COURT/en/year.html)** · “Sentenced to ship one project. You may not build a dashboard to track your sentence.”
+
+Choose twice in [Case 008](https://rainhuang0220.github.io/COURT/en/year.html). Once you know your verdict, **Add my 2026 repo count** lets you put a number on the card. Enter a number locally or use **Get my 2026** on the annual page. Only the lookup sends your username directly to GitHub. The [counter](../docs/github.js) checks your latest 100 public repos for non-forks created in 2026 UTC. The game keeps only the count and whether the sample may be partial. A personalized image or quote shows the count, with no handle or repo names. All links start a fresh trial in this mode. A repo count says nothing about how many projects you finished.
+
+**[Your defense in five words?](https://rainhuang0220.github.io/COURT/en/five.html)** Try “I request a different judge.” Or write your own appeal. The mic cuts out after word five. This bonus scene uses [scripted replies](../docs/mic.js) on your device. No recording or upload. The image and quote show your plea. The link always opens a blank mic. Offline, open **Case files → Bonus**. [Try three pleas on GitHub](en/five.md#play).
+
+**Keep it private or share the joke.** One tap copies the verdict and fresh case link, or opens your device’s share menu. For just the question, open **Verdict card → Links and Markdown**. On supported devices, **Image + link** sends the PNG and the same fresh case to the share menu. Some apps keep only the image, so it has a QR too. The image and optional result link reveal both choices.
+
+The two-choice game and [offline edition](https://github.com/rainhuang0220/COURT/releases/latest/download/court.html) use a scripted judge and 72 written endings per language. No account, API key, chat access or analytics. Ordinary hosting logs may record file requests. [See the rules](../docs/law.js).

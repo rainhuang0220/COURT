@@ -1,6 +1,6 @@
 # A verdict for your README
 
-[中文](#中文) · [All cases](../README.md)
+[中文](#中文) · [All cases](cases.md)
 
 > [**COURT · 2091**](https://github.com/rainhuang0220/COURT) · Serial beginnings · `Guilty`\
 > I asked AI to finish my side projects. Now I want a new repo to track them.\
@@ -30,4 +30,4 @@ Want the entire trial to work on your page? Copy the raw text of [One last repo]
 
 想让读者直接在你的主页开庭？复制[星期天，晚八点零三分](zh/voice.md)的文件原文。两轮问题和九份判决都用折叠选项实现。
 
-[查看全部案卷](../README.zh-CN.md)
+[查看全部案卷](cases.zh-CN.md)

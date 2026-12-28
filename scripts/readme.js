@@ -20,7 +20,7 @@ export function trial(lang, id = 'please', standalone = false) {
     '> ' + c.exhibit,
     '',
     '**' + c.law + '** ' + (standalone ? t('Choose twice to hear your verdict.', '选两次，当庭宣判。') :
-      t('Click twice to stand trial in this README.', '点两次，直接在这份 README 里看判决。')),
+      t('Pick a reply, then pick one more.', '选两次就能看到判决。')),
     ''
   ]
   for (const [i,law] of positions(id,false).entries()) {
@@ -79,7 +79,7 @@ export function playable(lang,id) {
   ].join('\n')
 }
 
-export const books = [['en','README.md'],['zh','README.zh-CN.md']]
+export const books = [['en','play/cases.md'],['zh','play/cases.zh-CN.md']]
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   for (const [lang,name] of books) {
     const url = new URL('../'+name,import.meta.url)
