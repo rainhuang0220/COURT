@@ -19,4 +19,7 @@ These two cases are fictional. Your AI writes its own ruling. It can use only th
 
 COURT never asks for your chat log. Your AI provider handles your conversations. If the AI replies in text, the optional image link contains the judgment after #. Read it before sharing. The QR starts fresh.
 
+> “Will you remember me if I start a new chat?”<br>
+> [Watch *Sixty-Five Years*](https://rainhuang0220.github.io/COURT/art/65-en.mp4) · 15 seconds · [Transcript](CREDITS.md#en)
+
 [Agent Skill](skills/court/SKILL.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE) · [Credits](CREDITS.md)

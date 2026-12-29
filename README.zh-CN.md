@@ -25,4 +25,7 @@ https://github.com/rainhuang0220/COURT/blob/main/agent.md
 
 不用把聊天记录交给 COURT。对话由你的 AI 服务处理。如果 AI 只能回复文字，保存图片的链接里会有判词。分享前先读一遍。二维码只打开新一局。
 
+> 「开个新对话，你还会记得我吗？」<br>
+> [看《六十五年》](https://rainhuang0220.github.io/COURT/art/65-zh.mp4) · 15 秒 · [文字版](CREDITS.md#zh)
+
 [Agent Skill](skills/court/SKILL.md) · [参与开发](CONTRIBUTING.md) · [MIT](LICENSE) · [致谢](CREDITS.md)
